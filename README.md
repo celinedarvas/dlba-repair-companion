@@ -14,15 +14,19 @@ Working Step 1 prototype built from Celine’s Figma Page 2. React + Vinext, hos
 ## Run
 Use Node 22.13+ and pnpm. Run `pnpm install`, then `pnpm dev`. Production build: `pnpm build`.
 
-## AI setup
-Set `OPENAI_API_KEY` as a server runtime secret. Optional `OPENAI_MODEL` defaults to `gpt-4.1-mini`. Never put a key in client code or commit it. Local development supports `.dev.vars` (ignored). Production secrets are set in the hosting environment.
+## AI setup — Gemini
+The app uses Google Gemini (`gemini-3.8-flash`) for actual photo + text analysis. It does not use OpenAI or fall back to a paid provider.
 
-Without a key, AI review is visibly unavailable. The app never fakes an AI response; homeowners can still make a message from their own notes. AI observations need user review and in-person contractor confirmation. No automatic price estimates or diagnostic claims.
+For a private class demo, get a key in Google AI Studio from a project on **Free Tier with billing disabled**, then enter it in the app’s password field and confirm the free-tier checkbox. The key stays in React memory only, is sent to the same-origin server with an explicit analysis request, and is forwarded to Google in a request header. The app does not save or log it. Reloading clears the key. Do not paste secrets in chat or commit them to GitHub.
 
-Photo + context are sent to OpenAI only when the user requests review, with `store: false`. No photo storage is implemented. Written notes use localStorage and are specific to this browser. This is a student prototype, not an official DLBA service.
+Alternatively set `GEMINI_API_KEY` as a server runtime secret and optionally `GEMINI_MODEL`. Never use a `NEXT_PUBLIC_*` variable. Local development supports ignored `.dev.vars`; production keys belong in hosting secrets.
+
+The app cannot inspect or guarantee a Google project’s billing configuration. A key from a paid project can incur charges. Use a separate free-tier project, do not enable billing, and check quotas in AI Studio. A 429 displays a quota message without retries or paid fallback.
+
+Free-tier content may be used to improve Google products. Use non-sensitive example photos; the app discloses this before upload review. Photos and user context are sent to Google only when the user requests review. No photo storage is implemented. Written notes use localStorage and are specific to this browser. AI observations require review and contractor confirmation. This is a student prototype, not an official DLBA service.
 
 ## Verification
-`node --test tests/photo-help.test.mjs` exercises the API contract with a mocked provider. `pnpm exec tsc --noEmit` checks types. Live AI needs a runtime key; mocked tests do not verify provider credentials or billing.
+`node --test tests/photo-help.test.mjs` exercises the API contract with a mocked provider. `pnpm exec tsc --noEmit` checks types. Live AI needs a valid Gemini key; mocked tests do not verify provider credentials or billing.
 
 ## Source control
 Source: https://github.com/celinedarvas/dlba-repair-companion. The live prototype is hosted separately through Sites; GitHub pushes do not automatically deploy the website.
