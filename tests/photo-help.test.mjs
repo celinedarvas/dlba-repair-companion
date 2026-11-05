@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {photoHelp} from '../lib/photo-help.mjs';
+const valid={trade:'Electrical',context:'An outlet in my living room is damaged.',image:'data:image/jpeg;base64,/9j/'};
+const req=(body=valid,origin='https://home.test')=>new Request('https://home.test/api/photo-help',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)});
+test('unconfigured status does not expose secrets',async()=>{const r=await photoHelp(new Request('https://home.test/api/photo-help/status'),{});assert.deepEqual(await r.json(),{configured:false})});
+test('missing key is explicit, never a fake analysis',async()=>{const r=await photoHelp(req(),{});assert.equal(r.status,503);assert.equal((await r.json()).code,'not_configured')});
+test('rejects foreign origins and malformed input before provider access',async()=>{assert.equal((await photoHelp(req(valid,'https://other.test'),{})).status,403);assert.equal((await photoHelp(req({...valid,image:'https://somewhere.test/photo'}),{})).status,400)});
+test('sends actual image and context, disables storage, extracts provider output',async()=>{let payload;const r=await photoHelp(req(),{OPENAI_API_KEY:'test-only'},async(url,opts)=>{payload=JSON.parse(opts.body);assert.equal(opts.headers.Authorization,'Bearer test-only');return Response.json({output:[{content:[{type:'output_text',text:'1. I noticed a damaged outlet.'}]}]})});assert.equal(r.status,200);assert.equal(payload.store,false);assert.equal(payload.input[0].content[1].image_url,valid.image);assert.equal((await r.json()).text,'1. I noticed a damaged outlet.')});
+test('provider failures return useful errors without leaking details',async()=>{const r=await photoHelp(req(),{OPENAI_API_KEY:'test-only'},async()=>new Response('private provider details',{status:429}));assert.equal(r.status,502);assert.ok(!(JSON.stringify(await r.json()).includes('private provider details')))});
