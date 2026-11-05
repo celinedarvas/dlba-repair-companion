@@ -13,3 +13,16 @@ test('server secret works without session key',async()=>{const r=await photoHelp
 test('quota does not retry or fall back to paid provider',async()=>{let calls=0;const r=await photoHelp(req({...valid,geminiApiKey:testKey}),{},async()=>{calls++;return new Response('private provider details',{status:429})});assert.equal(r.status,429);assert.equal(calls,1);const d=await r.json();assert.equal(d.code,'quota_exceeded');assert.ok(!JSON.stringify(d).includes('private provider details'))});
 test('blocked or incomplete model responses are not shown as completed descriptions',async()=>{for(const data of [{promptFeedback:{blockReason:'SAFETY'}},{candidates:[{finishReason:'MAX_TOKENS',content:{parts:[{text:'incomplete'}]}}]}]){const r=await photoHelp(req({...valid,geminiApiKey:testKey}),{},async()=>Response.json(data));assert.equal(r.status,502)}});
 test('provider failures never expose key',async()=>{const r=await photoHelp(req({...valid,geminiApiKey:testKey}),{},async()=>{throw Error(testKey)});assert.equal(r.status,502);assert.ok(!JSON.stringify(await r.json()).includes(testKey))});
+
+test('new authorization key formats and longer keys pass through unchanged',async()=>{
+ for(const key of ['AQ.'+'synthetic-format-test_'.repeat(8)+'=/+', 'AQ.'+'x'.repeat(700)]){
+  const r=await photoHelp(req({...valid,geminiApiKey:key}),{},async(url,opts)=>{assert.equal(opts.headers['x-goog-api-key'],key);return Response.json(output)});
+  assert.equal(r.status,200);assert.ok(!JSON.stringify(await r.json()).includes(key));
+ }
+});
+test('empty, control-character, whitespace, and oversized keys are rejected before Google',async()=>{
+ for(const key of ['', 'test key', 'test\r\nheader', 'AQ.'+'x'.repeat(4096)]){
+  let calls=0;const r=await photoHelp(req({...valid,geminiApiKey:key}),{},async()=>{calls++;return Response.json(output)});
+  assert.equal(r.status,400);assert.equal(calls,0);
+ }
+});
