@@ -249,6 +249,22 @@ export function setupQuoteExamples() {
     return item;
   }
 
+  function copyQuestion(question) {
+    const status = element("span", "", "quote-copy-status");
+    status.setAttribute("role", "status");
+    const copy = action("Copy question", async () => {
+      try {
+        await navigator.clipboard.writeText(question);
+        status.textContent = "Copied.";
+      } catch {
+        status.textContent = "Couldn’t copy. You can select and copy the question above.";
+      }
+    }, true);
+    copy.classList.add("quote-copy-question");
+    copy.setAttribute("aria-label", "Copy question: " + question);
+    return [copy, status];
+  }
+
   function table(headers, rows, single = false) {
     const output = element("table", null, single ? "quote-table quote-table-single" : "quote-table");
     const head = element("thead");
@@ -269,19 +285,7 @@ export function setupQuoteExamples() {
         if (value.ask) {
           const ask = element("p", null, "quote-followup");
           ask.append(element("strong", "Ask: "), document.createTextNode(value.ask));
-          const status = element("span", "", "quote-copy-status");
-          status.setAttribute("role", "status");
-          const copy = action("Copy question", async () => {
-            try {
-              await navigator.clipboard.writeText(value.ask);
-              status.textContent = "Copied.";
-            } catch {
-              status.textContent = "Couldn’t copy. You can select and copy the question above.";
-            }
-          }, true);
-          copy.classList.add("quote-copy-question");
-          copy.setAttribute("aria-label", "Copy question: " + value.ask);
-          cell.append(ask, copy, status);
+          cell.append(ask, ...copyQuestion(value.ask));
         }
         return cell;
       }));
@@ -355,7 +359,6 @@ export function setupQuoteExamples() {
     result.replaceChildren();
     result.append(
       element("h2", comparing ? "Compare your quotes" : "Review your quote"),
-      element("p", "See what you’re paying for and what to ask the contractor before you sign."),
     );
     if (comparing) result.append(card("What to check first", comparisonSummary(quotes)));
     const overview = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
@@ -363,13 +366,6 @@ export function setupQuoteExamples() {
       const summary = card(quote.name, quote.bestFor ?? "Start with two things. How much will I pay, and what do I need to buy myself?");
       summary.append(element("p", quote.clarify ?? "We pulled out parts of your quote below. Keep the full quote handy so you can check the details."));
       overview.append(summary);
-    }
-    if (comparing) {
-      const notes = element("details", null, "quote-overview");
-      notes.append(element("summary", "More about each quote"), overview);
-      result.append(notes);
-    } else {
-      result.append(overview);
     }
     const fields = [
       ...quoteFields.slice(0, 2), ["finishes", "Painting and finishes"], ["drainage", "Footing and drainage"],
@@ -381,18 +377,40 @@ export function setupQuoteExamples() {
       ...quotes.map(quote => {
         const ask = quote.questions?.[key] ?? questions[key]
           ?? (key === "finishes" ? "Does the price include painting and finishing?" : "Is footing or drainage work needed, and is it included?");
-        rowQuestions.push({quote: quote.name, title, ask});
-        return {text: quoteDetail(quote, key), ask};
+        const text = quoteDetail(quote, key);
+        rowQuestions.push({quote, key, title, ask, text});
+        return {text, ask};
       }),
     ]);
-    result.append(table(["What to check", ...quotes.map(q => q.name)], rows));
+    const priorities = [
+      ["price", quoteExamples.four, "Check what work the price covers."],
+      ["windows", quoteExamples.hadley, "Find out what you’ll need to buy yourself."],
+      ["payment", null, "Know what you owe and when."],
+    ];
+    const top = element("div", null, "quote-grid quote-priorities");
+    for (const [key, preferred, why] of priorities) {
+      const options = rowQuestions.filter(row => row.key === key);
+      const row = options.find(item => item.quote === preferred)
+        ?? options.find(item => /quote doesn’t say|couldn’t find a clear answer/.test(item.text))
+        ?? options.find(item => item.quote.questions?.[key])
+        ?? options[0];
+      const item = card(row.title, why);
+      if (comparing) item.append(element("p", row.quote.name, "fine"));
+      item.append(element("p", row.ask, "quote-followup"), ...copyQuestion(row.ask));
+      top.append(item);
+    }
+    result.append(element("h3", "Questions to ask before you sign"), top);
+    const details = element("details", null, "quote-overview");
+    details.append(element("summary", comparing ? "See the full comparison" : "See all quote details"));
+    details.append(overview, table(["What to check", ...quotes.map(q => q.name)], rows));
+    result.append(details);
     if (quotes.some(q => !q.fields)) result.append(makeAiPanel(quotes));
     const buttons = element("div", null, "quote-actions");
     const copyStatus = element("p", "", "fine");
     copyStatus.setAttribute("role", "status");
     buttons.append(action("Back", () => show("quoteForm"), true), action("Copy all questions", async () => {
       try {
-        const text = rowQuestions.map(q => q.quote + " · " + q.title + "\n" + q.ask).join("\n\n");
+        const text = rowQuestions.map(q => q.quote.name + " · " + q.title + "\n" + q.ask).join("\n\n");
         await navigator.clipboard.writeText(text);
         copyStatus.textContent = "Questions copied.";
       } catch {
