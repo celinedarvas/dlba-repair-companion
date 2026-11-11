@@ -88,3 +88,9 @@ h2{letter-spacing:-.02em}
 .quote-screen .quote-ai input{max-width:450px}
 .quote-screen .quote-ai-result{display:grid;gap:14px}
 .quote-screen .quote-view>p[role=status]:empty,.quote-screen .quote-ai p[role=status]:empty{display:none}
+
+.quote-screen .quote-table .quote-copy-question{margin:6px 0 0;padding:5px 9px;font-size:13px;line-height:1.2}
+.quote-screen .quote-copy-status{display:block;color:var(--navy);font-size:13px}
+.quote-screen .quote-copy-status:not(:empty){margin-top:5px}
+.quote-screen .quote-overview summary{cursor:pointer;color:var(--navy);font-weight:600}
+.quote-screen .quote-overview .quote-grid{margin-top:12px}

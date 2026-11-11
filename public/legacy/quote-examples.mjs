@@ -269,7 +269,19 @@ export function setupQuoteExamples() {
         if (value.ask) {
           const ask = element("p", null, "quote-followup");
           ask.append(element("strong", "Ask: "), document.createTextNode(value.ask));
-          cell.append(ask);
+          const status = element("span", "", "quote-copy-status");
+          status.setAttribute("role", "status");
+          const copy = action("Copy question", async () => {
+            try {
+              await navigator.clipboard.writeText(value.ask);
+              status.textContent = "Copied.";
+            } catch {
+              status.textContent = "Couldn’t copy. You can select and copy the question above.";
+            }
+          }, true);
+          copy.classList.add("quote-copy-question");
+          copy.setAttribute("aria-label", "Copy question: " + value.ask);
+          cell.append(ask, copy, status);
         }
         return cell;
       }));
@@ -345,14 +357,20 @@ export function setupQuoteExamples() {
       element("h2", comparing ? "Compare your quotes" : "Review your quote"),
       element("p", "See what you’re paying for and what to ask the contractor before you sign."),
     );
+    if (comparing) result.append(card("What to check first", comparisonSummary(quotes)));
     const overview = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
     for (const quote of quotes) {
       const summary = card(quote.name, quote.bestFor ?? "Start with two things. How much will I pay, and what do I need to buy myself?");
       summary.append(element("p", quote.clarify ?? "We pulled out parts of your quote below. Keep the full quote handy so you can check the details."));
       overview.append(summary);
     }
-    result.append(overview);
-    if (comparing) result.append(card("Which one makes sense for your project?", comparisonSummary(quotes)));
+    if (comparing) {
+      const notes = element("details", null, "quote-overview");
+      notes.append(element("summary", "More about each quote"), overview);
+      result.append(notes);
+    } else {
+      result.append(overview);
+    }
     const fields = [
       ...quoteFields.slice(0, 2), ["finishes", "Painting and finishes"], ["drainage", "Footing and drainage"],
       ...quoteFields.slice(2),
@@ -372,7 +390,7 @@ export function setupQuoteExamples() {
     const buttons = element("div", null, "quote-actions");
     const copyStatus = element("p", "", "fine");
     copyStatus.setAttribute("role", "status");
-    buttons.append(action("Back", () => show("quoteForm"), true), action("Copy questions from the table", async () => {
+    buttons.append(action("Back", () => show("quoteForm"), true), action("Copy all questions", async () => {
       try {
         const text = rowQuestions.map(q => q.quote + " · " + q.title + "\n" + q.ask).join("\n\n");
         await navigator.clipboard.writeText(text);
