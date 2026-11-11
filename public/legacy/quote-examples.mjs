@@ -10,28 +10,28 @@ const questions = {
 };
 
 export const quoteFields = [
-  ["price", "Price and scope"], ["windows", "Windows and doors"], ["permits", "Permits"],
+  ["price", "Price and what’s included"], ["windows", "Windows and doors"], ["permits", "Permits"],
   ["visit", "Visit fee"], ["payment", "Payments"], ["extra", "What could cost extra"],
   ["cleanup", "Cleanup"], ["terms", "Terms and warranty"],
 ];
 
-const missing = "Not stated in this quote.";
-const dagTerms = "The quote refers to separate contract terms. Warranty details are not stated.";
-const dagCleanup = "Daily cleanup and construction waste disposal are included.";
-const dagExtras = "If the west wall needs new framing, it could cost extra. The price also leaves out problems discovered after work starts, such as hidden damage.";
+const missing = "The quote doesn’t say.";
+const dagTerms = "The quote mentions a separate contract. Ask to see it and check if there’s a warranty.";
+const dagCleanup = "They’ll clean up each day and take away the construction waste.";
+const dagExtras = "If they need to rebuild the frame of the west wall or find damage after work starts, that could cost more.";
 
 export const quoteExamples = {
   northeast: {
     name: "DAG · Northeast corner room",
-    bestFor: "If you only need a window and two doors in the northeast room, this is the closest fit.",
-    clarify: "Confirm permit costs and what you’ll owe after the $5,740 deposit.",
+    bestFor: "This one makes sense if you just need to replace one window and two doors.",
+    clarify: "Ask if you’ll need to pay for a permit and when the rest of the money is due.",
     questions: {windows: "Can you confirm the total covers both buying and installing the window and both doors?", payment: "After the $5,740 deposit, what are the amounts and due dates for the rest?"},
     fields: {
       price: "$11,482.34 project estimate for one window, an entry door, and a storm door.",
       windows: "DAG supplies and installs the specified window and doors. Door installation charges are listed separately in the estimate.",
       finishes: "Interior and exterior trim work and related paint or stain are included.",
       permits: "The permit line says “None Specified” and lists $0.",
-      payment: "$5,740 due at signing. Later payments are mentioned without amounts or dates.",
+      payment: "$5,740 due at signing. The quote doesn’t say how much you’ll pay after that or when.",
       extra: "The estimate leaves out problems the contractor discovers after work starts, such as hidden damage.",
       cleanup: dagCleanup,
       terms: dagTerms,
@@ -39,15 +39,15 @@ export const quoteExamples = {
   },
   three: {
     name: "DAG · Three-season room",
-    bestFor: "If you want the three-season room with three insulated windows, floor tile and painting, this quote lists those items.",
-    clarify: "Confirm the window package, the price if the west wall needs new framing, and when the remaining payments are due.",
+    bestFor: "This one covers three insulated windows, floor tile, and painting. It’s for a three-season room.",
+    clarify: "I’d ask when the rest of the money is due and how much it could cost if they need to rebuild the west wall frame.",
     fields: {
-      price: "$25,820.05 estimated total with three insulated windows. That is the package the quote calls “Option A.”",
+      price: "$25,820.05 estimated total with three insulated windows. In the quote, “Option A” is the name for those windows.",
       finishes: "Painting and floor tile are included.",
       drainage: "Footing and drainage work are not listed.",
       windows: "DAG buys and installs three insulated windows and a storm door. The estimate includes the windows.",
       permits: "The permit line says “None Specified” and lists $0.",
-      payment: "$12,910 due at signing. Later payments are mentioned without amounts or dates.",
+      payment: "$12,910 due at signing. The quote doesn’t say how much you’ll pay after that or when.",
       extra: dagExtras,
       cleanup: dagCleanup,
       terms: dagTerms,
@@ -60,14 +60,14 @@ export const quoteExamples = {
   },
   four: {
     name: "DAG · Four-season room proposal",
-    bestFor: "If you want a room with more insulation and electrical work, this quote lists that larger scope.",
-    clarify: "Clarify this quote first if you need year-round use. The file says four-season, but the work heading says three-season. Ask if heating or cooling is included.",
+    bestFor: "This one includes more insulation and electrical work.",
+    clarify: "If you want to use the room all year, ask about this one first. The file says four-season, but the work description says three-season.",
     fields: {
-      price: "$46,291.93 project estimate. Includes insulation, electrical work, a raised concrete floor, and detectors. The file and scope heading name different room types.",
+      price: "$46,291.93 project estimate. Includes insulation, electrical work, a raised concrete floor, and detectors. Ask which type of room this price is for.",
       windows: "DAG lists three windows, one entry door, and one storm door, with separate prices for the product packages.",
       finishes: "Floor tile and wall painting are included.",
       permits: "Required permitting is listed at $1,550 and is included in the estimate.",
-      payment: "$23,145 due at signing. Later payments are mentioned without amounts or dates.",
+      payment: "$23,145 due at signing. The quote doesn’t say how much you’ll pay after that or when.",
       extra: dagExtras,
       cleanup: dagCleanup,
       terms: dagTerms,
@@ -81,8 +81,8 @@ export const quoteExamples = {
   },
   hadley: {
     name: "Hadley · Three-season room",
-    bestFor: "If footing and drainage are priorities and you plan to buy your own windows and door, this quote lists that work.",
-    clarify: "Ask for a fuller price first. Several repairs still need prices, the window and door purchases are yours, and payment dates are missing.",
+    bestFor: "This one lists work under the room to support it and help water drain away. You’ll need to buy the windows and door yourself.",
+    clarify: "Ask how much the whole job will cost, what you’ll have to buy, and when you’ll need to pay.",
     fields: {
       price: "$75/hour × 94 estimated hours = $7,050 for listed labor. $2,850 materials allowance. Several tasks still need a price.",
       finishes: "Painting and interior finish work still need a price.",
@@ -119,21 +119,21 @@ export function quoteDetail(quote, key) {
   if (key === "price") {
     hits.sort((a,b) => Number(/\b(total|lump sum|hourly|per hour)\b/i.test(b)) - Number(/\b(total|lump sum|hourly|per hour)\b/i.test(a)));
   }
-  return hits.length ? hits.slice(0, 2).join(" / ") : "No clear line found. Ask the contractor to confirm.";
+  return hits.length ? hits.slice(0, 2).join(" / ") : "We couldn’t find a clear answer in the quote.";
 }
 
 export function comparisonSummary(quotes) {
   if (quotes[0] === quotes[1]) return "You selected the same sample twice. Choose another quote to see the differences.";
   if (!quotes.every(quote => quote.fields)) {
-    return "Check whether both prices cover the same work. Start with the quote that leaves out a total, materials you need to buy, or payment dates.";
+    return "Before you pick the cheaper quote, check if it covers the same work. Start with the one where you’re less sure what you’ll pay or what you’ll need to buy yourself.";
   }
   if (quotes.includes(quoteExamples.four)) {
-    return "If you need year-round use, clarify the four-season proposal first. The file and work heading describe different room types. Ask for the exact scope and whether the price includes heating or cooling.";
+    return "Want to use the room all year? Ask DAG about the $46,291.93 quote first. The file says four-season, but the work description says three-season. Ask which room you’re paying for and whether that price includes heating and cooling.";
   }
   if (quotes.includes(quoteExamples.hadley)) {
-    return "Clarify Hadley’s total first. The labor estimate leaves several tasks unpriced, and you’ll need to buy the windows and door. Ask both contractors to price the same work before comparing totals.";
+    return "Ask Hadley for the full price first. Some repairs still need a price, and you’ll have to buy the windows and door. Then check what both contractors would charge for the same work.";
   }
-  return "The northeast quote fits a window-and-door job. The three-season quote covers a larger room project. If you need the larger job, clarify its possible framing costs and the remaining payment dates first.";
+  return "If you just need a window and two doors, the northeast quote is the closer fit. If you want the three-season room, ask about the cost of rebuilding the west wall frame and when the rest of the payments are due.";
 }
 
 function element(tag, value, className) {
@@ -300,7 +300,7 @@ export function setupQuoteExamples() {
     status.setAttribute("role", "status");
     const output = element("div", null, "quote-ai-result");
     const submit = action("Send quote text to Gemini", async () => {
-      status.textContent = "Reviewing the quote text…";
+      status.textContent = quotes.length === 1 ? "Reading your quote…" : "Reading your quotes…";
       output.replaceChildren();
       submit.disabled = true;
       try {
@@ -316,7 +316,7 @@ export function setupQuoteExamples() {
         output.append(card("Gemini summary", review.summary));
         const findings = review.findings.map(row => [
           quotes[row.quote - 1].name + " · " + row.topic,
-          row.evidence || "No supporting line found.",
+          row.evidence || "We couldn’t find this in the quote.",
           {text: row.meaning, ask: row.question},
         ]);
         output.append(table(["Quote and topic", "Wording from the quote", "What it means and what to ask"], findings));
@@ -343,16 +343,16 @@ export function setupQuoteExamples() {
     result.replaceChildren();
     result.append(
       element("h2", comparing ? "Compare your quotes" : "Review your quote"),
-      element("p", "Start with the biggest differences. Use the questions next to each detail before signing."),
+      element("p", "See what you’re paying for and what to ask the contractor before you sign."),
     );
     const overview = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
     for (const quote of quotes) {
-      const summary = card(quote.name, quote.bestFor ?? "Start by confirming the total price and who is responsible for buying materials.");
-      summary.append(element("p", quote.clarify ?? "The table pulls out matching lines from your quote. Check the full document for anything the table missed."));
+      const summary = card(quote.name, quote.bestFor ?? "Start with two things. How much will I pay, and what do I need to buy myself?");
+      summary.append(element("p", quote.clarify ?? "We pulled out parts of your quote below. Keep the full quote handy so you can check the details."));
       overview.append(summary);
     }
     result.append(overview);
-    if (comparing) result.append(card("Which quote fits your job?", comparisonSummary(quotes)));
+    if (comparing) result.append(card("Which one makes sense for your project?", comparisonSummary(quotes)));
     const fields = [
       ...quoteFields.slice(0, 2), ["finishes", "Painting and finishes"], ["drainage", "Footing and drainage"],
       ...quoteFields.slice(2),
