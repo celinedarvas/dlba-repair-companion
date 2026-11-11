@@ -18,6 +18,7 @@ function persist(){try{localStorage.setItem('repair-companion-v1',JSON.stringify
 function node(tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el}
 function open(stage){
  tab=stage;
+ document.body.classList.toggle("quote-screen", stage==="quote");
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
  for(const id of ['prep','quote','manual'])$(id).hidden=id!==tab;
  $('request').textContent=project().notes?'Your repair request: '+project().notes:'Add notes in Prepare for the call to keep your original request handy.';
@@ -32,7 +33,8 @@ function selectTrade(next){
  $('prepIntro').textContent='For '+trade.toLowerCase()+' work, have your repair notes and any photos or inspection documents you already have.';
  $('questions').replaceChildren(...[...data[trade],fee].map(x=>node('li',x[2])));
  for(const id of ['notes','quoteText','change'])$(id).value=project()[id];
- $('results').replaceChildren();$('changes').replaceChildren();open(tab);
+ $('changes').replaceChildren();open(tab);
+ document.dispatchEvent(new Event('quote-trade-change'));
 }
 for(const name of Object.keys(data)){const b=node('button',name);b.onclick=()=>selectTrade(name);$('trades').append(b)}
 for(const id of ['notes','quoteText','change'])$(id).oninput=()=>{
@@ -53,14 +55,14 @@ $('quoteFile').onchange=async event=>{
   if(request!==importRequest)return;
   $('quoteText').value=text;
   $('quoteText').oninput();
-  status.textContent='Imported '+file.name+'. Check the extracted text, then select Check the quote.';
+  status.textContent='Imported '+file.name+'. Check the extracted text, then review or compare it.';
  }catch(error){
   if(request===importRequest)status.textContent=error.message||'Could not read the file. You can paste the quote below.';
  }
 };
 function loadExample(stage){projectForExample();open(stage)}
 function projectForExample(){state.projects.Electrical={notes:example,quoteText:demo,change:'Add replacement of the third living room outlet for $150. No change to schedule.'};persist();selectTrade('Electrical')}
-$('sample').onclick=()=>loadExample('prep');$('quoteSample').onclick=()=>loadExample('quote');$('continue').onclick=()=>open('quote');
+$('sample').onclick=()=>loadExample('prep');$('continue').onclick=()=>open('quote');
 function findings(text,rules,target){
  const lines=text.split(/\n|(?<=\.)\s+/).filter(x=>x.trim());
  for(const [label,re,question] of rules){
@@ -109,3 +111,5 @@ if(location.hash === "#quote") document.querySelector('[data-tab="quote"]')?.cli
 if(location.hash === "#manual") document.querySelector('[data-tab="manual"]')?.click();
 
 document.querySelector('[data-tab="prep"]').onclick=()=>{location.href="/"};
+
+import('./quote-examples.mjs').then(({setupQuoteExamples})=>setupQuoteExamples({renderOriginal:$('review').onclick}));
