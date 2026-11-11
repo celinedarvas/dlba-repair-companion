@@ -1,3 +1,4 @@
+import { quoteHelp } from "../lib/quote-help.mjs";
 import { photoHelp } from "../lib/photo-help.mjs";
 import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
@@ -5,6 +6,7 @@ import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    if (new URL(request.url).pathname === "/api/quote-help") return quoteHelp(request, env);
     if (["/api/photo-help", "/api/photo-help/status"].includes(new URL(request.url).pathname)) return photoHelp(request, env);
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and

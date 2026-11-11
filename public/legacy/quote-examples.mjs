@@ -18,39 +18,50 @@ export const quoteFields = [
 const missing = "Not stated in this quote.";
 const dagTerms = "The quote refers to separate contract terms. Warranty details are not stated.";
 const dagCleanup = "Daily cleanup and construction waste disposal are included.";
-const dagExtras = "West wall reframing may add cost. The estimate excludes unknown conditions.";
+const dagExtras = "If the west wall needs new framing, it could cost extra. The price also leaves out problems discovered after work starts, such as hidden damage.";
 
 export const quoteExamples = {
   northeast: {
     name: "DAG · Northeast corner room",
+    bestFor: "If you only need a window and two doors in the northeast room, this is the closest fit.",
+    clarify: "Confirm permit costs and what you’ll owe after the $5,740 deposit.",
+    questions: {windows: "Can you confirm the total covers both buying and installing the window and both doors?", payment: "After the $5,740 deposit, what are the amounts and due dates for the rest?"},
     fields: {
       price: "$11,482.34 project estimate for one window, an entry door, and a storm door.",
       windows: "DAG supplies and installs the specified window and doors. Door installation charges are listed separately in the estimate.",
       finishes: "Interior and exterior trim work and related paint or stain are included.",
       permits: "The permit line says “None Specified” and lists $0.",
       payment: "$5,740 due at signing. Later payments are mentioned without amounts or dates.",
-      extra: "The estimate excludes unforeseen or unknown conditions.",
+      extra: "The estimate leaves out problems the contractor discovers after work starts, such as hidden damage.",
       cleanup: dagCleanup,
       terms: dagTerms,
     },
   },
   three: {
     name: "DAG · Three-season room",
+    bestFor: "If you want the three-season room with three insulated windows, floor tile and painting, this quote lists those items.",
+    clarify: "Confirm the window package, the price if the west wall needs new framing, and when the remaining payments are due.",
     fields: {
-      price: "$25,820.05 project estimate with Option A.",
+      price: "$25,820.05 estimated total with three insulated windows. That is the package the quote calls “Option A.”",
       finishes: "Painting and floor tile are included.",
-      drainage: "The quote does not list the footing trench or channel drain described by Hadley.",
-      windows: "DAG supplies and installs three windows and the specified storm door. The estimate includes the Option A window package.",
+      drainage: "Footing and drainage work are not listed.",
+      windows: "DAG buys and installs three insulated windows and a storm door. The estimate includes the windows.",
       permits: "The permit line says “None Specified” and lists $0.",
       payment: "$12,910 due at signing. Later payments are mentioned without amounts or dates.",
       extra: dagExtras,
       cleanup: dagCleanup,
       terms: dagTerms,
     },
-    questions: {windows: "Can you list my chosen window option and the updated total in writing?"},
+    questions: {
+      windows: "Can you confirm the three insulated windows are the package included in my total?",
+      payment: "After the $12,910 deposit, what are the amounts and due dates for the rest?",
+      extra: "If the west wall needs new framing or you find hidden damage, can you send the added price and wait for my written approval?",
+    },
   },
   four: {
     name: "DAG · Four-season room proposal",
+    bestFor: "If you want a room with more insulation and electrical work, this quote lists that larger scope.",
+    clarify: "Clarify this quote first if you need year-round use. The file says four-season, but the work heading says three-season. Ask if heating or cooling is included.",
     fields: {
       price: "$46,291.93 project estimate. Includes insulation, electrical work, a raised concrete floor, and detectors. The file and scope heading name different room types.",
       windows: "DAG lists three windows, one entry door, and one storm door, with separate prices for the product packages.",
@@ -61,19 +72,30 @@ export const quoteExamples = {
       cleanup: dagCleanup,
       terms: dagTerms,
     },
-    questions: {price: "Is this a three-season room or a four-season conditioned room? Does the price include any heating or cooling equipment?"},
+    questions: {
+      price: "Is this a three-season room or a four-season room I can heat and cool? Is the equipment included?",
+      permits: "Does the $1,550 cover all required permits, and will you handle them?",
+      payment: "After the $23,145 deposit, what are the amounts and due dates for the rest?",
+      extra: "If the west wall needs new framing or you find hidden damage, can you send the added price and wait for my written approval?",
+    },
   },
   hadley: {
     name: "Hadley · Three-season room",
+    bestFor: "If footing and drainage are priorities and you plan to buy your own windows and door, this quote lists that work.",
+    clarify: "Ask for a fuller price first. Several repairs still need prices, the window and door purchases are yours, and payment dates are missing.",
     fields: {
       price: "$75/hour × 94 estimated hours = $7,050 for listed labor. $2,850 materials allowance. Several tasks still need a price.",
       finishes: "Painting and interior finish work still need a price.",
       drainage: "Footing and channel drain work are listed with estimated hours.",
       windows: "The homeowner supplies the windows and door. Hadley lists installation in the labor estimate.",
-      extra: "Roofing, insulation, interior finishes, painting, and finish electrical are marked TBD. A 15% markup applies to materials the contractor brings.",
+      extra: "Roofing, insulation, interior finishes, painting, and finish electrical still need prices. The contractor adds 15% to the cost of materials they bring.",
       cleanup: "The quote lists a $100 waste disposal allowance.",
     },
-    questions: {price: "Can you price the tasks still marked TBD and confirm whether the $2,850 allowance already includes the 15% markup?"},
+    questions: {
+      price: "Can you price the unfinished items and tell me if the $2,850 materials budget already includes the extra 15%?",
+      windows: "Which windows and door do I need to buy, and does your estimate cover installing all of them?",
+      extra: "Can you estimate the five unpriced tasks in writing and get my approval before doing extra work?",
+    },
   },
 };
 
@@ -92,8 +114,26 @@ const patterns = {
 
 export function quoteDetail(quote, key) {
   if (quote.fields) return quote.fields[key] ?? missing;
-  const line = quote.text.split(/\n|(?<=\.)\s+/).find(part => patterns[key].test(part));
-  return line ? "Quote mentions: " + line.trim() : missing;
+  const lines = quote.text.split(/\n|(?<=\.)\s+/).map(part => part.trim()).filter(Boolean);
+  const hits = lines.filter(line => patterns[key].test(line));
+  if (key === "price") {
+    hits.sort((a,b) => Number(/\b(total|lump sum|hourly|per hour)\b/i.test(b)) - Number(/\b(total|lump sum|hourly|per hour)\b/i.test(a)));
+  }
+  return hits.length ? hits.slice(0, 2).join(" / ") : "No clear line found. Ask the contractor to confirm.";
+}
+
+export function comparisonSummary(quotes) {
+  if (quotes[0] === quotes[1]) return "You selected the same sample twice. Choose another quote to see the differences.";
+  if (!quotes.every(quote => quote.fields)) {
+    return "Check whether both prices cover the same work. Start with the quote that leaves out a total, materials you need to buy, or payment dates.";
+  }
+  if (quotes.includes(quoteExamples.four)) {
+    return "If you need year-round use, clarify the four-season proposal first. The file and work heading describe different room types. Ask for the exact scope and whether the price includes heating or cooling.";
+  }
+  if (quotes.includes(quoteExamples.hadley)) {
+    return "Clarify Hadley’s total first. The labor estimate leaves several tasks unpriced, and you’ll need to buy the windows and door. Ask both contractors to price the same work before comparing totals.";
+  }
+  return "The northeast quote fits a window-and-door job. The three-season quote covers a larger room project. If you need the larger job, clarify its possible framing costs and the remaining payment dates first.";
 }
 
 function element(tag, value, className) {
@@ -103,10 +143,9 @@ function element(tag, value, className) {
   return item;
 }
 
-export function setupQuoteExamples({renderOriginal}) {
+export function setupQuoteExamples() {
   const byId = id => document.getElementById(id);
   const result = byId("results");
-  const questionView = byId("quoteQuestions");
   const picks = [byId("quoteExample1"), byId("quoteExample2")];
   const texts = [byId("quoteText"), byId("secondQuoteText")];
   let secondImport = 0;
@@ -121,7 +160,11 @@ export function setupQuoteExamples({renderOriginal}) {
   }
 
   function show(id) {
-    for (const view of ["quoteStart", "quoteForm", "results", "quoteQuestions"]) {
+    if (id !== "results") {
+      const key = byId("quoteGeminiKey");
+      if (key) key.value = "";
+    }
+    for (const view of ["quoteStart", "quoteForm", "results"]) {
       byId(view).hidden = view !== id;
     }
     const heading = byId(id).querySelector("h2, h3");
@@ -206,33 +249,6 @@ export function setupQuoteExamples({renderOriginal}) {
     return item;
   }
 
-  function questionScreen(quotes) {
-    questionView.replaceChildren(
-      element("h2", "Questions to ask before signing"),
-      element("p", "Ask the contractor to put the answers in the updated quote."),
-      card("Ask about surprise costs", questions.extra),
-    );
-    const grid = element("div", null, "quote-grid" + (quotes.length === 1 ? " quote-grid-single" : ""));
-    for (const quote of quotes) {
-      const prompt = quoteFields.map(([key]) => quote.questions?.[key] ?? questions[key]);
-      const panel = element("section", null, "quote-card quote-card-white");
-      panel.append(element("h3", "Ask " + quote.name));
-      const list = element("ul");
-      list.append(...prompt.map(value => element("li", value)));
-      const status = element("p", "", "fine");
-      status.setAttribute("role", "status");
-      panel.append(list, action("Copy questions", async () => {
-        try { await navigator.clipboard.writeText(prompt.map(q => "• " + q).join("\n")); status.textContent = "Questions copied."; }
-        catch { status.textContent = "Select and copy the questions above."; }
-      }), status);
-      grid.append(panel);
-    }
-    const buttons = element("div", null, "quote-actions");
-    buttons.append(action(comparing ? "Back to comparison" : "Back to quote review", () => show("results"), true));
-    questionView.append(grid, buttons);
-    show("quoteQuestions");
-  }
-
   function table(headers, rows, single = false) {
     const output = element("table", null, single ? "quote-table quote-table-single" : "quote-table");
     const head = element("thead");
@@ -248,7 +264,15 @@ export function setupQuoteExamples({renderOriginal}) {
       const row = element("tr");
       const title = element("th", label);
       title.scope = "row";
-      row.append(title, ...values.map(value => element("td", value)));
+      row.append(title, ...values.map(value => {
+        const cell = element("td", typeof value === "string" ? value : value.text);
+        if (value.ask) {
+          const ask = element("p", null, "quote-followup");
+          ask.append(element("strong", "Ask: "), document.createTextNode(value.ask));
+          cell.append(ask);
+        }
+        return cell;
+      }));
       body.append(row);
     }
     output.append(head, body);
@@ -257,6 +281,54 @@ export function setupQuoteExamples({renderOriginal}) {
     wrap.setAttribute("aria-label", "Quote details table");
     wrap.append(output);
     return wrap;
+  }
+
+  function makeAiPanel(quotes) {
+    const panel = element("details", null, "quote-ai");
+    panel.append(element("summary", "Ask Gemini to explain these quotes"));
+    panel.append(element("p", "Gemini can explain the wording, compare what each quote covers, and suggest questions based on what you uploaded. This sends the extracted quote text to Google. Remove personal details from the text first.", "fine"));
+    const keyLabel = element("label", "Gemini API key");
+    const key = element("input");
+    key.id = "quoteGeminiKey";
+    key.type = "password";
+    key.autocomplete = "off";
+    key.spellcheck = false;
+    key.maxLength = 4096;
+    keyLabel.htmlFor = key.id;
+    const note = element("p", "Use a free-tier project with billing off. The key is cleared after each request.", "fine");
+    const status = element("p");
+    status.setAttribute("role", "status");
+    const output = element("div", null, "quote-ai-result");
+    const submit = action("Send quote text to Gemini", async () => {
+      status.textContent = "Reviewing the quote text…";
+      output.replaceChildren();
+      submit.disabled = true;
+      try {
+        const sourceTexts = quotes.map(q => q.text ?? Object.entries(q.fields).map(([field, value]) => field + ": " + value).join("\n"));
+        const response = await fetch("/api/quote-help", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({quotes: sourceTexts, geminiApiKey: key.value.trim()}),
+        });
+        const review = await response.json();
+        if (!response.ok) throw Error(review.error || "Gemini couldn’t review the quote.");
+        status.textContent = "";
+        output.append(card("Gemini summary", review.summary));
+        const findings = review.findings.map(row => [
+          quotes[row.quote - 1].name + " · " + row.topic,
+          row.evidence || "No supporting line found.",
+          {text: row.meaning, ask: row.question},
+        ]);
+        output.append(table(["Quote and topic", "Wording from the quote", "What it means and what to ask"], findings));
+      } catch (error) {
+        status.textContent = error.message || "Gemini couldn’t review the quote.";
+      } finally {
+        key.value = "";
+        submit.disabled = false;
+      }
+    });
+    panel.append(keyLabel, key, note, submit, status, output);
+    return panel;
   }
 
   function review() {
@@ -269,49 +341,47 @@ export function setupQuoteExamples({renderOriginal}) {
       return;
     }
     result.replaceChildren();
-    if (!comparing && !first.fields) {
-      renderOriginal();
-      result.prepend(element("h2", "Review your quote"));
-      result.append(element("p", "Check the extracted wording with your contractor.", "fine"));
-    } else if (!comparing) {
-      result.append(
-        element("h2", first.name),
-        element("p", "See what the estimate covers and what to ask before paying a deposit."),
-      );
-      const totals = element("div", null, "quote-grid");
-      if (first === quoteExamples.three) {
-        totals.append(card("$25,820.05 project estimate", "Includes Option A, the insulated window package."),
-          card("$12,910 due at signing", "The quote mentions later payments. Ask for the amounts and due dates."));
-      } else {
-        totals.append(card("Price and scope", quoteDetail(first, "price")),
-          card("Payments", quoteDetail(first, "payment")));
-      }
-      result.append(totals);
-      const fields = [["windows", "Windows and doors"], ["visit", "Visit fee"], ["permits", "Permits"], ["cleanup", "Cleanup"], ["extra", "Extra repairs"], ["terms", "Terms and warranty"]];
-      if (first !== quoteExamples.three) fields.unshift(["price", "Price and scope"]);
-      result.append(table(["What to check", "What the quote says", "What to ask"], fields.map(([key, title]) =>
-        [title, quoteDetail(first, key), first.questions?.[key] ?? questions[key]]), true));
-    } else {
-      const samplePair = quotes.includes(quoteExamples.three) && quotes.includes(quoteExamples.hadley);
-      result.append(
-        element("h2", "Compare your quotes"),
-        element("p", samplePair
-          ? "Both quotes describe a three-season room. They cover different work and use different pricing."
-          : "See what each quote covers and where the contractor needs to clarify details."),
-        card("Check the work before comparing the totals", "Ask both contractors to price the same work, including materials you would need to buy yourself."),
-      );
-      const fields = [["price", "Price"], ["windows", "Windows and door"], ["finishes", "Painting and finishes"], ["drainage", "Footing and drainage"], ["fees", "Fees and permits"], ["extra", "What could cost extra"], ["payment", "Payments"]];
-      const value = (quote, key) => key === "fees"
-        ? "Visit fee: " + quoteDetail(quote, "visit") + " Permits: " + quoteDetail(quote, "permits")
-        : quoteDetail(quote, key);
-      result.append(table(["What to check", ...quotes.map(q => q.name)], fields.map(([key, title]) =>
-        [title, ...quotes.map(quote => value(quote, key))])));
-      if (quotes.some(q => !q.fields)) {
-        result.append(element("p", "For uploaded quotes, check the extracted wording. A matching line may need more context.", "fine"));
-      }
+    result.append(
+      element("h2", comparing ? "Compare your quotes" : "Review your quote"),
+      element("p", "Start with the biggest differences. Use the questions next to each detail before signing."),
+    );
+    const overview = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
+    for (const quote of quotes) {
+      const summary = card(quote.name, quote.bestFor ?? "Start by confirming the total price and who is responsible for buying materials.");
+      summary.append(element("p", quote.clarify ?? "The table pulls out matching lines from your quote. Check the full document for anything the table missed."));
+      overview.append(summary);
     }
+    result.append(overview);
+    if (comparing) result.append(card("Which quote fits your job?", comparisonSummary(quotes)));
+    const fields = [
+      ...quoteFields.slice(0, 2), ["finishes", "Painting and finishes"], ["drainage", "Footing and drainage"],
+      ...quoteFields.slice(2),
+    ];
+    const rowQuestions = [];
+    const rows = fields.map(([key, title]) => [
+      title,
+      ...quotes.map(quote => {
+        const ask = quote.questions?.[key] ?? questions[key]
+          ?? (key === "finishes" ? "Does the price include painting and finishing?" : "Is footing or drainage work needed, and is it included?");
+        rowQuestions.push({quote: quote.name, title, ask});
+        return {text: quoteDetail(quote, key), ask};
+      }),
+    ]);
+    result.append(table(["What to check", ...quotes.map(q => q.name)], rows));
+    if (quotes.some(q => !q.fields)) result.append(makeAiPanel(quotes));
     const buttons = element("div", null, "quote-actions");
-    buttons.append(action("Back", () => show("quoteForm"), true), action("Review questions", () => questionScreen(quotes)));
+    const copyStatus = element("p", "", "fine");
+    copyStatus.setAttribute("role", "status");
+    buttons.append(action("Back", () => show("quoteForm"), true), action("Copy questions from the table", async () => {
+      try {
+        const text = rowQuestions.map(q => q.quote + " · " + q.title + "\n" + q.ask).join("\n\n");
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = "Questions copied.";
+      } catch {
+        copyStatus.textContent = "You can select and copy the questions directly from the table.";
+      }
+    }));
+    result.append(copyStatus);
     if (!comparing) {
       buttons.append(action("Compare another quote", () => {
         comparing = true;

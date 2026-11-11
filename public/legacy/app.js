@@ -112,4 +112,4 @@ if(location.hash === "#manual") document.querySelector('[data-tab="manual"]')?.c
 
 document.querySelector('[data-tab="prep"]').onclick=()=>{location.href="/"};
 
-import('./quote-examples.mjs').then(({setupQuoteExamples})=>setupQuoteExamples({renderOriginal:$('review').onclick}));
+import('./quote-examples.mjs').then(({setupQuoteExamples})=>setupQuoteExamples());
