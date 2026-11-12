@@ -282,6 +282,15 @@
       ]
     },
     {
+      "name": "Cruse Construction",
+      "trades": [
+        "General"
+      ],
+      "phone": "313-832-2866",
+      "website": "https://cruseconstruction.com/",
+      "area": "Detroit and nearby communities"
+    },
+    {
       "name": "IB Electric",
       "trades": [
         "Electrical"
@@ -332,6 +341,67 @@
         42.400740875118,
         -83.010833981918
       ]
+    },
+    {
+      "name": "Motor City Plumbing and Drain",
+      "trades": [
+        "Plumbing"
+      ],
+      "phone": "586-585-1862",
+      "website": "https://motorcityplumber.com/contact-us/",
+      "area": "Metro Detroit",
+      "address": "30367 Gratiot Ave, Roseville, MI 48066",
+      "coords": [
+        42.519712854419,
+        -82.922631298621
+      ]
+    },
+    {
+      "name": "Mr. Rooter Plumbing of Detroit",
+      "trades": [
+        "Plumbing"
+      ],
+      "phone": "888-907-7322",
+      "website": "https://www.mrrooter.com/detroit/about-us/contact/",
+      "area": "Detroit"
+    },
+    {
+      "name": "Randazzo Heating, Cooling & Electrical",
+      "trades": [
+        "Electrical",
+        "Heating and cooling"
+      ],
+      "phone": "586-209-4268",
+      "website": "https://callrandazzo.com/contact/",
+      "area": "Detroit and Southeast Michigan",
+      "address": "51327 Quadrate Dr, Macomb, MI 48042",
+      "coords": [
+        42.674154868663,
+        -82.963902784029
+      ]
+    },
+    {
+      "name": "Streamline Electric",
+      "trades": [
+        "Electrical"
+      ],
+      "phone": "877-830-2377",
+      "website": "https://www.prostreamline.com/",
+      "area": "Detroit and Southeast Michigan",
+      "address": "3939 Bellevue St Suite 100, Detroit, MI 48207",
+      "coords": [
+        42.366131326354,
+        -83.020436206376
+      ]
+    },
+    {
+      "name": "Team Yagiela",
+      "trades": [
+        "General"
+      ],
+      "phone": "248-763-5248",
+      "website": "https://www.teamyagiela.com/contact",
+      "area": "Detroit and nearby communities"
     },
     {
       "name": "WaterWork Plumbing",
