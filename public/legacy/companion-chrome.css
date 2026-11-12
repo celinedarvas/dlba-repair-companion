@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
   --dlba-ink: #252021;
@@ -6,8 +6,8 @@
   --dlba-blue: #00aeef;
   --dlba-surface: #f6f7f8;
   --dlba-line: #d6dce0;
-  --dlba-body: "Open Sans", Arial, sans-serif;
-  --dlba-heading: Montserrat, Arial, sans-serif;
+  --dlba-body: Inter, Arial, sans-serif;
+  --dlba-heading: var(--dlba-body);
 }
 .companion-shell {
   --navy: var(--dlba-navy);
@@ -45,7 +45,7 @@
   line-height: normal;
   color: var(--dlba-ink);
   font-family: var(--dlba-heading);
-  font-weight: 600;
+  font-weight: 400;
   text-decoration: none;
 }
 .companion-shell .quote-site-links a:hover { text-decoration: underline; }
@@ -71,7 +71,7 @@
 .companion-shell .quote-hero h1 {
   text-align: left;
   color: #fff;
-  font: 800 44px/1.2 var(--dlba-heading);
+  font: 700 48px/1.2 var(--dlba-heading);
   letter-spacing: -.025em;
   margin: 0;
 }
@@ -94,7 +94,7 @@
   border-radius: 0;
   background: var(--dlba-surface);
   color: var(--navy);
-  font: 700 14px/1.25 var(--dlba-heading);
+  font: 600 14px/1.25 var(--dlba-heading);
   text-decoration: none;
   text-align: center;
   padding: 5px 10px;
