@@ -35,7 +35,8 @@ h2{letter-spacing:-.02em}
 .quote-screen main>nav button{width:214px;height:41px;border:0;background:#efefef;color:#1299ce;font-size:14px;font-weight:600;padding:0 10px}
 .quote-screen main>nav button[aria-pressed=true]{color:#fff;background:var(--quote-blue);box-shadow:none}
 .quote-screen nav b{font-weight:600;opacity:1;margin-right:3px}
-.quote-screen .workspace{grid-template-columns:214px minmax(0,1fr);gap:16px}
+.quote-screen .workspace{grid-template-columns:minmax(0,1fr)}
+.quote-screen .workspace>aside{display:none}
 .quote-screen aside,.quote-screen #quote{border:2px solid #d6d6d6;border-radius:0;background:#fff}
 .quote-screen aside{padding:31px 14px}
 .quote-screen aside .eyebrow,.quote-screen aside .aside-note{display:none}
@@ -80,8 +81,8 @@ h2{letter-spacing:-.02em}
 .quote-screen .quote-table tbody tr:nth-child(even){background:#f5f7f9}
 .quote-screen .quote-table thead{background:#edf7fc}
 .quote-screen #quoteInputError{color:#8b2525}
-@media(max-width:1050px){.quote-header{padding-right:3%}.quote-site-links{gap:16px}.quote-screen .workspace{grid-template-columns:180px minmax(0,1fr)}.quote-screen main>nav{gap:14px}}
-@media(max-width:720px){.quote-header{height:116px;border-top-width:16px;padding:10px 18px}.quote-header img{width:145px;height:80px}.quote-site-links{display:none}.quote-hero{height:112px;padding:34px 16px 0}.quote-hero h1{font-size:34px}.quote-screen main{padding:0 16px 30px}.quote-screen main>nav{gap:6px;margin:16px 0}.quote-screen main>nav button{flex:1;width:auto;height:auto;min-height:41px;padding:5px;font-size:12px}.quote-screen .workspace{grid-template-columns:minmax(0,1fr);gap:10px}.quote-screen aside{padding:8px}.quote-screen #trades{display:flex;gap:6px}.quote-screen #trades button,.quote-screen #trades button:last-child{flex:1;width:auto;padding:8px;font-size:13px}.quote-screen #quote{padding:18px 15px 25px;min-height:0}.quote-grid{grid-template-columns:minmax(0,1fr)}.quote-screen .quote-table{min-width:570px}}
+@media(max-width:1050px){.quote-header{padding-right:3%}.quote-site-links{gap:16px}.quote-screen main>nav{gap:14px}}
+@media(max-width:720px){.quote-header{height:116px;border-top-width:16px;padding:10px 18px}.quote-header img{width:145px;height:80px}.quote-site-links{display:none}.quote-hero{height:112px;padding:34px 16px 0}.quote-hero h1{font-size:34px}.quote-screen main{padding:0 16px 30px}.quote-screen main>nav{gap:6px;margin:16px 0}.quote-screen main>nav button{flex:1;width:auto;height:auto;min-height:41px;padding:5px;font-size:12px}.quote-screen #quote{padding:18px 15px 25px;min-height:0}.quote-grid{grid-template-columns:minmax(0,1fr)}.quote-screen .quote-table{min-width:570px}}
 
 .quote-screen .quote-table .quote-followup{margin:8px 0 0;color:#00466c;font-size:14px;line-height:1.35}
 .quote-screen .quote-ai{margin:0;padding:14px 18px;background:#edf7fc}
