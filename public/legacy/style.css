@@ -97,7 +97,8 @@ h2{letter-spacing:-.02em}
 @media(pointer:coarse){.quote-screen .quote-view button.quote-copy-question{min-width:44px;min-height:44px}}
 .quote-screen .quote-copy-status{grid-column:1/-1;display:block;color:var(--navy);font-size:13px}
 .quote-screen .quote-copy-status:not(:empty){margin-top:5px}
-.quote-screen .quote-overview>summary{cursor:pointer;background:var(--dlba-surface);color:var(--dlba-navy);border:1px solid #84bddb;padding:12px 16px;font-weight:700}
+.quote-screen .quote-overview{margin-top:4px;padding:16px 0 0;border:0;border-top:2px solid var(--dlba-line);background:transparent}
+.quote-screen .quote-overview>summary{cursor:pointer;background:#e8f6fc;color:var(--dlba-navy);border:1px solid #84bddb;padding:12px 16px;font-weight:700}
 .quote-screen .quote-overview>summary:hover{background:#d3ecfa}
 .quote-screen .quote-overview>summary:focus-visible{outline:2px solid var(--dlba-navy);outline-offset:2px}
 .quote-screen .quote-overview .quote-grid{margin-top:12px}
