@@ -40,7 +40,7 @@ export const quoteExamples = {
   three: {
     name: "DAG · Three-season room",
     bestFor: "This one covers three insulated windows, floor tile, and painting. It’s for a three-season room.",
-    clarify: "I’d ask when the rest of the money is due and how much it could cost if they need to rebuild the west wall frame.",
+    clarify: "The quote gives the deposit, but the rest of the payment schedule is unclear. Rebuilding the west wall frame could cost extra.",
     fields: {
       price: "$25,820.05 estimated total with three insulated windows. In the quote, “Option A” is the name for those windows.",
       finishes: "Painting and floor tile are included.",
@@ -61,7 +61,7 @@ export const quoteExamples = {
   four: {
     name: "DAG · Four-season room proposal",
     bestFor: "This one includes more insulation and electrical work.",
-    clarify: "If you want to use the room all year, ask about this one first. The file says four-season, but the work description says three-season.",
+    clarify: "The file says four-season, but the work description says three-season. Check if the room will have heating and cooling.",
     fields: {
       price: "$46,291.93 project estimate. Includes insulation, electrical work, a raised concrete floor, and detectors. Ask which type of room this price is for.",
       windows: "DAG lists three windows, one entry door, and one storm door, with separate prices for the product packages.",
@@ -82,7 +82,7 @@ export const quoteExamples = {
   hadley: {
     name: "Hadley · Three-season room",
     bestFor: "This one lists work under the room to support it and help water drain away. You’ll need to buy the windows and door yourself.",
-    clarify: "Ask how much the whole job will cost, what you’ll have to buy, and when you’ll need to pay.",
+    clarify: "Some work still needs a price, and you’ll need to buy the windows and door. Ask what the whole job will cost.",
     fields: {
       price: "$75/hour × 94 estimated hours = $7,050 for listed labor. $2,850 materials allowance. Several tasks still need a price.",
       finishes: "Painting and interior finish work still need a price.",
@@ -360,11 +360,9 @@ export function setupQuoteExamples() {
     result.append(
       element("h2", comparing ? "Compare your quotes" : "Review your quote"),
     );
-    if (comparing) result.append(card("What to check first", comparisonSummary(quotes)));
     const overview = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
     for (const quote of quotes) {
       const summary = card(quote.name, quote.bestFor ?? "Start with two things. How much will I pay, and what do I need to buy myself?");
-      summary.append(element("p", quote.clarify ?? "We pulled out parts of your quote below. Keep the full quote handy so you can check the details."));
       overview.append(summary);
     }
     const fields = [
@@ -378,30 +376,33 @@ export function setupQuoteExamples() {
         const ask = quote.questions?.[key] ?? questions[key]
           ?? (key === "finishes" ? "Does the price include painting and finishing?" : "Is footing or drainage work needed, and is it included?");
         const text = quoteDetail(quote, key);
-        rowQuestions.push({quote, key, title, ask, text});
+        rowQuestions.push({quote, key, title, ask});
         return {text, ask};
       }),
     ]);
-    const priorities = [
-      ["price", quoteExamples.four, "Check what work the price covers."],
-      ["windows", quoteExamples.hadley, "Find out what you’ll need to buy yourself."],
-      ["payment", null, "Know what you owe and when."],
-    ];
-    const top = element("div", null, "quote-grid quote-priorities");
-    for (const [key, preferred, why] of priorities) {
-      const options = rowQuestions.filter(row => row.key === key);
-      const row = options.find(item => item.quote === preferred)
-        ?? options.find(item => /quote doesn’t say|couldn’t find a clear answer/.test(item.text))
-        ?? options.find(item => item.quote.questions?.[key])
-        ?? options[0];
-      const item = card(row.title, why);
-      if (comparing) item.append(element("p", row.quote.name, "fine"));
-      item.append(element("p", row.ask, "quote-followup"), ...copyQuestion(row.ask));
+    const top = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
+    for (const [index, quote] of quotes.entries()) {
+      const title = comparing ? `Quote ${index + 1} · ${quote.name.replace(/^Your quote \d+$/, "Your upload")}` : quote.name;
+      const item = element("section", null, "quote-card quote-priority-card");
+      item.append(
+        element("h3", title),
+        element("h4", "What to check first"),
+        element("p", quote.clarify ?? "Check what the total covers and when you’ll need to pay."),
+        element("h4", "Questions to ask before you sign"),
+      );
+      const firstTopic = quote === quoteExamples.three ? "windows" : quote === quoteExamples.northeast ? "permits" : "price";
+      for (const key of [firstTopic, "payment"]) {
+        const {ask} = rowQuestions.find(row => row.quote === quote && row.key === key);
+        const question = element("div", null, "quote-priority-question");
+        question.append(element("p", ask), ...copyQuestion(ask));
+        item.append(question);
+      }
       top.append(item);
     }
-    result.append(element("h3", "Questions to ask before you sign"), top);
+    result.append(top);
     const details = element("details", null, "quote-overview");
     details.append(element("summary", comparing ? "See the full comparison" : "See all quote details"));
+    if (comparing) details.append(element("p", comparisonSummary(quotes)));
     details.append(overview, table(["What to check", ...quotes.map(q => q.name)], rows));
     result.append(details);
     if (quotes.some(q => !q.fields)) result.append(makeAiPanel(quotes));
