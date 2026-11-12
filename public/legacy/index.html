@@ -38,40 +38,40 @@
 </div>
 <div id="quoteForm" class="quote-view" hidden>
   <h2 id="uploadTitle">Upload one quote</h2>
-  <p id="uploadIntro">Add a PDF or paste the quote text.</p>
+  <p id="uploadIntro">Upload a file or paste the quote text.</p>
   <div class="quote-grid" id="quoteFiles">
     <div class="quote-card">
       <h3 id="firstQuoteLabel">Quote</h3>
       <p id="quoteName1"></p>
-      <details id="quoteSource1" class="quote-source">
-        <summary>Choose a different file</summary>
-        <label for="quoteExample1">Choose a sample or use your own quote</label>
-        <select id="quoteExample1"><option value="">Use my own quote</option></select>
-        <div id="ownQuote1">
-          <label for="quoteFile">Upload a quote</label>
+        <div id="ownQuote1" class="quote-upload-fields">
+          <label for="quoteFile">Upload your quote</label>
           <input id="quoteFile" type="file" accept=".pdf,.txt,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,image/jpeg,image/png,image/webp" aria-describedby="fileHelp fileStatus">
           <p id="fileHelp" class="fine">PDF, TXT, JPG, PNG, or WebP, up to 10 MB. Photos and scans use Gemini.</p>
           <p id="fileStatus" class="fine" role="status"></p>
-          <label for="quoteText">Quote text</label>
+          <label for="quoteText">Or paste your quote</label>
           <textarea id="quoteText" placeholder="Paste the scope of work, price, and any terms here."></textarea>
         </div>
+      <details id="quoteSource1" class="quote-source">
+        <summary>Try a sample quote</summary>
+        <label for="quoteExample1">Sample quote</label>
+        <select id="quoteExample1"><option value="">Use my own quote</option></select>
       </details>
     </div>
     <div id="secondQuote" class="quote-card" hidden>
       <h3>Quote 2</h3>
       <p id="quoteName2"></p>
-      <details id="quoteSource2" class="quote-source">
-        <summary>Choose a different file</summary>
-        <label for="quoteExample2">Choose a sample or use your own second quote</label>
-        <select id="quoteExample2"><option value="">Use my own quote</option></select>
-        <div id="ownQuote2">
+        <div id="ownQuote2" class="quote-upload-fields">
           <label for="secondQuoteFile">Upload a second quote</label>
           <input id="secondQuoteFile" type="file" accept=".pdf,.txt,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,image/jpeg,image/png,image/webp" aria-describedby="secondFileHelp secondFileStatus">
           <p id="secondFileHelp" class="fine">PDF, TXT, JPG, PNG, or WebP, up to 10 MB. Photos and scans use Gemini.</p>
           <p id="secondFileStatus" class="fine" role="status"></p>
-          <label for="secondQuoteText">Second quote text</label>
+          <label for="secondQuoteText">Or paste the second quote</label>
           <textarea id="secondQuoteText" placeholder="Paste the second quote here."></textarea>
         </div>
+      <details id="quoteSource2" class="quote-source">
+        <summary>Try a sample quote</summary>
+        <label for="quoteExample2">Sample quote for Quote 2</label>
+        <select id="quoteExample2"><option value="">Use my own quote</option></select>
       </details>
     </div>
   </div>
@@ -82,7 +82,6 @@
     <div class="quote-actions"><button id="saveFirstVersion" type="button">Save quote 1</button><button id="saveSecondVersion" type="button" hidden>Save quote 2</button></div>
   </details>
   <div class="quote-actions"><button id="quoteBack" class="secondary">Back</button><button id="review">Review quote</button></div>
-  <p id="uploadNote" class="fine"></p>
   <p id="quoteInputError" role="alert" hidden></p>
   <p id="request" hidden></p>
   <details id="changeOrderPanel" hidden><summary>Check a change order</summary><label for="change">Paste the proposed change</label><textarea id="change" placeholder="Describe or paste the proposed extra work."></textarea><button id="compare">Compare with original quote</button><div id="changes" aria-live="polite"></div></details>
@@ -91,7 +90,7 @@
 </section>
 <section id="manual" class="panel" hidden>
   <h2>My Home Manual</h2>
-  <p>Keep track of what you bought and what work was done on your home.</p>
+  <p>Save what you fixed, what you bought, and when your warranties end.</p>
   <div id="recordFilters" hidden>
     <label for="recordFilter">Show records for</label>
     <select id="recordFilter"><option value="">All repairs and equipment</option></select>
