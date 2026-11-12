@@ -103,11 +103,13 @@ $('recordFilter').onchange=()=>{
  showRecords();
 };
 function showRecords(){
+ const activeRepair=$('recordFilter').value;
+ $('recordFilters').hidden=!state.records.length||(!activeRepair&&!state.records.some(record=>record.repair));
  renderManual(state.records,r=>{
   state.records=state.records.filter(item=>item!==r);
   persist();
   showRecords();
- },$('recordFilter').value);
+ },activeRepair);
 }
 $('record').onsubmit=e=>{
  e.preventDefault();
@@ -118,11 +120,10 @@ $('record').onsubmit=e=>{
  $('saveStatus').textContent=saved?'Record saved in this browser.':'Record added for this session. Browser storage was unavailable.';showRecords();
 };
 const initialTrade=new URLSearchParams(location.search).get('trade');
+if(location.hash === "#quote") tab='quote';
+if(location.hash === "#manual") tab='manual';
 selectTrade(Object.hasOwn(data,initialTrade)?initialTrade:'Electrical');
 try { const callNotes=localStorage.getItem('dlba-call-'+trade); if(callNotes){project().notes=callNotes;$('notes').value=callNotes;persist();} } catch {}
-
-if(location.hash === "#quote") document.querySelector('[data-tab="quote"]')?.click();
-if(location.hash === "#manual") document.querySelector('[data-tab="manual"]')?.click();
 
 document.querySelector('[data-tab="prep"]').onclick=()=>{location.href="/"};
 
