@@ -90,8 +90,13 @@ h2{letter-spacing:-.02em}
 .quote-screen .quote-ai-result{display:grid;gap:14px}
 .quote-screen .quote-view>p[role=status]:empty,.quote-screen .quote-ai p[role=status]:empty{display:none}
 
-.quote-screen .quote-copy-question{margin:6px 0 0;padding:5px 9px;font-size:13px;line-height:1.2}
-.quote-screen .quote-copy-status{display:block;color:var(--navy);font-size:13px}
+.quote-question-with-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-items:start}
+.quote-question-with-copy>p{margin:8px 0 0}
+.quote-screen .quote-view button.quote-copy-question{min-width:36px;min-height:36px;margin:0;padding:7px;border:0;background:transparent;color:var(--navy)}
+.quote-screen .quote-view button.quote-copy-question:hover{background:#e5f4fc}
+.quote-copy-question svg{display:block;width:20px;height:20px}
+@media(pointer:coarse){.quote-screen .quote-view button.quote-copy-question{min-width:44px;min-height:44px}}
+.quote-screen .quote-copy-status{grid-column:1/-1;display:block;color:var(--navy);font-size:13px}
 .quote-screen .quote-copy-status:not(:empty){margin-top:5px}
 .quote-screen .quote-overview>summary{cursor:pointer;background:#e5f4fc;color:#00466c;border:1px solid #84bddb;padding:12px 16px;font-weight:700}
 .quote-screen .quote-overview>summary:hover{background:#d3ecfa}
