@@ -1,3 +1,5 @@
+import { supabaseData } from "../lib/supabase-data.mjs";
+import { homeManualRecords } from "../lib/home-manual-records.mjs";
 import { contractorDirectory } from "../lib/contractor-directory.mjs";
 import { repairGuide } from "../lib/repair-guide.mjs";
 import { quoteScan } from "../lib/quote-scan.mjs";
@@ -9,7 +11,16 @@ import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
-    if (new URL(request.url).pathname === "/api/contractors") return contractorDirectory(request, env.DB);
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/contractors" || pathname === "/api/home-manual") {
+      let data;
+      try { data = supabaseData(env); } catch {
+        return Response.json({error:"Shared storage is unavailable."}, {status:503});
+      }
+      return pathname === "/api/contractors"
+        ? contractorDirectory(request, env.DB, data)
+        : homeManualRecords(request, data);
+    }
     if (new URL(request.url).pathname === "/api/repair-guide") return repairGuide(request, env);
     if (new URL(request.url).pathname === "/api/quote-scan") return quoteScan(request, env);
     if (new URL(request.url).pathname === "/api/quote-help") return quoteHelp(request, env);

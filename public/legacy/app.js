@@ -24,7 +24,7 @@ function open(stage){
  $('quote-panel').hidden=tab!=='quote';
  $('manual').hidden=tab!=='manual';
  $('request').textContent=project().notes?'Your repair request: '+project().notes:'Add notes in Prepare for the call to keep your original request handy.';
- if(tab==='manual')showRecords();
+ if(tab==='manual')void loadManual();
 }
 document.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>{
  const stage=button.dataset.tab;
@@ -99,22 +99,140 @@ $('recordFilter').onchange=()=>{
  $('recordRepair').value=$('recordFilter').value;
  showRecords();
 };
-function showRecords(){
- const activeRepair=$('recordFilter').value;
- $('recordFilters').hidden=!state.records.length||(!activeRepair&&!state.records.some(record=>record.repair));
- renderManual(state.records,r=>{
-  state.records=state.records.filter(item=>item!==r);
-  persist();
-  showRecords();
- },activeRepair);
+let manualMode = "loading";
+let cloudRecords = [];
+let manualRequest = 0;
+let savingManual = false;
+const manualForm = $('record');
+const manualSave = manualForm.querySelector('button');
+const importManual = $('importManualRecords');
+
+async function manualApi(method = "GET", record) {
+ const url = "/api/home-manual" + (method === "DELETE" ? "?" + new URLSearchParams({id:record.id}) : "");
+ const response = await fetch(url, {
+  method,
+  ...(method === "POST" ? {headers:{"Content-Type":"application/json"},body:JSON.stringify(record)} : {}),
+ });
+ const result = await response.json();
+ if (!response.ok) throw Object.assign(new Error(result.error || "Saved records are unavailable."), {status:response.status});
+ return result;
 }
-$('record').onsubmit=e=>{
- e.preventDefault();
- const r=Object.fromEntries(new FormData(e.currentTarget));
- if(!r.title.trim()){$('saveStatus').textContent='Enter a title for the record.';return}
- state.records.push(r);const saved=persist();e.currentTarget.reset();
- $('recordFilter').value=r.repair; $('recordRepair').value=r.repair;
- $('saveStatus').textContent=saved?'Record saved in this browser.':'Record added for this session. Browser storage was unavailable.';showRecords();
+
+function updateManualControls() {
+ manualSave.disabled = savingManual || !["cloud","local"].includes(manualMode);
+ importManual.hidden = manualMode !== "cloud" || !state.records.some(record => !cloudRecords.some(saved => saved.id === record.id));
+ importManual.disabled = savingManual;
+ $('manualSignIn').hidden = manualMode !== "signin";
+}
+
+async function loadManual() {
+ if (savingManual) { showRecords(); return; }
+ const current = ++manualRequest;
+ manualMode = "loading";
+ updateManualControls();
+ $('manualStorageStatus').textContent = "Loading your records…";
+ try {
+  const result = await manualApi();
+  if (current !== manualRequest) return;
+  manualMode = result.enabled ? "cloud" : "local";
+  cloudRecords = result.records ?? [];
+  $('manualStorageStatus').textContent = result.enabled
+   ? "Records saved to your account are available on your other devices."
+   : "Records are saved in this browser.";
+ } catch (error) {
+  if (current !== manualRequest) return;
+  manualMode = error.status === 401 ? "signin" : "error";
+  $('manualStorageStatus').textContent = error.status === 401
+   ? "Sign in to load your saved records."
+   : "Couldn’t load saved records. Open Home Manual again to retry.";
+ }
+ updateManualControls();
+ showRecords();
+}
+
+function showRecords() {
+ const activeRepair = $('recordFilter').value;
+ const records = manualMode === "cloud" ? cloudRecords : state.records;
+ $('recordFilters').hidden = !records.length || (!activeRepair && !records.some(record => record.repair));
+ renderManual(records, async record => {
+  if (savingManual || !["cloud","local"].includes(manualMode)) return;
+  if (manualMode === "local") {
+   state.records = state.records.filter(item => item !== record);
+   persist();
+   showRecords();
+   return;
+  }
+  savingManual = true;
+  updateManualControls();
+  try {
+   await manualApi("DELETE",record);
+   cloudRecords = cloudRecords.filter(item => item.id !== record.id);
+   state.records = state.records.filter(item => item.id !== record.id);
+   persist();
+   $('saveStatus').textContent = "Record removed.";
+  } catch {
+   $('saveStatus').textContent = "Couldn’t remove the record. Try again.";
+  } finally {
+   savingManual = false;
+   updateManualControls();
+   showRecords();
+  }
+ }, activeRepair);
+}
+
+let pendingManualRecord;
+manualForm.onsubmit = async event => {
+ event.preventDefault();
+ if (savingManual || !["cloud","local"].includes(manualMode)) return;
+ const input = Object.fromEntries(new FormData(manualForm));
+ if (!input.title.trim()) { $('saveStatus').textContent = "Enter a title for the record."; return; }
+ const fingerprint = JSON.stringify(input);
+ const record = {...input,id:pendingManualRecord?.fingerprint === fingerprint ? pendingManualRecord.id : crypto.randomUUID()};
+ pendingManualRecord = {fingerprint,id:record.id};
+ savingManual = true;
+ updateManualControls();
+ try {
+  if (manualMode === "cloud") {
+   const result = await manualApi("POST",record);
+   cloudRecords = [...cloudRecords.filter(item => item.id !== result.record.id),result.record];
+   $('saveStatus').textContent = "Record saved to your account.";
+  } else {
+   state.records.push(record);
+   $('saveStatus').textContent = persist() ? "Record saved in this browser." : "Record saved for this session.";
+  }
+  pendingManualRecord = undefined;
+  manualForm.reset();
+  $('recordFilter').value = record.repair;
+  $('recordRepair').value = record.repair;
+ } catch (error) {
+  $('saveStatus').textContent = error.message || "Couldn’t save the record. Try again.";
+ } finally {
+  savingManual = false;
+  updateManualControls();
+  showRecords();
+ }
+};
+
+importManual.onclick = async () => {
+ if (savingManual || manualMode !== "cloud") return;
+ for (const record of state.records) record.id ||= crypto.randomUUID();
+ if (!persist()) { $('saveStatus').textContent = "Couldn’t prepare your browser records to copy."; return; }
+ savingManual = true;
+ updateManualControls();
+ try {
+  for (const record of state.records) {
+   if (cloudRecords.some(saved => saved.id === record.id)) continue;
+   const result = await manualApi("POST",record);
+   cloudRecords.push(result.record);
+  }
+  $('saveStatus').textContent = "Browser records copied to your account.";
+ } catch {
+  $('saveStatus').textContent = "Some records couldn’t be copied. Try again to copy the remaining records.";
+ } finally {
+  savingManual = false;
+  updateManualControls();
+  showRecords();
+ }
 };
 const initialTrade=new URLSearchParams(location.search).get('trade');
 selectTrade(Object.hasOwn(data,initialTrade)?initialTrade:'Electrical');

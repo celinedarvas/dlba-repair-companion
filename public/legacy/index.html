@@ -90,6 +90,9 @@
 <section id="manual" class="panel" hidden>
   <h2>My Home Manual</h2>
   <p>Save what you fixed, what you bought, and when your warranties end.</p>
+  <p id="manualStorageStatus" class="fine" role="status"></p>
+  <a id="manualSignIn" href="/signin-with-chatgpt?return_to=%2Flegacy%2F%23manual" target="_top" hidden>Sign in to ChatGPT</a>
+  <button id="importManualRecords" type="button" class="secondary" hidden>Copy records from this browser to my account</button>
   <div id="recordFilters" hidden>
     <label for="recordFilter">Show records for</label>
     <select id="recordFilter"><option value="">All repairs and equipment</option></select>
@@ -112,7 +115,7 @@
       <button>Save record</button>
     </form>
   </details>
-  <p class="fine" id="saveStatus" aria-live="polite">Records are saved in this browser.</p>
+  <p class="fine" id="saveStatus" aria-live="polite"></p>
   <div id="records"></div>
 </section></div>
 <footer>University of Michigan class prototype · Independent educational project · Design inspired by Building Detroit</footer></main><script type="module" src="/legacy/app.js"></script></body></html>
