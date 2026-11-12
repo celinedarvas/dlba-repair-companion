@@ -18,3 +18,16 @@
 .repair-category-buttons{display:grid;gap:4px}
 .contractor-search a{color:var(--dlba-navy);font-size:14px;font-weight:600}
 @media(max-width:720px){.repair-category-buttons{display:flex}.repair-category-buttons button{min-width:0}}
+
+.utility-check {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid #c4dce9;
+  border-inline-start: 4px solid var(--cyan);
+  border-radius: .5rem;
+  background: #f2f8fb;
+  color: var(--navy);
+}
+.utility-check h3 { margin: 0; }
+.utility-check p { margin: .5rem 0 0; }
+.utility-question strong { display: block; margin-bottom: .2rem; }
