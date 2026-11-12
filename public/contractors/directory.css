@@ -40,3 +40,6 @@ label input:not([type=checkbox]),label select{display:block;width:100%;margin-to
 .consent{font-weight:400}
 [hidden]{display:none!important}
 @media(max-width:720px){.directory-grid{grid-template-columns:1fr}.directory-controls{flex-direction:column;align-items:stretch;gap:12px}#homeSearch label{min-width:150px}#contactList{max-height:none}}
+
+/* Darken the streets without changing the colors of pins or controls. */
+#map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.86) contrast(.92)}
