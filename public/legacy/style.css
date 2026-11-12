@@ -65,6 +65,7 @@ h2{letter-spacing:-.02em}
 .quote-actions{display:flex;flex-wrap:wrap;gap:12px}
 .quote-actions button{min-width:100px}
 .quote-actions button:not(.secondary){min-width:170px}
+.quote-screen .quote-upload-fields{width:100%}
 .quote-screen .quote-source{margin:0;padding:0;background:transparent;border:0;max-width:100%}
 .quote-screen .quote-source[open]{width:100%}
 .quote-screen .quote-source summary{display:inline-block;min-width:205px;text-align:center}
