@@ -197,30 +197,28 @@ export function setupQuoteExamples() {
     byId("quoteFiles").classList.toggle("quote-grid-single", !comparing);
     byId("uploadTitle").textContent = comparing ? "Upload two quotes" : "Upload one quote";
     byId("uploadIntro").textContent = comparing
-      ? "Choose the two quotes you want to compare."
-      : "Add a PDF or paste the quote text.";
+      ? "Upload both quotes or paste their text."
+      : "Upload a file or paste the quote text.";
     byId("firstQuoteLabel").textContent = comparing ? "Quote 1" : "Quote";
     byId("review").textContent = comparing ? "Compare quotes" : "Review quote";
     byId("changeOrderPanel").hidden = comparing || Boolean(picks[0].value);
-    byId("uploadNote").textContent = comparing
-      ? "The sample quotes use different pricing and cover different work."
-      : "Choose a sample or add a quote you received.";
     byId("quoteInputError").hidden = true;
     for (let i = 0; i < picks.length; i++) {
       const example = quoteExamples[picks[i].value];
       byId("ownQuote" + (i + 1)).hidden = Boolean(example);
-      byId("quoteName" + (i + 1)).textContent = example?.name ?? "Your own quote";
+      const name = byId("quoteName" + (i + 1));
+      name.textContent = example?.name ?? "";
+      name.hidden = !example;
     }
   }
 
   function chooseMode(compare) {
     savedReview = null;
     comparing = compare;
-    picks[0].value = texts[0].value.trim() ? "" : "three";
-    picks[1].value = texts[1].value.trim() ? "" : "hadley";
-    for (let i = 0; i < picks.length; i++) {
-      byId("quoteSource" + (i + 1)).open = !picks[i].value;
-    }
+    picks.forEach((pick, i) => {
+      pick.value = "";
+      byId("quoteSource" + (i + 1)).open = false;
+    });
     update();
     show("quoteForm");
   }
@@ -450,7 +448,6 @@ export function setupQuoteExamples() {
     if (!comparing && !savedReview) {
       buttons.append(action("Compare another quote", () => {
         comparing = true;
-        if (!picks[1].value && !texts[1].value.trim()) picks[1].value = "hadley";
         update();
         show("quoteForm");
       }, true));
