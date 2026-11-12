@@ -101,3 +101,11 @@ h2{letter-spacing:-.02em}
 .quote-screen .quote-priority-card h4{margin:14px 0 4px;color:var(--navy)}
 .quote-screen .quote-priority-question+.quote-priority-question{margin-top:10px}
 .quote-screen .quote-overview .quote-table-scroll{margin-top:12px}
+.quote-screen #manual{border:2px solid #d6d6d6;border-top:5px solid var(--quote-blue);padding:24px 23px 36px}
+.quote-history{background:#edf7fc;border:1px solid #b9d8e8;margin:0 0 18px;padding:14px 16px}
+.quote-history summary,#manual summary{color:#00466c;cursor:pointer;font-weight:700}
+#historyDetails>label{display:inline-block;margin-right:10px}
+#historyDetails li{margin-bottom:8px}
+#manual .entry{margin:14px 0;background:#f8fafc}
+#manual #recordFilter{width:min(100%,360px);margin-bottom:16px}
+#manual details form{margin:12px 0}

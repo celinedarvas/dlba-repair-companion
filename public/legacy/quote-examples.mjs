@@ -1,3 +1,4 @@
+import {setupRepairHistory, describeRevision} from "./repair-history.mjs";
 const questions = {
   price: "Is this a fixed price or an estimate? What could change the total?",
   windows: "Who buys the windows and doors, who installs them, and what is included in the price?",
@@ -150,6 +151,22 @@ export function setupQuoteExamples() {
   const texts = [byId("quoteText"), byId("secondQuoteText")];
   let secondImport = 0;
   let comparing = false;
+  let savedReview = null;
+  const history = setupRepairHistory((versions, numbers, name) => {
+    savedReview = {name, quotes: versions.map((version, i) => ({
+      name: "Version " + numbers[i] + (version.title ? " · " + version.title : ""),
+      text: version.text,
+    }))};
+    comparing = versions.length === 2;
+    review();
+  });
+  [byId("saveFirstVersion"), byId("saveSecondVersion")].forEach((button, index) => {
+    button.onclick = () => {
+      byId("repairHistory").open = true;
+      history.save(picks[index].value ? "" : texts[index].value);
+      byId("historyStatus").scrollIntoView({block: "nearest"});
+    };
+  });
 
   for (const pick of picks) {
     for (const [id, example] of Object.entries(quoteExamples)) {
@@ -176,6 +193,7 @@ export function setupQuoteExamples() {
 
   function update() {
     byId("secondQuote").hidden = !comparing;
+    byId("saveSecondVersion").hidden = !comparing;
     byId("quoteFiles").classList.toggle("quote-grid-single", !comparing);
     byId("uploadTitle").textContent = comparing ? "Upload two quotes" : "Upload one quote";
     byId("uploadIntro").textContent = comparing
@@ -196,6 +214,7 @@ export function setupQuoteExamples() {
   }
 
   function chooseMode(compare) {
+    savedReview = null;
     comparing = compare;
     picks[0].value = texts[0].value.trim() ? "" : "three";
     picks[1].value = texts[1].value.trim() ? "" : "hadley";
@@ -349,7 +368,7 @@ export function setupQuoteExamples() {
 
   function review() {
     const first = selected(0);
-    const quotes = comparing ? [first, selected(1)] : [first];
+    const quotes = savedReview?.quotes ?? (comparing ? [first, selected(1)] : [first]);
     if (quotes.some(q => !q.fields && !q.text)) {
       const error = byId("quoteInputError");
       error.textContent = "Choose a sample, upload a PDF, or paste text for each quote.";
@@ -358,8 +377,9 @@ export function setupQuoteExamples() {
     }
     result.replaceChildren();
     result.append(
-      element("h2", comparing ? "Compare your quotes" : "Review your quote"),
+      element("h2", savedReview ? savedReview.name : comparing ? "Compare your quotes" : "Review your quote"),
     );
+    if (savedReview && comparing) result.append(card("What changed in the price", describeRevision(quotes)));
     const overview = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
     for (const quote of quotes) {
       const summary = card(quote.name, quote.bestFor ?? "Start with two things. How much will I pay, and what do I need to buy myself?");
@@ -382,7 +402,7 @@ export function setupQuoteExamples() {
     ]);
     const top = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
     for (const [index, quote] of quotes.entries()) {
-      const title = comparing ? `Quote ${index + 1} · ${quote.name.replace(/^Your quote \d+$/, "Your upload")}` : quote.name;
+      const title = comparing && !savedReview ? `Quote ${index + 1} · ${quote.name.replace(/^Your quote \d+$/, "Your upload")}` : quote.name;
       const item = element("section", null, "quote-card quote-priority-card");
       item.append(
         element("h3", title),
@@ -402,14 +422,17 @@ export function setupQuoteExamples() {
     result.append(top);
     const details = element("details", null, "quote-overview");
     details.append(element("summary", comparing ? "See the full comparison" : "See all quote details"));
-    if (comparing) details.append(element("p", comparisonSummary(quotes)));
+    if (comparing && !savedReview) details.append(element("p", comparisonSummary(quotes)));
     details.append(overview, table(["What to check", ...quotes.map(q => q.name)], rows));
     result.append(details);
     if (quotes.some(q => !q.fields)) result.append(makeAiPanel(quotes));
     const buttons = element("div", null, "quote-actions");
     const copyStatus = element("p", "", "fine");
     copyStatus.setAttribute("role", "status");
-    buttons.append(action("Back", () => show("quoteForm"), true), action("Copy all questions", async () => {
+    buttons.append(action("Back", () => {
+      if (savedReview) { savedReview = null; show("quoteStart"); }
+      else show("quoteForm");
+    }, true), action("Copy all questions", async () => {
       try {
         const text = rowQuestions.map(q => q.quote.name + " · " + q.title + "\n" + q.ask).join("\n\n");
         await navigator.clipboard.writeText(text);
@@ -419,7 +442,7 @@ export function setupQuoteExamples() {
       }
     }));
     result.append(copyStatus);
-    if (!comparing) {
+    if (!comparing && !savedReview) {
       buttons.append(action("Compare another quote", () => {
         comparing = true;
         if (!picks[1].value && !texts[1].value.trim()) picks[1].value = "hadley";
@@ -431,6 +454,6 @@ export function setupQuoteExamples() {
     show("results");
   }
 
-  byId("review").onclick = review;
+  byId("review").onclick = () => { savedReview = null; review(); };
   update();
 }

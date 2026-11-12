@@ -13,6 +13,13 @@
 <div id="workspace" class="workspace"><aside><div class="eyebrow">REPAIR CATEGORY</div><div id="trades"></div><div class="aside-note">Choose the type of repair you’re working on.</div></aside>
 <section id="prep" class="panel"><div class="eyebrow">STEP 01 · BEFORE THE CALL</div><h2>Get ready to call</h2><p id="prepIntro"></p><ul id="questions" class="checklist"></ul><label for="notes">What needs fixing?</label><textarea id="notes" placeholder="Example: Three outlets in the living room don’t work."></textarea><button id="sample" class="secondary">Load electrical example</button> <button id="continue">Continue to quote review →</button></section>
 <section id="quote" class="panel" hidden>
+<details id="repairHistory" class="quote-history">
+  <summary>Open repair history</summary>
+  <label for="historyRepair">Saved repair</label><select id="historyRepair"><option value="">Choose a repair</option></select>
+  <p class="fine">Save your repair name and call notes in Step 1 to link them here.</p>
+  <div id="historyDetails"></div>
+  <p id="historyStatus" role="status"></p>
+</details>
 <div id="quoteStart" class="quote-view">
   <h2>How many quotes do you have?</h2>
   <p>Check what’s included and what to ask before you sign.</p>
@@ -72,6 +79,12 @@
       </details>
     </div>
   </div>
+  <details id="saveVersionPanel" class="quote-history">
+    <summary>Save this quote as a version</summary>
+    <label for="versionName">Version name (optional)</label>
+    <input id="versionName" placeholder="Original quote or revised quote" maxlength="100">
+    <div class="quote-actions"><button id="saveFirstVersion" type="button">Save quote 1</button><button id="saveSecondVersion" type="button" hidden>Save quote 2</button></div>
+  </details>
   <div class="quote-actions"><button id="quoteBack" class="secondary">Back</button><button id="review">Review quote</button></div>
   <p id="uploadNote" class="fine"></p>
   <p id="quoteInputError" role="alert" hidden></p>
@@ -80,5 +93,30 @@
 </div>
 <div id="results" class="quote-view" aria-live="polite" hidden></div>
 </section>
-<section id="manual" class="panel" hidden><div class="eyebrow">STEP 03 · AFTER THE REPAIR</div><h2>My Home Manual</h2><p>Keep the model, warranty, and work details somewhere you can find them again. You can paste handoff notes from your contractor.</p><form id="record"><label>Work done or item installed<input name="title" required placeholder="Example: Electrical panel replacement"></label><div class="formgrid"><label>Record from<select name="source"><option>Homeowner</option><option>Contractor handoff</option><option>DIY</option></select></label><label>Model or product type<input name="model" placeholder="Model number or paint finish"></label><label>Date completed<input name="date" type="date"></label><label>Warranty expiration<input name="warranty" type="date"></label></div><label>Warranty terms or handoff notes<textarea name="notes" placeholder="Example: Two-year labor warranty. Keep the invoice."></textarea></label><button>Save record</button></form><p class="fine" id="saveStatus" aria-live="polite">Records are stored in this browser.</p><div id="records"></div><details><summary>DIY guide · Paint a room</summary><ol><li>Choose the paint color and finish, then record the product name.</li><li>Move furniture, protect floors, and clean the surfaces.</li><li>Follow the paint label for ventilation, primer, and drying time.</li><li>Cut in around edges, roll the main surfaces, and let each coat dry as directed.</li><li>Save the color code, finish, and date in your Home Manual.</li></ol><p class="fine">If old paint is peeling or may contain lead, ask a qualified professional before sanding or scraping it.</p></details></section></div>
-<footer>University of Michigan class prototype · Independent educational project · Design inspired by Building Detroit</footer></main><script src="app.js"></script></body></html>
+<section id="manual" class="panel" hidden>
+  <h2>My Home Manual</h2>
+  <p>Keep track of what you bought and what work was done on your home.</p>
+  <label for="recordFilter">Show records for</label>
+  <select id="recordFilter"><option value="">All repairs and equipment</option></select>
+  <details class="quote-history">
+    <summary>Add a record</summary>
+    <form id="record">
+      <label>Name<input name="title" required maxlength="120" placeholder="Kitchen dishwasher"></label>
+      <div class="formgrid">
+        <label>What are you saving?<select name="source"><option>Bought by me</option><option>Contractor work</option><option>Work I did</option></select></label>
+        <label>Link to a saved repair (optional)<select id="recordRepair" name="repair"><option value="">No linked repair</option></select></label>
+        <label>Brand<input name="brand" maxlength="100"></label>
+        <label>Model or version<input name="model" maxlength="120"></label>
+        <label>Bought, installed, or finished on<input name="date" type="date"></label>
+        <label>Who did the work? (optional)<input name="who" maxlength="120"></label>
+        <label>Warranty ends (if there is one)<input name="warranty" type="date"></label>
+        <label>What does the warranty cover?<input name="coverage" maxlength="250"></label>
+      </div>
+      <label>Notes<textarea name="notes" maxlength="2500"></textarea></label>
+      <button>Save record</button>
+    </form>
+  </details>
+  <p class="fine" id="saveStatus" aria-live="polite">Records are saved in this browser.</p>
+  <div id="records"></div>
+</section></div>
+<footer>University of Michigan class prototype · Independent educational project · Design inspired by Building Detroit</footer></main><script type="module" src="app.js"></script></body></html>

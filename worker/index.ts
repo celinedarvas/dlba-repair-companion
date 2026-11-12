@@ -1,3 +1,4 @@
+import { repairGuide } from "../lib/repair-guide.mjs";
 import { quoteScan } from "../lib/quote-scan.mjs";
 import { quoteHelp } from "../lib/quote-help.mjs";
 import { photoHelp } from "../lib/photo-help.mjs";
@@ -7,6 +8,7 @@ import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    if (new URL(request.url).pathname === "/api/repair-guide") return repairGuide(request, env);
     if (new URL(request.url).pathname === "/api/quote-scan") return quoteScan(request, env);
     if (new URL(request.url).pathname === "/api/quote-help") return quoteHelp(request, env);
     if (["/api/photo-help", "/api/photo-help/status"].includes(new URL(request.url).pathname)) return photoHelp(request, env);

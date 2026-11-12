@@ -1,3 +1,5 @@
+import {readRepairs} from "./repair-store.mjs";
+import {renderManual} from "./home-manual.mjs";
 'use strict';
 const $=id=>document.getElementById(id);
 const data={
@@ -18,7 +20,8 @@ function persist(){try{localStorage.setItem('repair-companion-v1',JSON.stringify
 function node(tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el}
 function open(stage){
  tab=stage;
- document.body.classList.toggle("quote-screen", stage==="quote");
+ document.body.classList.toggle("quote-screen", stage==="quote"||stage==="manual");
+ document.querySelector(".quote-hero h1").textContent=stage==="manual"?"Home Manual":"Review a quote";
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
  for(const id of ['prep','quote','manual'])$(id).hidden=id!==tab;
  $('request').textContent=project().notes?'Your repair request: '+project().notes:'Add notes in Prepare for the call to keep your original request handy.';
@@ -88,19 +91,28 @@ $('compare').onclick=()=>{
  for(const [title,value] of [['Original quote',project().quoteText],['Proposed change',project().change]]){out.append(node('strong',title),node('blockquote',value))}
  out.append(node('p','Ask what work is being added or removed, how the total and schedule change, and whether the original exclusions still apply.'));
 };
+for (const repair of readRepairs()) {
+ const option=node('option',repair.name);
+ option.value=repair.id;
+ $('recordFilter').append(option);
+}
+$('recordFilter').onchange=()=>{
+ $('recordRepair').value=$('recordFilter').value;
+ showRecords();
+};
 function showRecords(){
- const out=$('records');out.replaceChildren();
- for(const r of state.records.filter(r=>r.trade===trade)){
-  const card=node('article','','entry');card.append(node('strong',r.title),node('p',[r.source,r.model&&'Model or type: '+r.model,r.date&&'Completed: '+r.date,r.warranty&&'Warranty ends: '+r.warranty,r.notes].filter(Boolean).join('\n')));
-  const b=node('button','Remove record','secondary');b.onclick=()=>{state.records=state.records.filter(x=>x!==r);persist();showRecords()};card.append(b);out.append(card);
- }
- if(!out.children.length)out.append(node('p','No saved records for this category.','fine'));
+ renderManual(state.records,r=>{
+  state.records=state.records.filter(item=>item!==r);
+  persist();
+  showRecords();
+ },$('recordFilter').value);
 }
 $('record').onsubmit=e=>{
  e.preventDefault();
  const r=Object.fromEntries(new FormData(e.currentTarget));
  if(!r.title.trim()){$('saveStatus').textContent='Enter a title for the record.';return}
- state.records.push({...r,trade});const saved=persist();e.currentTarget.reset();
+ state.records.push(r);const saved=persist();e.currentTarget.reset();
+ $('recordFilter').value=r.repair; $('recordRepair').value=r.repair;
  $('saveStatus').textContent=saved?'Record saved in this browser.':'Record added for this session. Browser storage was unavailable.';showRecords();
 };
 const initialTrade=new URLSearchParams(location.search).get('trade');
