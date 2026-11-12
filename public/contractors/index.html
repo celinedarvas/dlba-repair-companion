@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Who can I call? | DLBA Repair Companion</title>
+  <link rel="stylesheet" href="/legacy/companion-chrome.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="directory.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script type="module" src="directory.mjs"></script>
+</head>
+<body class="companion-shell">
+  <header class="quote-header"><a href="/" aria-label="Repair Companion home"><img src="/dlba-logo.png" alt="Detroit Land Bank Authority" width="235" height="136"></a></header>
+  <section class="quote-hero"><h1>Who can I call?</h1></section>
+  <main class="companion-main">
+    <nav class="companion-steps" aria-label="Repair stages">
+      <a id="backToCall" aria-current="step" href="/">← Prepare for the call</a>
+      <a href="/legacy/index.html#quote"><b>02</b> Review a quote</a>
+      <a href="/legacy/index.html#manual"><b>03</b> Home Manual</a>
+    </nav>
+    <div class="directory-controls">
+      <label>Filter by trade
+        <select id="tradeFilter">
+          <option value="">All contractors</option><option value="General">General contractor</option>
+          <option value="Electrical">Electrical contractor</option><option value="Plumbing">Plumbing contractor</option>
+          <option value="Heating and cooling">Heating and cooling contractor</option>
+        </select>
+      </label>
+      <form id="homeSearch">
+        <label>Find my house<input name="address" placeholder="Detroit street address" required maxlength="150"></label>
+        <button>Find on map</button>
+        <p class="hint">Address lookup uses Esri. Your pin is visible only in this session.</p>
+        <p class="hint" id="homeStatus" role="status"></p>
+        <button type="button" id="clearHome" class="secondary" hidden>Remove my pin</button>
+      </form>
+    </div>
+    <div class="directory-grid">
+      <section aria-label="Detroit map">
+        <div id="map" aria-label="Interactive Detroit map"></div>
+        <p class="hint" id="mapStatus" role="status"></p>
+        <div class="legend">
+          <span>🏠 DLBA sample property</span><span>🔧 Contractor office</span><span>📍 My house</span>
+          <label><input id="showProperties" type="checkbox" checked> Show DLBA properties</label>
+        </div>
+        <article id="mapSelection" class="contact-card" hidden></article>
+      </section>
+      <section class="contractor-list" aria-labelledby="contractorHeading">
+        <h2 id="contractorHeading">Contractors serving Detroit</h2>
+        <p class="hint">Directory listings do not imply DLBA endorsement. <a href="https://aca-prod.accela.com/MILARA/GeneralProperty/PropertyLookUp.aspx?searchtype=ContractorLicenseSearch">Check a Michigan license</a></p>
+        <p id="directoryStatus" class="hint" role="status"></p>
+        <ul id="contactList"></ul>
+      </section>
+    </div>
+    <details class="directory-disclosure">
+      <summary>See all DLBA sample properties</summary>
+      <p class="hint">Check the official listing for current availability.</p>
+      <ul id="propertyList"></ul>
+    </details>
+    <details class="directory-disclosure" id="addBusiness">
+      <summary>Add your contractor business</summary>
+      <p>Use contact information you want people with access to this directory to see.</p>
+      <form id="businessForm">
+        <label>Business name<input name="name" required maxlength="100"></label>
+        <label>Trade<select name="trade" required>
+          <option value="">Choose a trade</option><option value="General">General contractor</option>
+          <option value="Electrical">Electrical contractor</option><option value="Plumbing">Plumbing contractor</option>
+          <option value="Heating and cooling">Heating and cooling contractor</option>
+        </select></label>
+        <label>Public phone number<input name="phone" type="tel" required maxlength="40"></label>
+        <label>Detroit service area<input name="area" required maxlength="130" placeholder="Example: Detroit and nearby communities"></label>
+        <label>Public office address (optional)<input name="address" maxlength="150" placeholder="Street, city, state and ZIP"></label>
+        <label>Public website (optional)<input name="website" type="url" maxlength="250" placeholder="https://"></label>
+        <label class="consent"><input name="consent" type="checkbox" required> I represent this business and agree to share these details in the directory.</label>
+        <button>Add business</button>
+        <p id="submissionStatus" role="status"></p>
+      </form>
+    </details>
+  </main>
+</body>
+</html>

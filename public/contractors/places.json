@@ -1,0 +1,346 @@
+{
+  "properties": [
+    {
+      "name": "11655 St Louis",
+      "address": "11655 St Louis, Detroit, MI 48212",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/11655-st-louis",
+      "coords": [
+        42.409433831263144,
+        -83.03951133578892
+      ]
+    },
+    {
+      "name": "13626 Troester",
+      "address": "13626 Troester, Detroit, MI 48205",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/13626-troester",
+      "coords": [
+        42.425932456134454,
+        -82.98288524378188
+      ]
+    },
+    {
+      "name": "13810 Seymour",
+      "address": "13810 Seymour, Detroit, MI 48205",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/13810-seymour",
+      "coords": [
+        42.42677320508544,
+        -82.98168466457446
+      ]
+    },
+    {
+      "name": "12360 Stoepel",
+      "address": "12360 Stoepel, Detroit, MI 48204",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/12360-stoepel",
+      "coords": [
+        42.38020920000005,
+        -83.14003564999997
+      ]
+    },
+    {
+      "name": "11030 Wilshire",
+      "address": "11030 Wilshire, Detroit, MI 48213",
+      "category": "Auction",
+      "website": "https://buildingdetroit.org/properties/11030-wilshire",
+      "coords": [
+        42.404518950000046,
+        -82.99368054999997
+      ]
+    },
+    {
+      "name": "17146 Fenelon",
+      "address": "17146 Fenelon, Detroit, MI 48212",
+      "category": "Auction",
+      "website": "https://buildingdetroit.org/properties/17146-fenelon",
+      "coords": [
+        42.419623300000055,
+        -83.0525249
+      ]
+    },
+    {
+      "name": "15493 San Juan",
+      "address": "15493 San Juan, Detroit, MI 48238",
+      "category": "Auction",
+      "website": "https://buildingdetroit.org/properties/15493-san-juan",
+      "coords": [
+        42.40576821673454,
+        -83.14650501320573
+      ]
+    },
+    {
+      "name": "19456 Syracuse",
+      "address": "19456 Syracuse, Detroit, MI 48234",
+      "category": "Auction",
+      "website": "https://buildingdetroit.org/properties/19456-syracuse",
+      "coords": [
+        42.43827723385595,
+        -83.04582372490599
+      ]
+    },
+    {
+      "name": "3889 St Clair",
+      "address": "3889 St Clair, Detroit, MI 48214",
+      "category": "Auction",
+      "website": "https://buildingdetroit.org/properties/3889-st-clair",
+      "coords": [
+        42.37780656829955,
+        -82.98853835258005
+      ]
+    },
+    {
+      "name": "2645 Monterey",
+      "address": "2645 Monterey, Detroit, MI 48206",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/2645-monterey",
+      "coords": [
+        42.384751035623985,
+        -83.11752374393332
+      ]
+    },
+    {
+      "name": "15693 Liberal",
+      "address": "15693 Liberal, Detroit, MI 48205",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/15693-liberal",
+      "coords": [
+        42.44032382755384,
+        -82.95898218782946
+      ]
+    },
+    {
+      "name": "18030 Joann",
+      "address": "18030 Joann, Detroit, MI 48205",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/18030-joann",
+      "coords": [
+        42.42808732764317,
+        -82.98936739334638
+      ]
+    },
+    {
+      "name": "2187 Concord",
+      "address": "2187 Concord, Detroit, MI 48207",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/2187-concord",
+      "coords": [
+        42.355547150000056,
+        -83.01180314999993
+      ]
+    },
+    {
+      "name": "4291 Cortland",
+      "address": "4291 Cortland, Detroit, MI 48204",
+      "category": "Rehabbed & Ready",
+      "website": "https://buildingdetroit.org/properties/4291-cortland",
+      "coords": [
+        42.38104741685263,
+        -83.1326649782946
+      ]
+    },
+    {
+      "name": "14191 Rochelle",
+      "address": "14191 Rochelle, Detroit, MI 48205",
+      "category": "Rehabbed & Ready",
+      "website": "https://buildingdetroit.org/properties/14191-rochelle",
+      "coords": [
+        42.42324595674445,
+        -82.97717330654639
+      ]
+    },
+    {
+      "name": "2463 Townsend",
+      "address": "2463 Townsend, Detroit, MI 48214",
+      "category": "Rehabbed & Ready",
+      "website": "https://buildingdetroit.org/properties/2463-townsend",
+      "coords": [
+        42.35979785366156,
+        -83.00605708724152
+      ]
+    },
+    {
+      "name": "3408 Townsend",
+      "address": "3408 Townsend, Detroit, MI 48214",
+      "category": "Rehabbed & Ready",
+      "website": "https://buildingdetroit.org/properties/3408-townsend",
+      "coords": [
+        42.3639462014922,
+        -83.00816142439261
+      ]
+    },
+    {
+      "name": "3029 Seyburn",
+      "address": "3029 Seyburn, Detroit, MI 48214",
+      "category": "Rehabbed & Ready",
+      "website": "https://buildingdetroit.org/properties/3029-seyburn",
+      "coords": [
+        42.36368368550105,
+        -83.00630067057678
+      ]
+    },
+    {
+      "name": "639 Kitchener",
+      "address": "639 Kitchener, Detroit, MI 48215",
+      "category": "Rehabbed & Ready",
+      "website": "https://buildingdetroit.org/properties/639-kitchener",
+      "coords": [
+        42.36507321544781,
+        -82.95272964333827
+      ]
+    },
+    {
+      "name": "13910 Mayfield",
+      "address": "13910 Mayfield, Detroit, MI 48205",
+      "category": "Rehabbed & Ready",
+      "website": "https://buildingdetroit.org/properties/13910-mayfield",
+      "coords": [
+        42.42193183402388,
+        -82.98207154732543
+      ]
+    },
+    {
+      "name": "4221 Cortland",
+      "address": "4221 Cortland, Detroit, MI 48204",
+      "category": "Rehabbed & Ready",
+      "website": "https://buildingdetroit.org/properties/4221-cortland",
+      "coords": [
+        42.381482362603876,
+        -83.13151003662617
+      ]
+    },
+    {
+      "name": "5600 Manistique",
+      "address": "5600 Manistique, Detroit, MI 48224",
+      "category": "Auction",
+      "website": "https://buildingdetroit.org/properties/5600-manistique",
+      "coords": [
+        42.401223148658346,
+        -82.95855381699572
+      ]
+    },
+    {
+      "name": "12821 Wilfred",
+      "address": "12821 Wilfred, Detroit, MI 48213",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/12821-wilfred",
+      "coords": [
+        42.415576824307486,
+        -82.98217425700467
+      ]
+    },
+    {
+      "name": "13886 Pinewood",
+      "address": "13886 Pinewood, Detroit, MI 48205",
+      "category": "Own It Now",
+      "website": "https://buildingdetroit.org/properties/13886-pinewood",
+      "coords": [
+        42.438448199693,
+        -82.98119161423088
+      ]
+    }
+  ],
+  "contractors": [
+    {
+      "name": "Air King",
+      "trades": [
+        "Heating and cooling"
+      ],
+      "phone": "313-274-4320",
+      "website": "https://theairking.com/contact-us/",
+      "area": "Detroit",
+      "address": "10917 Grand River Ave, Detroit, MI 48204",
+      "coords": [
+        42.373411554086,
+        -83.151354074083
+      ]
+    },
+    {
+      "name": "Building Cooperatively",
+      "trades": [
+        "General"
+      ],
+      "phone": "313-444-9604",
+      "website": "https://www.brickandbeamdetroit.com/contractors/building-cooperatively-building-cooperatively",
+      "area": "Detroit"
+    },
+    {
+      "name": "Cregger",
+      "trades": [
+        "Electrical",
+        "Plumbing",
+        "Heating and cooling"
+      ],
+      "phone": "248-543-1190",
+      "website": "https://www.creggerplumbing.com/detroit/",
+      "area": "Detroit and nearby communities",
+      "address": "2335 Goodrich Street, Ferndale, MI 48220",
+      "coords": [
+        42.46563809573,
+        -83.124779417703
+      ]
+    },
+    {
+      "name": "IB Electric",
+      "trades": [
+        "Electrical"
+      ],
+      "phone": "313-274-3588",
+      "website": "https://ibelectric.com/service-areas/detroit/",
+      "area": "Detroit and Wayne County",
+      "address": "22345 W Warren Ave, Dearborn Heights, MI 48127",
+      "coords": [
+        42.341478556554,
+        -83.258141699833
+      ]
+    },
+    {
+      "name": "In the D Construction",
+      "trades": [
+        "General"
+      ],
+      "phone": "313-400-3520",
+      "website": "https://inthedconstruction.com/",
+      "area": "Detroit"
+    },
+    {
+      "name": "Levine & Sons",
+      "trades": [
+        "Plumbing",
+        "Heating and cooling"
+      ],
+      "phone": "248-919-5462",
+      "website": "https://www.levineandsons.com/contact-us/",
+      "area": "Metro Detroit",
+      "address": "23820 Telegraph Rd, Southfield, MI 48033",
+      "coords": [
+        42.463356960781,
+        -83.277995578608
+      ]
+    },
+    {
+      "name": "Motor City Electric",
+      "trades": [
+        "Electrical"
+      ],
+      "phone": "313-921-5300",
+      "website": "https://www.mceco.com/contact/",
+      "area": "Detroit. Ask about residential work.",
+      "address": "9440 Grinnell Street, Detroit, MI 48213",
+      "coords": [
+        42.400740875118,
+        -83.010833981918
+      ]
+    },
+    {
+      "name": "WaterWork Plumbing",
+      "trades": [
+        "Plumbing"
+      ],
+      "phone": "248-419-0984",
+      "website": "https://waterworkplumbing.com/contact/",
+      "area": "Metro Detroit"
+    }
+  ]
+}

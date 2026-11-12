@@ -6,3 +6,6 @@
 .repair-save select,.repair-save input{width:100%;padding:10px;border:1px solid #bdccd4;background:white;font:inherit;color:#00466c}
 .repair-save{margin-top:22px;border:1px solid #b9d8e8;padding:16px;background:#edf7fc}
 .repair-save summary{cursor:pointer;color:#00466c;font-weight:700}
+.contractor-map-link{display:block;color:#00466c;font-weight:700;padding:12px 10px;background:#e5f4fc;text-decoration:none}
+.contractor-map-link:hover{text-decoration:underline}
+@media(max-width:720px){.companion-shell .workspace>aside{flex-wrap:wrap}.contractor-map-link{width:100%;text-align:center}}
