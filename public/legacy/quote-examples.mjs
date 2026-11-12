@@ -268,10 +268,10 @@ export function setupQuoteExamples() {
     return item;
   }
 
-  function copyQuestion(question) {
+  function questionWithCopy(question, paragraph) {
     const status = element("span", "", "quote-copy-status");
     status.setAttribute("role", "status");
-    const copy = action("Copy question", async () => {
+    const copy = action("", async () => {
       try {
         await navigator.clipboard.writeText(question);
         status.textContent = "Copied.";
@@ -281,7 +281,23 @@ export function setupQuoteExamples() {
     }, true);
     copy.classList.add("quote-copy-question");
     copy.setAttribute("aria-label", "Copy question: " + question);
-    return [copy, status];
+    copy.title = "Copy question";
+    const ns = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(ns, "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", "currentColor");
+    icon.setAttribute("stroke-width", "2");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("stroke-linejoin", "round");
+    const outline = document.createElementNS(ns, "path");
+    outline.setAttribute("d", "M3 16V4a1 1 0 0 1 1-1h10 M8 7h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z");
+    icon.append(outline);
+    copy.append(icon);
+    const group = element("div", null, "quote-question-with-copy");
+    group.append(paragraph, copy, status);
+    return group;
   }
 
   function table(headers, rows, single = false) {
@@ -304,7 +320,7 @@ export function setupQuoteExamples() {
         if (value.ask) {
           const ask = element("p", null, "quote-followup");
           ask.append(element("strong", "Ask: "), document.createTextNode(value.ask));
-          cell.append(ask, ...copyQuestion(value.ask));
+          cell.append(questionWithCopy(value.ask, ask));
         }
         return cell;
       }));
@@ -396,7 +412,7 @@ export function setupQuoteExamples() {
         const ask = quote.questions?.[key] ?? questions[key]
           ?? (key === "finishes" ? "Does the price include painting and finishing?" : "Is footing or drainage work needed, and is it included?");
         const text = quoteDetail(quote, key);
-        rowQuestions.push({quote, key, title, ask});
+        rowQuestions.push({quote, key, ask});
         return {text, ask};
       }),
     ]);
@@ -413,8 +429,8 @@ export function setupQuoteExamples() {
       const firstTopic = quote === quoteExamples.three ? "windows" : quote === quoteExamples.northeast ? "permits" : "price";
       for (const key of [firstTopic, "payment"]) {
         const {ask} = rowQuestions.find(row => row.quote === quote && row.key === key);
-        const question = element("div", null, "quote-priority-question");
-        question.append(element("p", ask), ...copyQuestion(ask));
+        const question = questionWithCopy(ask, element("p", ask));
+        question.classList.add("quote-priority-question");
         item.append(question);
       }
       top.append(item);
@@ -427,21 +443,10 @@ export function setupQuoteExamples() {
     result.append(details);
     if (quotes.some(q => !q.fields)) result.append(makeAiPanel(quotes));
     const buttons = element("div", null, "quote-actions");
-    const copyStatus = element("p", "", "fine");
-    copyStatus.setAttribute("role", "status");
     buttons.append(action("Back", () => {
       if (savedReview) { savedReview = null; show("quoteStart"); }
       else show("quoteForm");
-    }, true), action("Copy all questions", async () => {
-      try {
-        const text = rowQuestions.map(q => q.quote.name + " · " + q.title + "\n" + q.ask).join("\n\n");
-        await navigator.clipboard.writeText(text);
-        copyStatus.textContent = "Questions copied.";
-      } catch {
-        copyStatus.textContent = "You can select and copy the questions directly from the table.";
-      }
-    }));
-    result.append(copyStatus);
+    }, true));
     if (!comparing && !savedReview) {
       buttons.append(action("Compare another quote", () => {
         comparing = true;
@@ -450,6 +455,12 @@ export function setupQuoteExamples() {
         show("quoteForm");
       }, true));
     }
+    buttons.append(action("Continue to home manual →", () => {
+      document.querySelector('[data-tab="manual"]').click();
+      const heading = byId("manual").querySelector("h2");
+      heading.tabIndex = -1;
+      heading.focus();
+    }));
     result.append(buttons);
     show("results");
   }
