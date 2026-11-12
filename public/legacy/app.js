@@ -21,7 +21,9 @@ function node(tag,text,cls){const el=document.createElement(tag);el.textContent=
 function open(stage){
  tab=stage;
  document.body.classList.toggle("quote-screen", stage==="quote"||stage==="manual");
+ document.body.classList.toggle("companion-shell", stage==="quote"||stage==="manual");
  document.querySelector(".quote-hero h1").textContent=stage==="manual"?"Home Manual":"Review a quote";
+ document.querySelector(".quote-hero-intro").hidden=stage!=="quote";
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
  for(const id of ['prep','quote','manual'])$(id).hidden=id!==tab;
  $('request').textContent=project().notes?'Your repair request: '+project().notes:'Add notes in Prepare for the call to keep your original request handy.';

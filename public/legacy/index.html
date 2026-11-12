@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A class prototype for preparing contractor questions, reviewing quotes, and keeping a home repair record."><title>DLBA Repair Companion</title><link rel="stylesheet" href="style.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A class prototype for preparing contractor questions, reviewing quotes, and keeping a home repair record."><title>DLBA Repair Companion</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="companion-chrome.css"></head>
 <body><div class="quote-masthead">
   <header class="quote-header">
     <a href="/" aria-label="Repair Companion home"><img src="/dlba-logo.png" alt="Detroit Land Bank Authority" width="235" height="136"></a>
@@ -6,10 +6,10 @@
       <a href="https://buildingdetroit.org/">About</a><a href="https://buildingdetroit.org/">Properties</a><a href="https://buildingdetroit.org/">Programs</a><a href="https://buildingdetroit.org/">Initiatives</a><a href="https://buildingdetroit.org/">Resources</a><a href="https://buildingdetroit.org/">News</a><a href="https://buildingdetroit.org/">Events</a><a href="https://buildingdetroit.org/">FAQ</a>
     </div>
   </header>
-  <div class="quote-hero"><h1>Review a quote</h1></div>
+  <div class="quote-hero"><h1>Review a quote</h1><p class="quote-hero-intro">Check what’s included and what to ask before you sign.</p></div>
 </div><header><div class="brand"><span class="logo" aria-hidden="true">⌂</span><div>Repair Companion<small>DETROIT HOME REHAB</small></div></div><span class="badge">CLASS PROTOTYPE</span></header>
-<main><section class="hero"><div><div class="eyebrow">A GUIDE FOR FIRST-TIME PROPERTY OWNERS</div><h1>From the first call<br>to the final repair.</h1><p>Know what to ask, understand the quote, and keep a record of the work for later.</p></div><svg viewBox="0 0 260 156" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 139h230M51 139V70l68-52 68 52v69M38 79l81-63 82 63M70 78h30v28H70zM109 139v-43h28v43m13-61h20v28h-20zM83 78v28m-13-14h30m60-14v28m-10-14h20m-31-66V16h16v24M194 139v-32h32v32m-36-30 20-17 20 17M43 139l-16-20-11 20"/><circle cx="214" cy="38" r="14"/></svg></section>
-<nav aria-label="Repair stages"><button data-tab="prep" aria-pressed="true"><b>01</b> Prepare for the call</button><button data-tab="quote" aria-pressed="false"><b>02</b> Review a quote</button><button data-tab="manual" aria-pressed="false"><b>03</b> Home Manual</button></nav>
+<main class="companion-main"><section class="hero"><div><div class="eyebrow">A GUIDE FOR FIRST-TIME PROPERTY OWNERS</div><h1>From the first call<br>to the final repair.</h1><p>Know what to ask, understand the quote, and keep a record of the work for later.</p></div><svg viewBox="0 0 260 156" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 139h230M51 139V70l68-52 68 52v69M38 79l81-63 82 63M70 78h30v28H70zM109 139v-43h28v43m13-61h20v28h-20zM83 78v28m-13-14h30m60-14v28m-10-14h20m-31-66V16h16v24M194 139v-32h32v32m-36-30 20-17 20 17M43 139l-16-20-11 20"/><circle cx="214" cy="38" r="14"/></svg></section>
+<nav class="companion-steps" aria-label="Repair stages"><button data-tab="prep" aria-pressed="true"><b>01</b> Prepare for the call</button><button data-tab="quote" aria-pressed="false"><b>02</b> Review a quote</button><button data-tab="manual" aria-pressed="false"><b>03</b> Home Manual</button></nav>
 <div id="workspace" class="workspace"><aside><div class="eyebrow">REPAIR CATEGORY</div><div id="trades"></div><div class="aside-note">Choose the type of repair you’re working on.</div></aside>
 <section id="prep" class="panel"><div class="eyebrow">STEP 01 · BEFORE THE CALL</div><h2>Get ready to call</h2><p id="prepIntro"></p><ul id="questions" class="checklist"></ul><label for="notes">What needs fixing?</label><textarea id="notes" placeholder="Example: Three outlets in the living room don’t work."></textarea><button id="sample" class="secondary">Load electrical example</button> <button id="continue">Continue to quote review →</button></section>
 <section id="quote" class="panel" hidden>
@@ -22,7 +22,6 @@
 </details>
 <div id="quoteStart" class="quote-view">
   <h2>How many quotes do you have?</h2>
-  <p>Check what’s included and what to ask before you sign.</p>
   <div class="quote-grid">
     <div class="quote-card">
       <h3>Review one quote</h3>
