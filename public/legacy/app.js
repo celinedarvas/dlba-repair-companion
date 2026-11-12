@@ -124,6 +124,6 @@ if(location.hash === "#manual") tab='manual';
 selectTrade(Object.hasOwn(data,initialTrade)?initialTrade:'Electrical');
 try { const callNotes=localStorage.getItem('dlba-call-'+trade); if(callNotes){project().notes=callNotes;$('notes').value=callNotes;persist();} } catch {}
 
-document.querySelector('[data-tab="prep"]').onclick=()=>{location.href="/"};
+document.querySelector('[data-tab="prep"]').onclick=()=>{location.href="/#prepare"};
 
 import('./quote-examples.mjs').then(({setupQuoteExamples})=>setupQuoteExamples());
