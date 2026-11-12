@@ -8,40 +8,41 @@ const data={
  'Heating and cooling':[['Equipment',/model|furnace|boiler|heat pump|air condition/i,'What equipment or model will you repair or install?'],['Removal and startup',/remov|disposal|startup|test/i,'Does the quote include removal and startup testing?'],['Warranty',/warranty|guarantee/i,'What parts and labor warranties are included?']]
 };
 const fee=['Visit fee',/visit fee|diagnostic fee|service call|assessment fee/i,'Do you charge for the visit, and does that fee go toward the work?'];
-const demo='Replace two living room outlets.\nTotal: $320. Labor and materials included.\nNo permit work included.';
-const example='Three living room outlets don’t work. I have inspection notes and want to know who handles wall patching.';
 let state={};
 try{state=JSON.parse(localStorage.getItem('repair-companion-v1')||'{}')}catch{}
 state.projects??={};state.records??=[];
-let trade='Electrical',tab='prep';
+let trade='Electrical',tab=location.hash==='#manual'?'manual':'quote';
 let importRequest=0;
 const project=()=>state.projects[trade]??={notes:'',quoteText:'',change:''};
 function persist(){try{localStorage.setItem('repair-companion-v1',JSON.stringify(state));return true}catch{return false}}
 function node(tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el}
 function open(stage){
  tab=stage;
- document.body.classList.toggle("quote-screen", stage==="quote"||stage==="manual");
- document.body.classList.toggle("companion-shell", stage==="quote"||stage==="manual");
  document.querySelector(".quote-hero h1").textContent=stage==="manual"?"Home Manual":"Review a quote";
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
- for(const id of ['prep','quote','manual'])$(id).hidden=id!==tab;
+ // The #quote URL selects the stage without a matching scroll anchor.
+ $('quote-panel').hidden=tab!=='quote';
+ $('manual').hidden=tab!=='manual';
  $('request').textContent=project().notes?'Your repair request: '+project().notes:'Add notes in Prepare for the call to keep your original request handy.';
  if(tab==='manual')showRecords();
 }
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>open(b.dataset.tab));
+document.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>{
+ const stage=button.dataset.tab;
+ if(location.hash!==`#${stage}`) history.pushState(null,'',`#${stage}`);
+ open(stage);
+});
+window.addEventListener('hashchange',()=>open(location.hash==='#manual'?'manual':'quote'));
 function selectTrade(next){
  trade=next;
  importRequest++;
  $('fileStatus').textContent='';
  for(const b of $('trades').children)b.setAttribute('aria-pressed',String(b.textContent===trade));
- $('prepIntro').textContent='For '+trade.toLowerCase()+' work, have your repair notes and any photos or inspection documents you already have.';
- $('questions').replaceChildren(...[...data[trade],fee].map(x=>node('li',x[2])));
- for(const id of ['notes','quoteText','change'])$(id).value=project()[id];
+ for(const id of ['quoteText','change'])$(id).value=project()[id];
  $('changes').replaceChildren();open(tab);
  document.dispatchEvent(new Event('quote-trade-change'));
 }
 for(const name of Object.keys(data)){const b=node('button',name);b.onclick=()=>selectTrade(name);$('trades').append(b)}
-for(const id of ['notes','quoteText','change'])$(id).oninput=()=>{
+for(const id of ['quoteText','change'])$(id).oninput=()=>{
  if(id==='quoteText'){importRequest++;$('fileStatus').textContent='';}
  project()[id]=$(id).value;persist();
  $('results').replaceChildren();$('changes').replaceChildren();
@@ -64,9 +65,6 @@ $('quoteFile').onchange=async event=>{
   if(request===importRequest)status.textContent=error.message||'Could not read the file. You can paste the quote below.';
  }
 };
-function loadExample(stage){projectForExample();open(stage)}
-function projectForExample(){state.projects.Electrical={notes:example,quoteText:demo,change:'Add replacement of the third living room outlet for $150. No change to schedule.'};persist();selectTrade('Electrical')}
-$('sample').onclick=()=>loadExample('prep');$('continue').onclick=()=>open('quote');
 function findings(text,rules,target){
  const lines=text.split(/\n|(?<=\.)\s+/).filter(x=>x.trim());
  for(const [label,re,question] of rules){
@@ -119,11 +117,8 @@ $('record').onsubmit=e=>{
  $('saveStatus').textContent=saved?'Record saved in this browser.':'Record added for this session. Browser storage was unavailable.';showRecords();
 };
 const initialTrade=new URLSearchParams(location.search).get('trade');
-if(location.hash === "#quote") tab='quote';
-if(location.hash === "#manual") tab='manual';
 selectTrade(Object.hasOwn(data,initialTrade)?initialTrade:'Electrical');
-try { const callNotes=localStorage.getItem('dlba-call-'+trade); if(callNotes){project().notes=callNotes;$('notes').value=callNotes;persist();} } catch {}
+try { const callNotes=localStorage.getItem('dlba-call-'+trade); if(callNotes){project().notes=callNotes;persist();} } catch {}
 
-document.querySelector('[data-tab="prep"]').onclick=()=>{location.href="/#prepare"};
 
 import('./quote-examples.mjs').then(({setupQuoteExamples})=>setupQuoteExamples());

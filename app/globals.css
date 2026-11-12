@@ -20,14 +20,32 @@
 @media(max-width:720px){.repair-category-buttons{display:flex}.repair-category-buttons button{min-width:0}}
 
 .utility-check {
-  margin: 1rem 0 1.25rem;
-  padding: 1rem 1.125rem;
-  border: 1px solid #c4dce9;
-  border-inline-start: 4px solid var(--cyan);
-  border-radius: .5rem;
+  margin: 1rem 0 1.5rem;
+  padding: 1rem clamp(.875rem, 2vw, 1.25rem);
+  border-block: 1px solid var(--dlba-line);
   background: #f2f8fb;
-  color: var(--navy);
+  color: var(--dlba-ink);
 }
-.utility-check h3 { margin: 0; }
-.utility-check p { margin: .5rem 0 0; }
-.utility-question strong { display: block; margin-bottom: .2rem; }
+.utility-check h3 {
+  margin: 0;
+  color: var(--dlba-navy);
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+.utility-check > p { margin: .375rem 0 0; }
+.utility-question {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .25rem 1.25rem;
+  margin: .875rem 0 .75rem;
+  align-items: baseline;
+}
+.utility-question h4 {
+  margin: 0;
+  color: var(--dlba-navy);
+  font-size: .875rem;
+}
+.utility-question p { margin: 0; max-width: 65ch; }
+@media (max-width: 720px) {
+  .utility-question { grid-template-columns: minmax(0, 1fr); }
+}

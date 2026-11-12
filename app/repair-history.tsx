@@ -48,7 +48,7 @@ export default function RepairHistory({trade, notes, message, onLoad}: {
       <input id="repair-name" value={name} placeholder="Kitchen sink pipe" required maxLength={100} onChange={event=>setName(event.target.value)} />
       <div className="actions">
         <button type="submit">Save call notes</button>
-        {id && <a className="button secondary" href={`/legacy/index.html?repair=${encodeURIComponent(id)}#quote`}>Open repair history</a>}
+        {id && <a className="button secondary" href={`/legacy/?repair=${encodeURIComponent(id)}#quote`}>Open repair history</a>}
       </div>
       <p role="status">{status}</p>
     </form>
