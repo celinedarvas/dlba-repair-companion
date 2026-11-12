@@ -51,7 +51,7 @@ $('quoteFile').onchange=async event=>{
  status.textContent='Reading '+file.name+'…';
  try{
   const {readQuoteFile}=await import('./quote-file.mjs');
-  const text=await readQuoteFile(file);
+  const text=await readQuoteFile(file, status, () => request === importRequest);
   if(request!==importRequest)return;
   $('quoteText').value=text;
   $('quoteText').oninput();

@@ -223,7 +223,7 @@ export function setupQuoteExamples() {
     status.textContent = "Reading quote…";
     try {
       const {readQuoteFile} = await import("./quote-file.mjs");
-      const text = await readQuoteFile(file);
+      const text = await readQuoteFile(file, status, () => request === secondImport);
       if (request !== secondImport) return;
       texts[1].value = text;
       status.textContent = "Imported. Check the extracted text before comparing.";

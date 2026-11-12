@@ -1,7 +1,10 @@
 const maxBytes = 10 * 1024 * 1024;
 const maxPages = 40;
+const imageTypes = {jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp'};
+const pendingScans = new WeakMap();
 
-export async function readQuoteFile(file) {
+export async function readQuoteFile(file, status, isCurrent) {
+  pendingScans.get(status)?.();
   if (file.size > maxBytes) throw new Error('Choose a file under 10 MB.');
   const name = file.name.toLowerCase();
   if (name.endsWith('.txt')) {
@@ -9,8 +12,13 @@ export async function readQuoteFile(file) {
     if (!text) throw new Error('This text file is empty. Choose another file or paste the quote.');
     return text;
   }
-  if (!name.endsWith('.pdf')) throw new Error('Choose a PDF or TXT file.');
-  return readPdf(await file.arrayBuffer());
+  const extension = name.split('.').pop();
+  const imageType = Object.hasOwn(imageTypes, extension) ? imageTypes[extension] : null;
+  if (imageType) return scanQuote(file, imageType, status, isCurrent);
+  if (!name.endsWith('.pdf')) throw new Error('Choose a PDF, TXT, JPG, PNG, or WebP file.');
+  const text = await readPdf(await file.arrayBuffer());
+  if (text) return text;
+  return scanQuote(file, 'application/pdf', status, isCurrent);
 }
 
 async function readPdf(data) {
@@ -32,9 +40,78 @@ async function readPdf(data) {
       const content = await page.getTextContent();
       pages.push(content.items.map(item => (item.str ?? '') + (item.hasEOL ? '\n' : ' ')).join('').trim());
     }
-    if (!pages.some(Boolean)) throw new Error('No selectable text found. If this is a scan or photo, paste the quote text instead.');
     return pages.join('\n\n').trim();
   } finally {
     await task.destroy();
   }
+}
+
+
+function scanQuote(file, type, status, isCurrent) {
+  if (!isCurrent()) return Promise.reject(new Error('Upload replaced.'));
+  const panel = document.createElement('div');
+  panel.className = 'quote-scan';
+  const help = document.createElement('p');
+  help.className = 'fine';
+  help.textContent = 'This file needs Gemini to read it. “Read with Gemini” sends the file to Google. Cover any private details before you send it.';
+  const label = document.createElement('label');
+  label.textContent = 'Gemini API key (if needed)';
+  const key = document.createElement('input');
+  key.type = 'password';
+  key.autocomplete = 'off';
+  key.spellcheck = false;
+  key.maxLength = 4096;
+  label.append(key);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Read with Gemini';
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.className = 'secondary';
+  cancel.textContent = 'Cancel';
+  const actions = document.createElement('div');
+  actions.className = 'quote-actions';
+  actions.append(button, cancel);
+  panel.append(help, label, actions);
+  status.after(panel);
+  status.textContent = file.name + ' is ready to read.';
+
+  return new Promise((resolve, reject) => {
+    const controller = new AbortController();
+    function close() {
+      key.value = '';
+      panel.remove();
+      pendingScans.delete(status);
+    }
+    function cancelScan() {
+      controller.abort();
+      close();
+      reject(new Error('Upload canceled. You can paste the quote below.'));
+    }
+    pendingScans.set(status, cancelScan);
+    cancel.onclick = cancelScan;
+    button.onclick = async () => {
+      if (!isCurrent()) { cancelScan(); return; }
+      button.disabled = true;
+      status.textContent = 'Reading your quote…';
+      try {
+        const form = new FormData();
+        form.append('file', file.slice(0, file.size, type), file.name);
+        form.append('geminiApiKey', key.value.trim());
+        key.value = '';
+        const response = await fetch('/api/quote-scan', {
+          method: 'POST', body: form, signal: controller.signal,
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+        if (!isCurrent()) { cancelScan(); return; }
+        close();
+        resolve(result.text);
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        status.textContent = error.message || 'Couldn’t read the file. You can paste the quote below.';
+        button.disabled = false;
+      }
+    };
+  });
 }

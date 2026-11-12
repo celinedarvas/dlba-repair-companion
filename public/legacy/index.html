@@ -46,8 +46,8 @@
         <select id="quoteExample1"><option value="">Use my own quote</option></select>
         <div id="ownQuote1">
           <label for="quoteFile">Upload a quote</label>
-          <input id="quoteFile" type="file" accept=".pdf,.txt,application/pdf,text/plain" aria-describedby="fileHelp fileStatus">
-          <p id="fileHelp" class="fine">PDF with selectable text or TXT, up to 10 MB.</p>
+          <input id="quoteFile" type="file" accept=".pdf,.txt,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,image/jpeg,image/png,image/webp" aria-describedby="fileHelp fileStatus">
+          <p id="fileHelp" class="fine">PDF, TXT, JPG, PNG, or WebP, up to 10 MB. Photos and scans use Gemini.</p>
           <p id="fileStatus" class="fine" role="status"></p>
           <label for="quoteText">Quote text</label>
           <textarea id="quoteText" placeholder="Paste the scope of work, price, and any terms here."></textarea>
@@ -63,7 +63,8 @@
         <select id="quoteExample2"><option value="">Use my own quote</option></select>
         <div id="ownQuote2">
           <label for="secondQuoteFile">Upload a second quote</label>
-          <input id="secondQuoteFile" type="file" accept=".pdf,.txt,application/pdf,text/plain" aria-describedby="secondFileStatus">
+          <input id="secondQuoteFile" type="file" accept=".pdf,.txt,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,image/jpeg,image/png,image/webp" aria-describedby="secondFileHelp secondFileStatus">
+          <p id="secondFileHelp" class="fine">PDF, TXT, JPG, PNG, or WebP, up to 10 MB. Photos and scans use Gemini.</p>
           <p id="secondFileStatus" class="fine" role="status"></p>
           <label for="secondQuoteText">Second quote text</label>
           <textarea id="secondQuoteText" placeholder="Paste the second quote here."></textarea>
