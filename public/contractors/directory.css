@@ -39,3 +39,41 @@ label input:not([type=checkbox]),label select{display:block;width:100%;margin-to
 .consent{font-weight:400}
 [hidden]{display:none!important}
 @media(max-width:720px){.directory-grid{grid-template-columns:1fr}.directory-controls{flex-direction:column;align-items:stretch;gap:12px}#homeSearch label{min-width:150px}#contactList{max-height:none}}
+.directory-submit-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:16px 0;align-items:start}
+.directory-submit-options .directory-disclosure{margin:0;background:#f2f8fb;border:1px solid #9bb6c8;padding:12px 16px}
+.directory-submit-options summary{font-size:17px;font-weight:700;color:var(--dlba-navy)}
+.directory-submit-options textarea{display:block;width:100%;min-height:90px}
+.contractor-references{border-top:1px solid #c9d8e1;margin-top:12px;padding-top:8px}
+.rating-input{border:1px solid #9bb6c8;padding:10px 12px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px 16px}
+.rating-input legend{font-weight:700}
+.rating-input label{display:flex;align-items:center;gap:5px;margin:0}
+.directory-page .companion-main{max-width:1240px;margin:auto;padding-inline:24px}
+.directory-controls{padding:12px;background:white}
+.directory-grid{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:20px}
+.contractor-list{padding:0 0 0 16px;border:0;border-left:1px solid var(--dlba-line)}
+#contactList li+li{margin-top:12px}
+#contactList .contact-card{border:1px solid #8faaba;background:white;padding:14px}
+.contact-actions{align-items:center;gap:8px 12px}
+.contact-actions button{border-color:var(--dlba-line);border-radius:4px;font-size:14px;min-height:36px}
+.contractor-references summary{cursor:pointer;color:var(--dlba-navy)}
+.directory-submit-options .directory-disclosure{background:white;border-color:var(--dlba-line)}
+.rating-input input[type=radio]{width:auto;margin:0}
+@media(max-width:720px){.directory-grid{grid-template-columns:1fr}.contractor-list{grid-row:1;border-left:0;padding-left:0}}
+.contact-card .homeowner-rating{color:#784d00;font-weight:700}
+.homeowner-review{white-space:pre-line}
+#newContractor{border:1px solid var(--dlba-line);padding:12px;min-width:0}
+#newContractor label+label{margin-top:10px}
+
+.directory-trust{margin:16px 0;padding:12px 16px;border:1px solid var(--dlba-line);border-left:4px solid var(--dlba-navy);background:var(--dlba-surface)}
+.directory-trust p{margin:4px 0 0}
+
+.contractor-call{font-weight:700}
+.contractor-tools{margin-top:10px}
+.contact-card .contractor-references{margin-top:14px;padding-top:0;border-top:1px solid #bcced8}
+.contractor-references>summary{padding:9px 0;font-weight:600}
+.contractor-references .homeowner-review{margin:0 0 8px;padding:10px 12px;border:1px solid #a9becb;background:#f5f9fb;white-space:normal}
+.homeowner-review p{margin:0 0 6px;white-space:pre-line}
+.homeowner-review p:last-child{margin-bottom:0}
+.homeowner-review .review-meta{font-weight:700;color:#784d00}
+.review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px;font-size:14px}
+.review-actions button.secondary{min-height:36px;background:transparent;border:0;padding:4px 0;text-decoration:underline}

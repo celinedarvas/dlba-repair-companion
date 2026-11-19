@@ -2,9 +2,6 @@
 
 .ai-setup{margin:18px 0;padding:16px;border:1px solid #b7cbd4;background:#f5fafc;color:var(--navy);font-size:14px}.ai-setup summary{cursor:pointer;font-weight:600}.ai-setup a{text-decoration:underline}.ai-setup input[type=password]{width:100%;border:1px solid #b6c5cc;padding:12px;background:white;font-size:16px}.check-line{display:flex;align-items:flex-start;gap:9px;font-weight:400;line-height:1.5}.check-line input{margin-top:4px;flex-shrink:0}
 
-.repair-save select,.repair-save input{width:100%;padding:10px;border:1px solid #bdccd4;background:white;font:inherit;color:var(--dlba-navy)}
-.repair-save{margin-top:22px;border:1px solid #b9d8e8;padding:16px;background:var(--dlba-surface)}
-.repair-save summary{cursor:pointer;color:var(--dlba-navy);font-weight:700}
 .start-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .start-option{display:flex;flex-direction:column;gap:8px;padding:20px;text-align:left;text-decoration:none;background:var(--dlba-surface);border:1px solid var(--dlba-line);border-top:4px solid var(--dlba-blue);color:var(--dlba-navy)}
 .start-option:hover{background:#e8f6fc}
@@ -49,3 +46,112 @@
 @media (max-width: 720px) {
   .utility-question { grid-template-columns: minmax(0, 1fr); }
 }
+
+.repair-resources{margin:20px 0;padding:16px 18px;border:1px solid #a6becd;background:#fff;font-size:16px}
+.repair-resources h3,.contractor-call-checklist h3{margin:0 0 8px;color:var(--navy);font-size:22px}
+.repair-resources ul{list-style:none;margin:12px 0 0;padding:0}
+.repair-resources li{padding:12px 0;border-top:1px solid #cbd9e0}
+.repair-resources li p{margin:5px 0 0}
+.repair-resources a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.resource-category,.resource-source{color:#394f5e;font-size:15px;line-height:1.5}
+.resource-source{margin-top:3px}
+
+.repair-photo-panel { margin: 1rem 0; }
+.repair-photo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); gap:.75rem; list-style:none; padding:0; }
+.repair-photo-grid li { min-width:0; display:grid; gap:.35rem; }
+.repair-photo-grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--dlba-line); }
+.repair-photo-grid span { font-size:.875rem; }
+
+/* One repair, one save action: name, description, editable message and photos. */
+.repair-record-editor{max-width:960px;margin:0 auto}
+.record-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.record-heading h2{margin:4px 0 0;font-size:25px}.record-heading .eyebrow{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.record-intro{color:#586b77;font-size:14px;margin:12px 0 28px;max-width:65ch}
+.record-fields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:26px}
+.record-name-field{display:grid;gap:8px}.record-name-field label{margin:0}
+.record-name-field input{display:block;width:100%;min-height:48px;border:1px solid #b6c5cc;padding:12px 14px;background:white;color:var(--navy);font-size:16px}
+.record-section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.record-section-heading h3,.record-section-heading label{font-size:15px;margin:0;font-weight:600}.record-section-heading h3 span{color:#60727e;font-weight:400}
+.record-message .summary{min-height:310px;background:#fff;line-height:1.75;font-size:15px}
+.message-tools{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:8px}.message-tools .text-button{padding:6px 0;font-size:13px}
+.original-notes{font-size:14px;border-block:1px solid #e2e8ec;padding:14px 0}.original-notes summary{cursor:pointer;color:var(--navy);font-weight:500}.original-notes p{color:#526574;white-space:pre-wrap}
+.record-photos{padding:0;background:white;min-width:0}
+.record-photos .repair-photo-grid{grid-template-columns:repeat(auto-fill,minmax(130px,170px));gap:16px;margin:14px 0 18px}
+.record-photos .repair-photo-grid li{display:block;border:1px solid var(--dlba-line);background:#fafcfd;overflow:hidden}
+.record-photos .repair-photo-grid img{border:0;aspect-ratio:4/3;object-fit:cover;width:100%;display:block}
+.photo-caption{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 9px}.photo-caption span{font-size:12px;color:#536574}.photo-caption .text-button{font-size:11px;padding:7px 0}
+.photo-add-actions{margin-top:16px;gap:10px}.photo-add-actions button{font-size:13px;padding:10px 14px}
+.camera-action{display:none}@media(pointer:coarse){.camera-action{display:inline-block}}
+.record-save-footer{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-top:22px;margin-top:26px;border-top:1px solid var(--dlba-line)}
+.record-save-footer .small{margin:0;max-width:48ch;line-height:1.6}
+.save-record-button{flex-shrink:0;padding:13px 24px;min-height:48px;background:var(--navy);color:white;border:1px solid var(--navy);font:600 14px/1.4 var(--dlba-body)}
+.save-record-button:disabled{cursor:default;opacity:.65}
+.saved-badge{padding:6px 10px;color:#1b6448;background:#edf7f1;font-size:12px;border-radius:4px;white-space:nowrap}
+.save-success{color:#1b6448;font-size:13px;margin:10px 0 0}.save-success .text-button{font-size:12px;color:#1b6448;padding:3px 0}
+.record-fields:disabled{opacity:.75}
+@media(max-width:720px){
+ .record-heading h2{font-size:21px}.record-fields{gap:22px}.record-intro{font-size:13px;margin-bottom:22px}
+ .record-save-footer{flex-direction:column;gap:16px}.save-record-button{width:100%;text-align:center}
+ .record-photos .repair-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .record-message .summary{min-height:360px;font-size:16px}.message-tools{gap:15px}.record-section-heading .small{font-size:12px}
+}
+
+.repair-demo-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:20px;padding:18px 20px;border:1px solid var(--dlba-line)}
+.repair-demo-entry h3,.repair-demo-entry p{margin:0}
+.repair-demo-dialog{width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:clamp(16px,4vw,28px);border:1px solid var(--dlba-line);border-top:5px solid var(--cyan);color:var(--dlba-ink)}
+.repair-demo-dialog::backdrop{background:rgb(9 30 51 / .65)}
+.repair-demo-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.repair-demo-top h2{margin:0}
+.repair-demo-close{background:white;border:1px solid var(--dlba-line);color:var(--navy);padding:10px 12px}
+.repair-demo-note{margin-bottom:22px}
+.repair-demo-progress{font-size:14px;color:var(--navy);font-weight:600}
+.repair-demo-sample,.repair-demo-result{background:var(--dlba-surface);padding:14px 16px;margin:14px 0}
+.repair-demo-result{border-left:4px solid var(--cyan)}
+.repair-demo-sample p:last-child,.repair-demo-result p:last-child{margin-bottom:0}
+.repair-demo-controls{justify-content:flex-end;margin-top:20px}
+.companion-shell.hub-home .companion-main{max-width:1200px;margin:auto;padding:16px 24px 30px}
+.start-here .start-options{grid-template-columns:1fr;gap:0;border-top:1px solid var(--dlba-line)}
+.start-here .start-option{background:white;border:0;border-bottom:1px solid var(--dlba-line);padding:14px 8px;gap:3px}
+.start-here .start-option:hover{background:var(--dlba-surface)}
+.start-here .start-option strong{text-decoration:underline;text-underline-offset:3px}
+.find-contractor-primary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 20px}
+.find-contractor-primary p{margin:0}
+.find-contractor-primary .button{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;border-radius:4px}
+.find-contractor-primary .button:hover{background:#005881}
+.home-saved-navigation{margin:24px 0 0;border:1px solid #9bb6c8;background:var(--dlba-surface)}
+.home-saved-navigation>h2{margin:0;padding:12px 16px;border-bottom:1px solid var(--navy);background:var(--navy);color:#fff;font-size:20px}
+.companion-shell .saved-work-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px;margin:0;padding:12px}
+.companion-shell .saved-work-groups>.stage-group{display:block;width:100%;min-width:0;padding:0;border:1px solid #a6becd;background:#fff}
+.saved-work-groups h3{font-size:16px;margin:0;padding:10px 12px;border-bottom:1px solid #a6becd;background:#e5f0f6}
+.saved-work-groups .saved-stage-list{padding:0 12px}
+@media(max-width:720px){.companion-shell .saved-work-groups{grid-template-columns:1fr}}
+.saved-work-groups .saved-record-link{padding-inline:0}
+.saved-work-groups .saved-empty{margin:4px 0;padding:0}
+
+.utility-call-guide{margin:14px 0;padding:12px 14px;border:1px solid #a6becd;background:#fff}
+.utility-call-guide h3{margin:0 0 8px;color:var(--navy);font-size:17px}
+.utility-call-guide p{margin:6px 0}
+.utility-call-guide p:last-child{margin-bottom:0}
+.utility-call-guide a{color:var(--navy);text-decoration:underline}
+
+.utility-read-first{margin:20px 0 12px;padding:16px 18px;border:1px solid #8faaba;border-left:6px solid var(--navy);background:#e5f0f6;color:var(--navy)}
+.utility-read-first h3{margin:0 0 6px;font-size:clamp(21px,3vw,26px);line-height:1.2}
+.utility-read-first p{margin:0;font-size:17px;line-height:1.5}
+
+.companion-shell .saved-work-groups .saved-stage-list{max-height:none;overflow:visible}
+.utility-read-first>.utility-check,.utility-read-first>.utility-call-guide{margin:12px 0 0;padding:12px 14px;border:1px solid #a6becd;background:#fff;color:var(--dlba-ink)}
+.utility-read-first section h4{margin:0 0 8px;color:var(--navy);font-size:18px}
+.utility-read-first .utility-question strong{color:var(--navy)}
+.photo-privacy,.record-name-field{padding:14px 16px;border:1px solid #a6becd;border-left:4px solid var(--navy);background:#eef6fa;color:var(--navy)}
+.photo-privacy strong,.record-name-field label{font-size:19px}
+.photo-privacy p,#repair-name-help{margin:4px 0 0;font-size:16px}
+.record-name-field label{margin:0}
+.record-name-field label span{font-size:14px}
+.record-name-field input{margin-top:10px}
+
+.contractor-call-checklist{margin:20px 0;padding:16px 18px;border:1px solid #a6becd;border-top:4px solid var(--navy);background:#fff}
+.contractor-call-checklist p{margin:8px 0 14px;font-size:16px}
+.contractor-call-checklist .questions{margin:0;padding-inline-start:1.5em;font-size:16px;line-height:1.55}
+.contractor-call-checklist .questions li{padding-block:8px}
+.contractor-call-checklist .questions li+li{border-top:1px solid #e0e8ed}
+.contractor-call-checklist .questions li::marker{color:var(--navy);font-weight:700}

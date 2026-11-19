@@ -1,0 +1,44 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../public/legacy/quote-review-view.mjs";
+@plugin "daisyui" {
+  themes: false;
+  root: "#quote-panel";
+  include: card, collapse, badge, button;
+  logs: false;
+}
+@plugin "daisyui/theme" {
+  name: "dlba";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f1f6f8;
+  --color-base-300: #d6e1e8;
+  --color-base-content: #263d4a;
+  --color-primary: #0a4569;
+  --color-primary-content: #ffffff;
+  --color-secondary: #e8f6fc;
+  --color-secondary-content: #0a4569;
+  --color-accent: #00aeef;
+  --color-accent-content: #07384f;
+  --color-neutral: #324d5e;
+  --color-neutral-content: #ffffff;
+  --color-info: #d8effa;
+  --color-info-content: #0a4569;
+  --color-success: #e7f5ed;
+  --color-success-content: #205e42;
+  --color-warning: #fff4df;
+  --color-warning-content: #6b4b16;
+  --color-error: #fbecea;
+  --color-error-content: #8b3328;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

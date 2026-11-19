@@ -7,26 +7,41 @@ Working Step 1 prototype built from Celine’s Figma Page 2. React + Vinext, hos
 - Optional JPG/PNG/WEBP/GIF upload, 10 MB maximum, resized in-browser
 - Photo context chat and real server-side AI endpoint
 - Editable contractor message, copy and TXT download
-- Trade-specific browser-local notes; photos stay in memory
+- Browser-local description drafts; one account-backed save for each repair and its photos
 - Responsive desktop/mobile layouts
 - Links into the retained quote review and home manual prototype
 
 ## Run
 Use Node 22.13+ and pnpm. Run `pnpm install`, then `pnpm dev`. Production build: `pnpm build`.
 
-## AI setup — Gemini
-The app uses Google Gemini (`gemini-3.8-flash`) for actual photo + text analysis. It does not use OpenAI or fall back to a paid provider.
+## AI setup — U-M GPT Toolkit photo help
+Photo help uses GPT-4.1 mini through the U-M GPT Toolkit OpenAI-compatible chat completions endpoint at `https://api.toolkit.umgpt.umich.edu/v1/chat/completions`.
 
-For a private class demo, get a key in Google AI Studio from a project on **Free Tier with billing disabled**, then enter it in the app’s password field and confirm the free-tier checkbox. The key stays in React memory only, is sent to the same-origin server with an explicit analysis request, and is forwarded to Google in a request header. The app does not save or log it. Reloading clears the key. Do not paste secrets in chat or commit them to GitHub.
+Open `/settings/ai` while signed in as the site owner. Paste your U-M GPT Toolkit key and select **Save and connect**. This sends one tiny completion to validate model access, then encrypts the key with AES-256-GCM before storing it in the `ai_credentials` D1 table. The plaintext key is never returned to the browser or stored in source, browser storage, or database columns. The page also supports replacing and removing the saved key.
 
-Alternatively set `GEMINI_API_KEY` as a server runtime secret and optionally `GEMINI_MODEL`. Never use a `NEXT_PUBLIC_*` variable. Local development supports ignored `.dev.vars`; production keys belong in hosting secrets.
+`AI_CREDENTIAL_ENCRYPTION_KEY` is a base64-encoded 32-byte hosting secret, provisioned separately from the database. Keep it stable: replacing it would make existing ciphertext unreadable. `AI_SETUP_OWNER_EMAIL` restricts setup to the verified owner email in Sites’ authenticated request headers; a signed-in user ID is also required. Setup writes require a matching Origin. The private page uses no third-party scripts and sends no analytics. Existing Site access controls remain in place.
 
-The app cannot inspect or guarantee a Google project’s billing configuration. A key from a paid project can incur charges. Use a separate free-tier project, do not enable billing, and check quotas in AI Studio. A 429 displays a quota message without retries or paid fallback.
+Photo help decrypts the saved key on the server for each request. Server-only `AI_API_KEY` and `UMGPT_API_KEY` remain supported when no saved key exists. Missing or unreadable credentials disable photo review while preserving manual notes. Toolkit tests and reviews use the key’s quota and may incur charges. No automatic retries or alternate-provider fallback. Quote review and scanned-quote reading use the same saved Toolkit connection. The optional Home Manual guide tool retains its existing integration.
 
-Free-tier content may be used to improve Google products. Use non-sensitive example photos; the app discloses this before upload review. Photos and user context are sent to Google only when the user requests review. No photo storage is implemented. Written notes use localStorage and are specific to this browser. AI observations require review and contractor confirmation. This is a student prototype, not an official DLBA service.
+This is a student prototype, not an official DLBA service.
+
+## Saved repairs and navigation
+Each stage has a saved-items dropdown in the same navigation bar. Call records save the repair name, original notes, editable contractor message and photo IDs together in owner-scoped D1 `repair_records` rows. Image bytes continue to use the existing private Supabase photo endpoint. Quote versions attach to the same account record; Home Manual retains its existing account storage.
+
+Saving uploads all staged photos before committing the record. Failed uploads never report a successful record save. Reopening a call record restores the message and its attached photos; quote links open the selected version. Older browser-only repairs remain visible with a **This browser** label and can be saved into the account without changing their IDs. Unsaved description drafts remain local to this browser.
+
+## Understanding and comparing quotes
+Quote entry starts blank; samples require an explicit selection. Reviewing automatically uses the saved backend key. The review names the contractors/projects, explains the main differences, gives a conditional fit for each option, and lists specific questions to ask before signing. A collapsed detailed table keeps source excerpts available to check. Saving is always visible in the same action box as the table.
+
+The server requests structured JSON through U-M GPT Toolkit, checks per-quote passage references and retrieves their original wording from the supplied text, rejects incomplete output, and never returns the key. Source references are normalized and deduplicated; a bad reference marks only that finding as unverified and removes its unsupported explanation instead of discarding the whole review. The explanations use short, everyday sentences and distinguish a missing price from an undecided color or product choice. Recommendations remain conditional; missing details are questions to verify, not claims that work is excluded. PDF text is read locally; scans can be read using the saved connection after the user chooses **Read this scan**. Scanned PDFs are rendered to page images locally (up to 12 pages), so no unsupported PDF payload is sent to the chat endpoint.
+
+## Compact quote overview and local plugins
+The review gives each type of information one home: one complete comparison summary with its decision note, all benefits and concerns grouped by contractor, one question list with each reason attached, and a separate definitions disclosure. Three questions are visible first; extra questions expand in the same list. Copy all includes the complete consolidated list. The supporting table contains source-backed facts rather than a second question list or more takeaway panels. The full comparison table and original text remain available, and saving stays visible.
+
+The project vendors the Caveman and daisyUI plugin sources with pinned upstream revisions under `.codex-plugins/`. See its README for local activation status. The hosted Safari/cloud Codex plugin cache is read-only, so project-local setup is distinct from active plugin installation. The website itself uses pinned daisyUI 5.7.0 and keeps full, natural sentences.
 
 ## Verification
-`node --test tests/photo-help.test.mjs` exercises the API contract with a mocked provider. `pnpm exec tsc --noEmit` checks types. Live AI needs a valid Gemini key; mocked tests do not verify provider credentials or billing.
+`node --test tests/*.test.mjs` checks authorization, encryption and tamper detection against an in-memory SQLite database, credential replacement/deletion, photo API behavior with a mocked provider, grouped repair persistence, account isolation, quote preservation and upload failure handling. `pnpm exec tsc --noEmit` checks types. Live AI needs a valid U-M GPT Toolkit key; mocked tests do not verify provider credentials or quota.
 
 ## Source control
 Source: https://github.com/celinedarvas/dlba-repair-companion. The live prototype is hosted separately through Sites; GitHub pushes do not automatically deploy the website.

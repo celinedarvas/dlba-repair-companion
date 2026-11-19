@@ -1,21 +1,6 @@
-import {setupRepairHistory, describeRevision} from "./repair-history.mjs";
-const questions = {
-  price: "Is this a fixed price or an estimate? What could change the total?",
-  windows: "Who buys the windows and doors, who installs them, and what is included in the price?",
-  permits: "Is a permit needed, and who will handle and pay for it?",
-  visit: "Do you charge for the visit? If I hire you, does that fee go toward the job?",
-  payment: "How much is due upfront, and when is each remaining payment due?",
-  extra: "If you find more damage, will you give me the price in writing and get my approval before starting the extra work?",
-  cleanup: "Who handles cleanup and disposal, and are they included?",
-  terms: "Can you share any referenced terms, the expected schedule, and what the warranty covers?",
-};
-
-export const quoteFields = [
-  ["price", "Price and what’s included"], ["windows", "Windows and doors"], ["permits", "Permits"],
-  ["visit", "Visit fee"], ["payment", "Payments"], ["extra", "What could cost extra"],
-  ["cleanup", "Cleanup"], ["terms", "Terms and warranty"],
-];
-
+import {readRepairs} from "./repair-store.mjs";
+import {setupRepairHistory} from "./repair-history.mjs";
+import {buildQuoteReview,sourceDetails} from "./quote-review-view.mjs";
 const missing = "The quote doesn’t say.";
 const dagTerms = "The quote mentions a separate contract. Ask to see it and check if there’s a warranty.";
 const dagCleanup = "They’ll clean up each day and take away the construction waste.";
@@ -100,368 +85,124 @@ export const quoteExamples = {
   },
 };
 
-const patterns = {
-  price: /\$|\bestimate\b|hourly|fixed price/i,
-  windows: /window|door|equipment|fixture|material/i,
-  permits: /permit|inspection/i,
-  visit: /visit fee|diagnostic fee|service call|assessment fee/i,
-  payment: /deposit|retainer|payment|due at signing|funding draw/i,
-  extra: /change order|extra work|unforeseen|unknown conditions|exclu[ds]|\bTBD\b|allowance|markup/i,
-  finishes: /paint|finish|floor tile/i,
-  drainage: /footing|drainage|drain/i,
-  cleanup: /clean.?up|disposal|waste removal/i,
-  terms: /warrant|guarantee|terms and conditions|start date|completion date/i,
-};
 
-export function quoteDetail(quote, key) {
-  if (quote.fields) return quote.fields[key] ?? missing;
-  const lines = quote.text.split(/\n|(?<=\.)\s+/).map(part => part.trim()).filter(Boolean);
-  const hits = lines.filter(line => patterns[key].test(line));
-  if (key === "price") {
-    hits.sort((a,b) => Number(/\b(total|lump sum|hourly|per hour)\b/i.test(b)) - Number(/\b(total|lump sum|hourly|per hour)\b/i.test(a)));
-  }
-  return hits.length ? hits.slice(0, 2).join(" / ") : "We couldn’t find a clear answer in the quote.";
+function exampleQuoteText(example) {
+ return 'Contractor and project: '+example.name+'\n'+Object.entries(example.fields).map(([field,value])=>field+': '+value).join('\n');
 }
 
-export function comparisonSummary(quotes) {
-  if (quotes[0] === quotes[1]) return "You selected the same sample twice. Choose another quote to see the differences.";
-  if (!quotes.every(quote => quote.fields)) {
-    return "Before you pick the cheaper quote, check if it covers the same work. Start with the one where you’re less sure what you’ll pay or what you’ll need to buy yourself.";
-  }
-  if (quotes.includes(quoteExamples.four)) {
-    return "Want to use the room all year? Ask DAG about the $46,291.93 quote first. The file says four-season, but the work description says three-season. Ask which room you’re paying for and whether that price includes heating and cooling.";
-  }
-  if (quotes.includes(quoteExamples.hadley)) {
-    return "Ask Hadley for the full price first. Some repairs still need a price, and you’ll have to buy the windows and door. Then check what both contractors would charge for the same work.";
-  }
-  return "If you just need a window and two doors, the northeast quote is the closer fit. If you want the three-season room, ask about the cost of rebuilding the west wall frame and when the rest of the payments are due.";
+function clarifyHadleySample(review, inputs) {
+ const index = inputs.findIndex(input => input.text.trim() === exampleQuoteText(quoteExamples.hadley));
+ if(index < 0) return review;
+ const quoteNumber = index + 1;
+ const followUps = [
+  {question:'Which windows and door do I need to buy, and is installing them included in your labor estimate?',reason:'You supply the windows and door, so their purchase price is outside the labor and materials subtotal.'},
+  {question:'Can you give me a written estimate for roofing, insulation, finishes, painting, and electrical work, and show whether disposal costs extra?',reason:'Those tasks don’t have prices yet. The quote also lists a $100 disposal allowance.'},
+  {question:'Does the $2,850 materials allowance include your 15% markup, and what happens if materials cost more?',reason:'The markup and any amount above the allowance could increase what you pay.'},
+ ];
+ return {
+  ...review,
+  quotes:review.quotes.map((quote,i)=>i===index ? {...quote,price:{...quote.price,text:'$9,900 labor and materials subtotal. $7,050 is estimated labor and $2,850 is the budget set aside for materials. Actual material costs can differ. The full project total is unknown.'},pros:quote.pros.filter(item=>!(/labor/i.test(item.text)&&/DAG/i.test(item.text)))} : quote),
+  glossary:review.glossary.filter(row=>!(/materials? allowance/i.test(row.term) && (row.quote==null || row.quote===quoteNumber))),
+  beforeSigning:[...review.beforeSigning.filter(row=>row.quote!==quoteNumber),...followUps.map(row=>({...row,quote:quoteNumber}))],
+  comparison:review.comparison.map(topic=>({...topic,cells:topic.cells.map(cell=>cell.quote===quoteNumber?{...cell,question:''}:cell)})),
+ };
 }
 
-function element(tag, value, className) {
-  const item = document.createElement(tag);
-  if (value) item.textContent = value;
-  if (className) item.className = className;
-  return item;
-}
-
-export function setupQuoteExamples() {
-  const byId = id => document.getElementById(id);
-  const result = byId("results");
-  const picks = [byId("quoteExample1"), byId("quoteExample2")];
-  const texts = [byId("quoteText"), byId("secondQuoteText")];
-  let secondImport = 0;
-  let comparing = false;
-  let savedReview = null;
-  const history = setupRepairHistory((versions, numbers, name) => {
-    savedReview = {name, quotes: versions.map((version, i) => ({
-      name: "Version " + numbers[i] + (version.title ? " · " + version.title : ""),
-      text: version.text,
-    }))};
-    comparing = versions.length === 2;
-    review();
-  });
-  [byId("saveFirstVersion"), byId("saveSecondVersion")].forEach((button, index) => {
-    button.onclick = () => {
-      byId("repairHistory").open = true;
-      history.save(picks[index].value ? "" : texts[index].value);
-      byId("historyStatus").scrollIntoView({block: "nearest"});
-    };
-  });
-
-  for (const pick of picks) {
-    for (const [id, example] of Object.entries(quoteExamples)) {
-      const option = element("option", example.name);
-      option.value = id;
-      pick.append(option);
+function element(tag,value,className){const item=document.createElement(tag);if(value!==undefined&&value!==null)item.textContent=value;if(className)item.className=className;return item;}
+export function setupQuoteExamples(){
+ const byId=id=>document.getElementById(id),result=byId('results');
+ const picks=[byId('quoteExample1'),byId('quoteExample2')],texts=[byId('quoteText'),byId('secondQuoteText')];
+ let comparing=false,savedReview=null,secondImport=0,reviewController=null,revision=0;
+ const cache=new Map();
+ window.addEventListener('choose-saved-quotes',()=>show('savedQuotesView'));
+ byId('savedQuotesBack').onclick=()=>show(savedReview?'results':'quoteStart');
+ const history=setupRepairHistory((versions,numbers,name)=>{savedReview={name,quotes:versions.map((version,index)=>({label:version.title||name+' · saved '+new Date(version.added).toLocaleDateString(),text:version.text}))};comparing=versions.length===2;void review();});
+ function show(id){if(id!=='results'){reviewController?.abort();revision++;}for(const view of ['quoteStart','quoteForm','results','savedQuotesView'])byId(view).hidden=view!==id;const heading=byId(id).querySelector('h2,h3');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
+ function update(){
+  byId('secondQuote').hidden=!comparing;byId('quoteFiles').classList.toggle('quote-grid-single',!comparing);
+  byId('uploadTitle').textContent=comparing?'Add the two quotes you want to compare':'Add your quote';
+  byId('uploadIntro').textContent=comparing?'We’ll explain the main differences, what could cost extra, and when each one may fit you better.':'We’ll explain what you’re paying for and what to ask before you sign.';
+  byId('firstQuoteLabel').textContent=comparing?'First document':'Your document';byId('review').textContent=comparing?'Compare my quotes':'Help me understand this quote';
+  byId('changeOrderPanel').hidden=true;byId('quoteInputError').hidden=true;
+  for(let i=0;i<2;i++){const example=quoteExamples[picks[i].value];byId('ownQuote'+(i+1)).hidden=Boolean(example);const name=byId('quoteName'+(i+1));name.textContent=example?.name||'';name.hidden=!example;}
+ }
+ function chooseMode(compare){savedReview=null;comparing=compare;for(let i=0;i<2;i++){picks[i].value='';texts[i].value='';texts[i].dataset.fileName='';byId(i===0?'fileStatus':'secondFileStatus').textContent='';byId('quoteSource'+(i+1)).open=false;}update();show('quoteForm');}
+ byId('oneQuoteMode').onclick=()=>chooseMode(false);byId('twoQuoteMode').onclick=()=>chooseMode(true);byId('quoteBack').onclick=()=>show('quoteStart');
+ document.querySelectorAll('[data-tab="quote"]').forEach(link=>link.addEventListener('click',()=>show('quoteStart')));document.addEventListener('quote-trade-change',()=>show('quoteStart'));
+ for(const pick of picks){for(const [id,example]of Object.entries(quoteExamples)){const option=element('option',example.name);option.value=id;pick.append(option);}pick.onchange=update;}
+ texts[1].addEventListener('input',()=>{secondImport++;texts[1].dataset.fileName='';byId('secondFileStatus').textContent='';});
+ byId('secondQuoteFile').onchange=async event=>{const file=event.target.files[0];event.target.value='';if(!file)return;const current=++secondImport,status=byId('secondFileStatus');status.textContent='Reading '+file.name+'…';try{const {readQuoteFile}=await import('./quote-file.mjs');const text=await readQuoteFile(file,status,()=>current===secondImport);if(current!==secondImport)return;texts[1].value=text;texts[1].dataset.fileName=file.name;status.textContent='Added '+file.name+'. Check the text before comparing.';}catch(error){if(current===secondImport)status.textContent=error.message||'Could not read this file. You can paste the text instead.';}};
+ function selected(index){const example=quoteExamples[picks[index].value];return example?{label:'Sample: '+example.name,text:exampleQuoteText(example)}:{label:texts[index].dataset.fileName||'Pasted document '+(index+1),text:texts[index].value.trim()};}
+ function button(label,callback,secondary=true){const node=element('button',label,secondary?'secondary':'');node.type='button';node.onclick=callback;return node;}
+ function savePanel(quotes,titles){
+  if(savedReview)return element('p',quotes.length===1?'This quote is saved in your account.':'These quotes are saved in your account.','quote-already-saved');
+  const panel=byId('saveVersionTemplate').content.firstElementChild.cloneNode(true),find=id=>panel.querySelector('#'+id);
+  find('quoteSaveHeading').textContent=quotes.length===2?'Save these quotes':'Save this quote';
+  const picker=find('quoteRepair'),name=find('newQuoteRepair'),save=find('saveQuotes'),status=find('quoteSaveStatus');
+  name.value=quotes.length===2?'Quote comparison':'Contractor quote';
+  name.defaultValue=name.value;
+  name.addEventListener('input',()=>{name.dataset.edited='true';});
+  const existingRepairs=element('optgroup');
+  existingRepairs.label='Existing repairs';
+  for(const repair of readRepairs())existingRepairs.append(new Option(repair.name,repair.id));
+  if(existingRepairs.children.length)picker.append(existingRepairs);
+  if([...picker.options].some(option=>option.value===history.linkedRepair))picker.value=history.linkedRepair;
+  const names=()=>{find('newQuoteRepairField').hidden=Boolean(picker.value);};names();picker.onchange=()=>{names();status.textContent='';save.disabled=false;save.textContent=quotes.length===2?'Save both quotes':'Save quote';};
+  save.textContent=quotes.length===2?'Save both quotes':'Save quote';
+  const done=new Map();
+  save.onclick=async()=>{
+   if(!picker.value&&!name.value.trim()){status.textContent='Give this repair a name so you can find the quotes later.';name.focus();return;}
+   save.disabled=true;save.textContent='Saving…';picker.disabled=name.disabled=true;
+   let repairId=picker.value;
+   try{
+    for(const [index,quote]of quotes.entries()){
+     const existing=readRepairs().find(item=>item.id===repairId);
+     if(done.get(index)===repairId||existing?.versions?.some(version=>version.text===quote.text.trim()))continue;
+     const saved=await history.save(quote.text,(titles?.[index]||quote.label).slice(0,100),repairId,name.value);
+     repairId=saved.id;done.set(index,repairId);
+     if(![...picker.options].some(option=>option.value===repairId)){
+      existingRepairs.append(new Option(saved.name,repairId));
+      if(!existingRepairs.parentNode)picker.append(existingRepairs);
+     }
+     picker.value=repairId;names();
     }
-  }
-
-  function show(id) {
-    if (id !== "results") {
-      const key = byId("quoteGeminiKey");
-      if (key) key.value = "";
-    }
-    for (const view of ["quoteStart", "quoteForm", "results"]) {
-      byId(view).hidden = view !== id;
-    }
-    const heading = byId(id).querySelector("h2, h3");
-    if (heading) {
-      heading.tabIndex = -1;
-      heading.focus({preventScroll: true});
-    }
-  }
-
-  function update() {
-    byId("secondQuote").hidden = !comparing;
-    byId("saveSecondVersion").hidden = !comparing;
-    byId("quoteFiles").classList.toggle("quote-grid-single", !comparing);
-    byId("uploadTitle").textContent = comparing ? "Upload two quotes" : "Upload one quote";
-    byId("uploadIntro").textContent = comparing
-      ? "Upload both quotes or paste their text."
-      : "Upload a file or paste the quote text.";
-    byId("firstQuoteLabel").textContent = comparing ? "Quote 1" : "Quote";
-    byId("review").textContent = comparing ? "Compare quotes" : "Review quote";
-    byId("changeOrderPanel").hidden = comparing || Boolean(picks[0].value);
-    byId("quoteInputError").hidden = true;
-    for (let i = 0; i < picks.length; i++) {
-      const example = quoteExamples[picks[i].value];
-      byId("ownQuote" + (i + 1)).hidden = Boolean(example);
-      const name = byId("quoteName" + (i + 1));
-      name.textContent = example?.name ?? "";
-      name.hidden = !example;
-    }
-  }
-
-  function chooseMode(compare) {
-    savedReview = null;
-    comparing = compare;
-    picks.forEach((pick, i) => {
-      pick.value = "";
-      byId("quoteSource" + (i + 1)).open = false;
-    });
-    update();
-    show("quoteForm");
-  }
-
-  byId("oneQuoteMode").onclick = () => chooseMode(false);
-  byId("twoQuoteMode").onclick = () => chooseMode(true);
-  byId("quoteBack").onclick = () => show("quoteStart");
-  document.querySelector('[data-tab="quote"]').addEventListener("click", () => show("quoteStart"));
-  document.addEventListener("quote-trade-change", () => show("quoteStart"));
-  picks.forEach(pick => { pick.onchange = update; });
-  texts[1].addEventListener("input", () => { secondImport++; byId("secondFileStatus").textContent = ""; });
-
-  byId("secondQuoteFile").onchange = async event => {
-    const file = event.target.files[0];
-    event.target.value = "";
-    if (!file) return;
-    const request = ++secondImport;
-    const status = byId("secondFileStatus");
-    status.textContent = "Reading quote…";
-    try {
-      const {readQuoteFile} = await import("./quote-file.mjs");
-      const text = await readQuoteFile(file, status, () => request === secondImport);
-      if (request !== secondImport) return;
-      texts[1].value = text;
-      status.textContent = "Imported. Check the extracted text before comparing.";
-    } catch (error) {
-      if (request === secondImport) status.textContent = error.message || "Could not read the file. Paste the quote text below.";
-    }
+    status.textContent='Saved to your account. Open Saved quotes above to find '+(quotes.length===2?'them':'it')+' later.';save.textContent=quotes.length===2?'✓ Both quotes saved':'✓ Quote saved';
+   }catch(error){status.textContent=(done.size?'Some quotes were saved. ':'')+(error.message||'Couldn’t save. Try again.');save.textContent='Try saving again';save.disabled=false;}
+   finally{picker.disabled=name.disabled=false;}
   };
-
-  function selected(index) {
-    return quoteExamples[picks[index].value] ?? {name: "Your quote " + (index + 1), text: texts[index].value.trim()};
+  return panel;
+ }
+ async function review(generate=false){
+  const quotes=savedReview?.quotes||(comparing?[selected(0),selected(1)]:[selected(0)]);
+  if(quotes.some(quote=>!quote.text)){const error=byId('quoteInputError');error.textContent='Upload a document or paste text for each quote first.';error.hidden=false;return;}
+  if(quotes.length===2&&quotes[0].text.replace(/\s+/g,' ').trim()===quotes[1].text.replace(/\s+/g,' ').trim()){const error=byId('quoteInputError');error.textContent='These have the same text. Add a different quote to compare.';error.hidden=false;return;}
+  reviewController?.abort();const controller=new AbortController();reviewController=controller;const current=++revision;
+  result.replaceChildren(element('h2',quotes.length===2?'Compare your quotes':'Understand your quote'));
+  const caption=element('p','AI-assisted review of the wording you shared. Check the original quotes and get changes in writing.','quote-review-caption');result.append(caption);
+  const content=element('div',null,'quote-analysis-content');const loading=element('div',null,'quote-review-loading');loading.setAttribute('role','status');loading.append(element('h3',quotes.length===2?'Looking at the differences…':'Reading your quote…'),element('p','Checking the work, prices, payment terms, and what still needs an answer.'));content.append(loading);result.append(content);
+  const titles=[];const tools=element('section',null,'quote-decision-tools');const details=element('details',null,'quote-overview');details.append(element('summary',quotes.length===2?'Supporting details from the quotes':'Supporting details from the quote'));const detailBody=element('div');detailBody.append(element('p','The plain-language details will appear here after the review.','fine'));details.append(detailBody);tools.append(details,savePanel(quotes,titles));result.append(tools);
+  const actions=element('div',null,'quote-actions quote-result-navigation');actions.append(button(savedReview?'Back to quotes':'Edit the quote text',()=>{if(savedReview){savedReview=null;show('quoteStart');}else show('quoteForm');}));
+  if(quotes.length===1&&savedReview)actions.append(button('Compare with another saved quote',()=>history.chooseComparison()));
+  if(quotes.length===1&&!savedReview)actions.append(button('Add a quote to compare',()=>{comparing=true;update();show('quoteForm');}));result.append(actions);show('results');
+  const fingerprint=JSON.stringify(quotes);
+  try{
+   let data=cache.get(fingerprint);
+   if(!data){const response=await fetch('/api/quote-help',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quotes,lookupOnly:Boolean(savedReview)&&!generate}),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(70000)])});data=await response.json();if(!response.ok)throw Error(data.error||'Couldn’t finish the review.');if(data.needsReview){content.replaceChildren(element('h3','No saved AI review yet'),element('p','The quote text is saved. This older record does not have a saved review. Creating one uses AI; opening it afterward will reuse it.'),button('Create and save this review',()=>void review(true)));detailBody.replaceChildren(sourceDetails(quotes));return;}if(cache.size>=20)cache.delete(cache.keys().next().value);cache.set(fingerprint,data);}
+   if(controller.signal.aborted||current!==revision)return;
+   const view=buildQuoteReview(clarifyHadleySample(data,quotes));content.replaceChildren(view.content);detailBody.replaceChildren(view.table,sourceDetails(quotes));
+   titles.push(...data.quotes.map(quote=>quote.title));
+   const name=tools.querySelector('#newQuoteRepair');
+   const projectNames=data.quotes.map(quote=>quote.project?.trim()).filter(Boolean);
+   const firstProject=projectNames[0];
+   if(name && !name.dataset.edited && firstProject){
+    const sharedRoom=projectNames.length===2 && projectNames.every(project=>/three[- ]season room/i.test(project));
+    name.value=(sharedRoom?'Three-season room':firstProject).slice(0,100);
+   }
+   caption.textContent=data.savedReview?'Saved AI review · No new AI request was used.':data.reviewSaved?'AI review saved to your account. Reopening it will not use AI again.':'AI review · This review could not be saved to your account. Keep this page open to avoid running it again.';
+  }catch(error){
+   if(controller.signal.aborted||current!==revision)return;
+   const failure=element('section',null,'quote-review-error');failure.setAttribute('role','alert');failure.append(element('h3','We couldn’t finish the review'),element('p',error.name==='TimeoutError'?'This is taking longer than expected. Your quotes are still here. Try again in a moment.':error.message||'Your quote text is still here. Try again, or save it for later.'),button('Try the review again',()=>void review()));content.replaceChildren(failure);detailBody.replaceChildren(sourceDetails(quotes));
   }
-
-  function action(label, callback, secondary = false) {
-    const button = element("button", label, secondary ? "secondary" : "");
-    button.type = "button";
-    button.onclick = callback;
-    return button;
-  }
-
-  function card(title, description) {
-    const item = element("div", null, "quote-card");
-    item.append(element("h3", title), element("p", description));
-    return item;
-  }
-
-  function questionWithCopy(question, paragraph) {
-    const status = element("span", "", "quote-copy-status");
-    status.setAttribute("role", "status");
-    const copy = action("", async () => {
-      try {
-        await navigator.clipboard.writeText(question);
-        status.textContent = "Copied.";
-      } catch {
-        status.textContent = "Couldn’t copy. You can select and copy the question above.";
-      }
-    }, true);
-    copy.classList.add("quote-copy-question");
-    copy.setAttribute("aria-label", "Copy question: " + question);
-    copy.title = "Copy question";
-    const ns = "http://www.w3.org/2000/svg";
-    const icon = document.createElementNS(ns, "svg");
-    icon.setAttribute("viewBox", "0 0 24 24");
-    icon.setAttribute("aria-hidden", "true");
-    icon.setAttribute("fill", "none");
-    icon.setAttribute("stroke", "currentColor");
-    icon.setAttribute("stroke-width", "2");
-    icon.setAttribute("stroke-linecap", "round");
-    icon.setAttribute("stroke-linejoin", "round");
-    const outline = document.createElementNS(ns, "path");
-    outline.setAttribute("d", "M3 16V4a1 1 0 0 1 1-1h10 M8 7h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z");
-    icon.append(outline);
-    copy.append(icon);
-    const group = element("div", null, "quote-question-with-copy");
-    group.append(paragraph, copy, status);
-    return group;
-  }
-
-  function table(headers, rows, single = false) {
-    const output = element("table", null, single ? "quote-table quote-table-single" : "quote-table");
-    const head = element("thead");
-    const header = element("tr");
-    for (const name of headers) {
-      const th = element("th", name);
-      th.scope = "col";
-      header.append(th);
-    }
-    head.append(header);
-    const body = element("tbody");
-    for (const [label, ...values] of rows) {
-      const row = element("tr");
-      const title = element("th", label);
-      title.scope = "row";
-      row.append(title, ...values.map(value => {
-        const cell = element("td", typeof value === "string" ? value : value.text);
-        if (value.ask) {
-          const ask = element("p", null, "quote-followup");
-          ask.append(element("strong", "Ask: "), document.createTextNode(value.ask));
-          cell.append(questionWithCopy(value.ask, ask));
-        }
-        return cell;
-      }));
-      body.append(row);
-    }
-    output.append(head, body);
-    const wrap = element("div", null, "quote-table-scroll");
-    wrap.tabIndex = 0;
-    wrap.setAttribute("aria-label", "Quote details table");
-    wrap.append(output);
-    return wrap;
-  }
-
-  function makeAiPanel(quotes) {
-    const panel = element("details", null, "quote-ai");
-    panel.append(element("summary", "Ask Gemini to explain these quotes"));
-    panel.append(element("p", "Gemini can explain the wording, compare what each quote covers, and suggest questions based on what you uploaded. This sends the extracted quote text to Google. Remove personal details from the text first.", "fine"));
-    const keyLabel = element("label", "Gemini API key");
-    const key = element("input");
-    key.id = "quoteGeminiKey";
-    key.type = "password";
-    key.autocomplete = "off";
-    key.spellcheck = false;
-    key.maxLength = 4096;
-    keyLabel.htmlFor = key.id;
-    const note = element("p", "Use a free-tier project with billing off. The key is cleared after each request.", "fine");
-    const status = element("p");
-    status.setAttribute("role", "status");
-    const output = element("div", null, "quote-ai-result");
-    const submit = action("Send quote text to Gemini", async () => {
-      status.textContent = quotes.length === 1 ? "Reading your quote…" : "Reading your quotes…";
-      output.replaceChildren();
-      submit.disabled = true;
-      try {
-        const sourceTexts = quotes.map(q => q.text ?? Object.entries(q.fields).map(([field, value]) => field + ": " + value).join("\n"));
-        const response = await fetch("/api/quote-help", {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({quotes: sourceTexts, geminiApiKey: key.value.trim()}),
-        });
-        const review = await response.json();
-        if (!response.ok) throw Error(review.error || "Gemini couldn’t review the quote.");
-        status.textContent = "";
-        output.append(card("Gemini summary", review.summary));
-        const findings = review.findings.map(row => [
-          quotes[row.quote - 1].name + " · " + row.topic,
-          row.evidence || "We couldn’t find this in the quote.",
-          {text: row.meaning, ask: row.question},
-        ]);
-        output.append(table(["Quote and topic", "Wording from the quote", "What it means and what to ask"], findings));
-      } catch (error) {
-        status.textContent = error.message || "Gemini couldn’t review the quote.";
-      } finally {
-        key.value = "";
-        submit.disabled = false;
-      }
-    });
-    panel.append(keyLabel, key, note, submit, status, output);
-    return panel;
-  }
-
-  function review() {
-    const first = selected(0);
-    const quotes = savedReview?.quotes ?? (comparing ? [first, selected(1)] : [first]);
-    if (quotes.some(q => !q.fields && !q.text)) {
-      const error = byId("quoteInputError");
-      error.textContent = "Choose a sample, upload a PDF, or paste text for each quote.";
-      error.hidden = false;
-      return;
-    }
-    result.replaceChildren();
-    result.append(
-      element("h2", savedReview ? savedReview.name : comparing ? "Compare your quotes" : "Review your quote"),
-    );
-    if (savedReview && comparing) result.append(card("What changed in the price", describeRevision(quotes)));
-    const overview = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
-    for (const quote of quotes) {
-      const summary = card(quote.name, quote.bestFor ?? "Start with two things. How much will I pay, and what do I need to buy myself?");
-      overview.append(summary);
-    }
-    const fields = [
-      ...quoteFields.slice(0, 2), ["finishes", "Painting and finishes"], ["drainage", "Footing and drainage"],
-      ...quoteFields.slice(2),
-    ];
-    const rowQuestions = [];
-    const rows = fields.map(([key, title]) => [
-      title,
-      ...quotes.map(quote => {
-        const ask = quote.questions?.[key] ?? questions[key]
-          ?? (key === "finishes" ? "Does the price include painting and finishing?" : "Is footing or drainage work needed, and is it included?");
-        const text = quoteDetail(quote, key);
-        rowQuestions.push({quote, key, ask});
-        return {text, ask};
-      }),
-    ]);
-    const top = element("div", null, "quote-grid" + (comparing ? "" : " quote-grid-single"));
-    for (const [index, quote] of quotes.entries()) {
-      const title = comparing && !savedReview ? `Quote ${index + 1} · ${quote.name.replace(/^Your quote \d+$/, "Your upload")}` : quote.name;
-      const item = element("section", null, "quote-card quote-priority-card");
-      item.append(
-        element("h3", title),
-        element("h4", "What to check first"),
-        element("p", quote.clarify ?? "Check what the total covers and when you’ll need to pay."),
-        element("h4", "Questions to ask before you sign"),
-      );
-      const firstTopic = quote === quoteExamples.three ? "windows" : quote === quoteExamples.northeast ? "permits" : "price";
-      for (const key of [firstTopic, "payment"]) {
-        const {ask} = rowQuestions.find(row => row.quote === quote && row.key === key);
-        const question = questionWithCopy(ask, element("p", ask));
-        question.classList.add("quote-priority-question");
-        item.append(question);
-      }
-      top.append(item);
-    }
-    result.append(top);
-    const details = element("details", null, "quote-overview");
-    details.append(element("summary", comparing ? "See the full comparison" : "See all quote details"));
-    if (comparing && !savedReview) details.append(element("p", comparisonSummary(quotes)));
-    details.append(overview, table(["What to check", ...quotes.map(q => q.name)], rows));
-    result.append(details);
-    if (quotes.some(q => !q.fields)) result.append(makeAiPanel(quotes));
-    const buttons = element("div", null, "quote-actions");
-    buttons.append(action("Back", () => {
-      if (savedReview) { savedReview = null; show("quoteStart"); }
-      else show("quoteForm");
-    }, true));
-    if (!comparing && !savedReview) {
-      buttons.append(action("Compare another quote", () => {
-        comparing = true;
-        update();
-        show("quoteForm");
-      }, true));
-    }
-    buttons.append(action("Continue to home manual →", () => {
-      document.querySelector('[data-tab="manual"]').click();
-      const heading = byId("manual").querySelector("h2");
-      heading.tabIndex = -1;
-      heading.focus();
-    }));
-    result.append(buttons);
-    show("results");
-  }
-
-  byId("review").onclick = () => { savedReview = null; review(); };
-  update();
+ }
+ byId('review').onclick=()=>{savedReview=null;void review();};update();
 }

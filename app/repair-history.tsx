@@ -1,56 +1,38 @@
 'use client';
-
-import {useEffect, useRef, useState} from 'react';
-import {readRepairs, saveRepair} from '../public/legacy/repair-store.mjs';
-
-export default function RepairHistory({trade, notes, message, onLoad}: {
-  trade: string; notes: string; message: string; onLoad: (notes: string, trade: string, message: string) => void;
-}) {
-  const [name,setName] = useState('');
-  const [id,setId] = useState('');
-  const [status,setStatus] = useState('');
-  const [repairs,setRepairs] = useState<{id:string;name:string;notes:string;trade:string;message:string}[]>([]);
-  const loadInitial = useRef(onLoad);
-  useEffect(() => {
-    const saved = readRepairs();
-    setRepairs(saved);
-    const selected = saved.find(repair => repair.id === new URLSearchParams(location.search).get('repair'));
-    if (!selected) return;
-    setId(selected.id);
-    setName(selected.name);
-    loadInitial.current(selected.notes, selected.trade, selected.message);
-  }, []);
-  return <details className="repair-save" open={id ? true : undefined}>
-    <summary>Save or open a repair</summary>
-    <label htmlFor="saved-repair">Saved repairs</label>
-    <select id="saved-repair" value={id} onChange={event => {
-      const item = repairs.find(repair => repair.id === event.target.value);
-      setId(item?.id ?? '');
-      setName(item?.name ?? '');
-      setStatus('');
-      if (item) onLoad(item.notes, item.trade, item.message);
-    }}>
-      <option value="">Start a new repair</option>
-      {repairs.map(repair => <option value={repair.id} key={repair.id}>{repair.name}</option>)}
-    </select>
-    <form onSubmit={event => {
-      event.preventDefault();
-      try {
-        const item = saveRepair({id,name,trade,notes,message});
-        setId(item.id);
-        setRepairs(readRepairs());
-        setStatus('Saved in this browser.');
-      } catch (error) {
-        setStatus(error instanceof Error ? error.message : 'Couldn’t save this repair.');
-      }
-    }}>
-      <label htmlFor="repair-name">Repair name</label>
-      <input id="repair-name" value={name} placeholder="Kitchen sink pipe" required maxLength={100} onChange={event=>setName(event.target.value)} />
-      <div className="actions">
-        <button type="submit">Save call notes</button>
-        {id && <a className="button secondary" href={`/legacy/?repair=${encodeURIComponent(id)}#quote`}>Open repair history</a>}
-      </div>
-      <p role="status">{status}</p>
-    </form>
-  </details>;
+import {useEffect,useRef,useState,type ReactNode} from 'react';
+import {useRepairPhotoAttachments} from './repair-photos';
+import {saveRepairBundle} from '../public/legacy/repair-store.mjs';
+export type Repair = {id:string;name:string;notes:string;trade:string;message:string;photoIds?:string[];versions?:{text:string;title:string;added:string}[];storage?:string};
+export default function RepairHistory({trade,notes,message,photo,record,onSaved,onNewPhoto,children}:{
+ trade:string;notes:string;message:string;photo:string;record:Repair|null;onSaved:(repair:Repair)=>void;onNewPhoto:()=>void;children:ReactNode;
+}){
+ const [name,setName]=useState(record?.name??'');
+ const [status,setStatus]=useState('');const [saving,setSaving]=useState(false);const [saved,setSaved]=useState(false);const [signIn,setSignIn]=useState(false);
+ const pendingId=useRef(record?.id??crypto.randomUUID());
+ const attachments=useRepairPhotoAttachments(photo,trade,record?.id??pendingId.current,record?record.photoIds:[]);
+ useEffect(()=>{if(!record||record.id===pendingId.current)return;setName(record?.name??'');pendingId.current=record?.id??crypto.randomUUID();setSaved(false);setStatus('');},[record?.id]);
+ useEffect(()=>{if(!saving){setSaved(false);setStatus('');}},[name,notes,message,attachments.count,attachments.savedCount]);
+ return <section className="repair-record-editor" aria-labelledby="repair-record-heading">
+  <div className="record-heading"><div><p className="eyebrow">Your repair record · {trade}</p><h2 id="repair-record-heading">Your private repair notes and photos</h2></div>{saved&&<span className="saved-badge">✓ Saved to your account</span>}</div>
+  <p className="record-intro">Keep the repair name, your description, the repair notes, and every photo together in one place.</p>
+  <form onSubmit={async event=>{
+   event.preventDefault();if(saving)return;setSaving(true);setSignIn(false);setStatus('');
+   pendingId.current ||= record?.id??crypto.randomUUID();
+   try{
+    const item=await saveRepairBundle({id:pendingId.current,name,trade,notes,message},attachments.upload) as Repair;
+    onSaved(item);setSaved(true);setStatus('Saved together to your account. Find this repair in Saved repair notes above.');
+   }catch(error){const failure=error as Error&{status?:number};setSignIn(failure.status===401);setSaved(false);setStatus(failure.message||'The repair could not be saved. Your draft is still here; try again.');}
+   finally{setSaving(false);}
+  }}>
+   <fieldset disabled={saving} className="record-fields">
+    <div className="record-name-field"><label htmlFor="repair-name">Name this repair <span>(required)</span></label><p id="repair-name-help">Name the specific issue, such as “Broken living room outlet,” so you can find it in Saved work.</p><input id="repair-name" aria-describedby="repair-name-help" value={name} onChange={event=>{setName(event.target.value);setStatus('');}} required maxLength={100} placeholder="For example, broken living room outlet"/></div>
+    {children}
+    <details className="original-notes"><summary>Your original description</summary><p>{notes}</p></details>
+    {(attachments.count>0||attachments.savedCount>0||!attachments.ready)&&attachments.preview(saving)}
+   </fieldset>
+   <div className="record-save-footer"><div><p className="small">Private to your signed-in account. Available when you return on another device.</p>{status&&<p className={saved?'save-success':'error'} role="status">{status}{saved&&<> <button type="button" className="text-button" onClick={()=>window.dispatchEvent(new Event('show-saved-messages'))}>View saved messages ↑</button></>}</p>}</div><button className="save-record-button" type="submit" disabled={saving||saved||!attachments.ready}>{saving?'Saving repair…':saved?'✓ Repair saved':record?.storage==='account'?'Save changes':'Save repair'}</button></div>
+   {saved&&<div className="notice"><strong>Review another photo</strong><p>AI reviews one photo at a time. Start a new repair and give it its own name when you save it.</p><button type="button" className="button secondary" onClick={onNewPhoto}>Start a new photo review</button></div>}
+   {signIn&&<a href="/signin-with-chatgpt?return_to=%2F%23prepare" target="_blank" rel="noopener noreferrer">Sign in in a new tab, then retry here</a>}
+  </form>
+ </section>;
 }

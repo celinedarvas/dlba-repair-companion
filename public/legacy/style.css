@@ -115,3 +115,152 @@ h2{letter-spacing:-.02em}
 #manual .entry{margin:14px 0;background:#f8fafc}
 #manual #recordFilter{width:min(100%,360px);margin-bottom:16px}
 #manual details form{margin:12px 0}
+
+#rehabCostTable { width: 100%; max-width: 38rem; border-collapse: collapse; }
+#rehabCostTable th, #rehabCostTable td { padding: .45rem; border-bottom: 1px solid var(--line); text-align: left; }
+@media (max-width: 480px) {
+  #rehabCostTable th, #rehabCostTable td { padding-inline: .25rem; overflow-wrap: anywhere; }
+}
+
+/* Quote review: explain the decision first; keep source wording available to check. */
+.quote-screen .quote-analysis-content{display:grid;gap:22px;min-width:0}
+.quote-screen .quote-review-caption{font-size:13px!important;color:#61717b!important;line-height:1.6!important;max-width:75ch}
+.quote-screen .quote-main-takeaway{padding:24px;background:#eef6fa;border-left:4px solid var(--dlba-blue)}
+.quote-screen .quote-main-takeaway .quote-eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;margin:0 0 8px;color:var(--navy)}
+.quote-screen .quote-main-takeaway h3{font-size:22px;line-height:1.35;margin:0 0 12px}
+.quote-screen .quote-main-takeaway>p:not(.quote-eyebrow){font-size:16px;line-height:1.7;margin:0;max-width:78ch;color:#263d4a}
+.quote-screen .quote-main-takeaway h4{font-size:15px;margin:20px 0 7px;color:var(--navy)}
+.quote-screen .quote-fit-grid{gap:18px}
+.quote-screen .quote-fit-card{display:flex;flex-direction:column;align-items:stretch;padding:22px;background:#fff;border:1px solid #c7d6df;min-width:0}
+.quote-screen .quote-fit-card h3{margin:0;font-size:19px;line-height:1.45;overflow-wrap:anywhere;color:var(--navy)}
+.quote-screen .quote-fit-card .quote-source-label{font-size:12px;color:#61717c;margin:7px 0 14px;overflow-wrap:anywhere}
+.quote-screen .quote-fit-card .quote-price-line{font-weight:600;font-size:15px;padding:12px 14px;background:#f1f6f8;color:var(--navy);margin:0 0 14px}
+.quote-screen .quote-fit-card p{font-size:14px;line-height:1.7;margin:0 0 12px}
+.quote-screen .quote-fit-card h4{font-size:14px;line-height:1.4;color:var(--navy);margin:14px 0 7px}
+.quote-screen .quote-fit-card ul{padding-left:19px;margin:0 0 8px}
+.quote-screen .quote-fit-card li{font-size:14px;line-height:1.65;padding-left:2px;margin-bottom:7px}
+.quote-screen .quote-fit-note{margin-top:auto;padding-top:18px;border-top:1px solid var(--dlba-line)}
+.quote-screen .quote-fit-note strong{display:block;font-size:14px;line-height:1.65;color:var(--navy)}
+.quote-screen .quote-fit-note p{margin:8px 0 0;color:#526773;font-size:13px}
+.quote-screen .quote-choice-check{padding:18px 20px;border:1px solid #d9e2e7;background:#f8fafb}
+.quote-screen .quote-choice-check h3,.quote-screen .quote-signing-questions h3,.quote-screen .quote-plain-terms h3{font-size:18px;line-height:1.4;margin:0 0 10px;color:var(--navy)}
+.quote-screen .quote-choice-check p{font-size:15px;line-height:1.7;margin:0}
+.quote-screen .quote-signing-questions{padding:4px 0}
+.quote-screen .quote-signing-questions ol{padding-left:25px;margin:15px 0 18px}
+.quote-screen .quote-signing-questions li{padding:0 0 16px 6px;margin-bottom:12px;border-bottom:1px solid #e4eaee;line-height:1.6}
+.quote-screen .quote-signing-questions li:last-child{margin-bottom:0}
+.quote-screen .question-contractor{font-size:12px;color:#597281;margin:0 0 5px;overflow-wrap:anywhere}
+.quote-screen .question-text{font-size:16px;color:#213e50;margin:0 0 6px;line-height:1.6;font-weight:500}
+.quote-screen .question-reason{font-size:13px;color:#61717c;margin:0;line-height:1.65}
+.quote-screen .quote-plain-terms{border-top:1px solid var(--dlba-line);padding-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.quote-screen .quote-plain-terms h3{grid-column:1/-1;margin-bottom:0}
+.quote-screen .quote-plain-terms>div{padding:16px;background:#f5f8fa}
+.quote-screen .quote-plain-terms h4{font-size:15px;margin:0 0 7px;color:var(--navy)}
+.quote-screen .quote-plain-terms p{font-size:14px;line-height:1.7;margin:0 0 7px}
+.quote-screen .quote-plain-terms .fine{font-size:11px;color:#647783}
+.quote-screen .quote-decision-tools{border:1px solid #b9d0dd;margin-top:5px;background:white;min-width:0}
+.quote-screen .quote-decision-tools .quote-overview{padding:0;margin:0;border:0}
+.quote-screen .quote-decision-tools .quote-overview>summary{border:0;border-bottom:1px solid #d9e3e9;background:#f0f6fa;padding:16px 20px;font-size:15px}
+.quote-screen .quote-decision-tools .quote-overview>div{padding:18px;min-width:0}
+.quote-screen .quote-decision-tools .quote-overview .quote-table-scroll{margin-top:0}
+.quote-screen .quote-meaning-table{line-height:1.6;font-size:14px;min-width:640px}
+.quote-screen .quote-meaning-table th:first-child{width:24%}
+.quote-screen .quote-meaning-table th,.quote-screen .quote-meaning-table td{border:1px solid #e0e7eb;padding:15px;line-height:1.6}
+.quote-screen .quote-meaning-table td>p{margin:0 0 10px;font-size:14px;line-height:1.65;color:#344e5d}
+.quote-screen .quote-meaning-table .topic-reason{font-size:12px;font-weight:400;color:#647783;margin:8px 0 0;line-height:1.6}
+.quote-screen .quote-meaning-table .quote-followup{font-size:13px;color:var(--navy);margin:10px 0}
+.quote-screen .quote-proof{margin-top:10px;background:transparent;border:0;padding:0}
+.quote-screen .quote-proof summary{font-size:11px;color:#627b8b;cursor:pointer}
+.quote-screen .quote-proof blockquote{font-size:12px;color:#526773;margin:7px 0 0;padding:8px 10px;border-left:2px solid #bdced9;white-space:pre-wrap;line-height:1.65;background:white}
+.quote-screen .quote-missing{font-size:11px!important;color:#677c89!important}
+.quote-screen .quote-save-panel{padding:22px;border-top:1px solid #d6e1e8;background:#fff}
+.quote-screen .quote-save-panel h3{font-size:18px;margin:0 0 8px;color:var(--navy)}
+.quote-screen .quote-save-panel>.fine{margin:0 0 18px;font-size:13px;line-height:1.6;color:#647783}
+.quote-screen .quote-save-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-bottom:18px}
+.quote-screen .quote-save-fields label{font-size:13px;margin:0 0 8px}
+.quote-screen .quote-save-fields input,.quote-screen .quote-save-fields select{display:block;width:100%;min-height:44px;margin:0;padding:10px 12px;font-size:15px;background:white;border:1px solid #b7cbd5;color:var(--navy)}
+.quote-screen #quoteSaveStatus:empty{display:none}
+.quote-screen #quoteSaveStatus{font-size:13px;line-height:1.6;color:var(--navy);margin:14px 0 0}
+.quote-screen .quote-already-saved{padding:20px;margin:0;border-top:1px solid var(--dlba-line);font-size:14px;color:#206446}
+.quote-screen .quote-review-loading,.quote-screen .quote-review-error{padding:24px;border:1px solid #c6d7e2;background:#f6f9fb}
+.quote-screen .quote-review-loading h3,.quote-screen .quote-review-error h3{font-size:18px;margin:0 0 10px;color:var(--navy)}
+.quote-screen .quote-review-loading p,.quote-screen .quote-review-error p{font-size:14px;line-height:1.7;margin:0 0 12px;color:#536d7c}
+.quote-screen .quote-originals{padding:14px 0 0;margin-top:16px;border-top:1px solid var(--dlba-line)}
+.quote-screen .quote-originals>summary{cursor:pointer;font-size:13px;color:var(--navy)}
+.quote-screen .quote-originals h4{font-size:13px;overflow-wrap:anywhere;margin:18px 0 8px}
+.quote-screen .quote-originals pre{font:12px/1.65 var(--dlba-body);max-height:300px;overflow:auto;white-space:pre-wrap;background:#f6f8f9;padding:14px;margin:0;overflow-wrap:anywhere}
+.quote-screen .quote-result-navigation{padding-top:8px}
+.quote-screen .quote-scan{padding:14px;border:1px solid #c7d8e2;background:#f1f7fa;margin:10px 0}
+@media(max-width:720px){
+ .quote-screen .quote-main-takeaway{padding:18px}.quote-screen .quote-main-takeaway h3{font-size:19px}
+ .quote-screen .quote-main-takeaway>p:not(.quote-eyebrow){font-size:15px}
+ .quote-screen .quote-fit-card{padding:18px}.quote-screen .quote-fit-card h3{font-size:18px}
+ .quote-screen .quote-save-fields,.quote-screen .quote-plain-terms{grid-template-columns:1fr}
+ .quote-screen .quote-save-panel{padding:18px}.quote-screen .quote-save-fields input,.quote-screen .quote-save-fields select{font-size:16px}
+ .quote-screen .quote-save-panel .quote-actions>button{width:100%}
+ .quote-screen .quote-decision-tools .quote-overview>div{padding:10px}
+ .quote-screen .quote-meaning-table{min-width:660px}.quote-screen .quote-meaning-table th,.quote-screen .quote-meaning-table td{padding:12px}
+}
+.quote-screen .quote-review-notice{margin:0;padding:14px 16px;border-left:3px solid #bc8428;background:#fff8eb;color:#624c27;font-size:14px;line-height:1.6}
+
+/* A short overview first; supporting detail stays in native, keyboard-accessible disclosures. */
+.quote-screen .quote-compact-takeaway{padding:20px 22px}
+.quote-screen .quote-compact-takeaway h3{font-size:18px;margin-bottom:8px}
+.quote-screen .quote-compact-takeaway>p{max-width:78ch}
+.quote-screen .quote-compact-card{padding:0;overflow:hidden}
+.quote-screen .quote-compact-card>.card-body{padding:20px;gap:12px;min-width:0}
+.quote-screen .quote-compact-card h3.card-title{font-size:19px;line-height:1.35;margin:0}
+.quote-screen .quote-compact-card .quote-project-label{color:#263945;font-size:16px;margin:-6px 0 1px;line-height:1.5}
+.quote-screen .quote-compact-card .quote-source-label{margin:-4px 0 2px;font-size:11px}
+.quote-screen .quote-compact-card .quote-price-line{margin:0;font-size:15px;padding:11px 13px}
+.quote-screen .quote-quick-facts{display:grid;gap:14px;margin:0;padding:0}
+.quote-screen .quote-quick-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:baseline}
+.quote-screen .quote-quick-facts dt{font-size:12px;font-weight:600;color:#627785;line-height:1.5}
+.quote-screen .quote-quick-facts dd{font-size:14px;line-height:1.6;margin:0;color:#263d4a}
+.quote-screen .quote-compact-card .quote-compact-fit{font-size:14px;font-weight:500;line-height:1.65;color:var(--navy);border-top:1px solid #e0e8ed;margin:2px 0 0;padding-top:12px}
+.quote-screen .quote-more{border-top:1px solid #e0e8ed;background:transparent;border-radius:0;min-height:0}
+.quote-screen .quote-more>.collapse-title{min-height:44px;padding:12px 28px 12px 0;font:500 13px/1.5 var(--dlba-body);color:var(--navy);cursor:pointer}
+.quote-screen .quote-more>.collapse-content{font-size:14px;padding-inline:0;line-height:1.65}
+.quote-screen .quote-more>.collapse-content p{font-size:14px;line-height:1.65;margin:0 0 12px}
+.quote-screen .quote-more>.collapse-content h4{margin:16px 0 8px;font-size:14px;color:var(--navy)}
+.quote-screen .quote-more>.collapse-content ul{padding-left:20px;margin:8px 0 16px}
+.quote-screen .quote-more>.collapse-content .fine{font-size:12px;color:#647783}
+.quote-screen .quote-more>.collapse-content .quote-proof{margin:8px 0 0}
+.quote-screen .quote-compact-questions h3{font-size:18px;margin-bottom:10px}
+.quote-screen .quote-compact-questions ol{margin:10px 0 8px}
+.quote-screen .quote-compact-questions li{padding-bottom:14px;margin-bottom:12px}
+.quote-screen .quote-compact-questions .question-contractor{height:auto;min-height:1.3rem;max-width:100%;padding:2px 7px;margin:0 0 7px;font-size:10px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.quote-screen .quote-compact-questions .question-text{font-size:15px;line-height:1.6;margin:0}
+.quote-screen .quote-extra-details{border-top:1px solid var(--dlba-line);border-bottom:1px solid var(--dlba-line)}
+.quote-screen .quote-extra-details>.collapse-title{font-size:14px;padding-block:14px}
+.quote-screen .quote-extra-details .quote-term{margin:12px 0;padding:14px;background:#f5f8fa}
+@media(max-width:720px){.quote-screen .quote-compact-takeaway{padding:16px}.quote-screen .quote-compact-card>.card-body{padding:17px}.quote-screen .quote-quick-facts>div{grid-template-columns:64px minmax(0,1fr);gap:9px}.quote-screen .quote-compact-card h3.card-title{font-size:18px}}
+
+/* Each idea has one home: conclusions, contractor facts, questions, and definitions. */
+.quote-screen .quote-consolidated-summary>p+p{margin-top:12px}
+.quote-screen .quote-consolidated-summary .quote-decision-step{border-top:1px solid #cbdde7;padding-top:12px;font-size:14px}
+.quote-screen .quote-grouped-facts{display:grid;gap:14px}
+.quote-screen .quote-grouped-facts h4{font-size:13px;margin:0 0 7px;color:#536d7c}
+.quote-screen .quote-grouped-facts ul{margin:0;padding-left:18px}
+.quote-screen .quote-grouped-facts li{font-size:14px;margin:0 0 6px;line-height:1.6}
+.quote-screen .quote-compact-card .quote-compact-fit>p{font-size:16px;line-height:1.6;margin:7px 0 0;color:#263945;font-weight:400}
+.quote-screen .quote-compact-card .quote-source-label{font-size:11px;margin:0;line-height:1.5}
+.quote-screen .quote-compact-questions .question-reason{margin:7px 0 0;font-size:13px;line-height:1.6;color:#617682}
+.quote-screen .quote-more-questions{margin:0 0 12px}
+.quote-screen .quote-more-questions .collapse-content ol{padding-left:25px;margin:6px 0 0}
+
+#quote-panel .quote-signing-warning{display:block;min-height:0;margin:0 0 16px;padding:12px 15px;border:1px solid #a22a25;border-left:5px solid #a22a25;background:#ffebe9;color:#761713;font-weight:400}
+#quote-panel .quote-signing-warning strong{font-size:18px}
+#quote-panel .quote-signing-warning p{margin:4px 0 0;color:inherit}
+#rehabCostContext{margin:16px 0;padding:14px;border:1px solid var(--line);background:#f7f9fa}
+#rehabCostContext h3{margin:0 0 10px}
+
+.home-calendar-reminder{margin:14px 0;padding:12px 16px;border:1px solid #8faaba;border-left:4px solid var(--dlba-navy);background:#eef6fa}
+.home-calendar-reminder h4{margin:0;color:var(--dlba-navy);font-size:18px}
+.home-calendar-reminder p{margin:6px 0 10px}
+.home-calendar-reminder a{display:inline-block;margin:6px 0 6px 12px}
+
+#manual fieldset.home-calendar-reminder{min-width:0}
+#manual .home-calendar-reminder legend{color:var(--dlba-navy);font-weight:700;padding:0 4px}
+#manual .home-calendar-reminder .formgrid{margin:12px 0}
+#homeReminderMessage:empty{display:none}

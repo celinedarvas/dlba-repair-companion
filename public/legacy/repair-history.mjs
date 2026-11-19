@@ -1,3 +1,4 @@
+import {downloadRepairHistory} from "./repair-export.mjs";
 import {readRepairs, saveQuote, quoteTotal} from "./repair-store.mjs";
 
 const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text ?? ""});
@@ -9,8 +10,18 @@ export function setupRepairHistory(openVersionReview) {
   const manual = document.getElementById("recordRepair");
   const output = document.getElementById("historyDetails");
   const status = document.getElementById("historyStatus");
-  const title = document.getElementById("versionName");
   const selection = new URLSearchParams(location.search).get("repair");
+  const download = document.getElementById("downloadRepairHistory");
+  download.disabled = readRepairs().length === 0;
+  download.onclick = () => {
+    const repairs = readRepairs();
+    if (!repairs.length) {
+      status.textContent = "No repairs saved in this browser yet.";
+      return;
+    }
+    downloadRepairHistory(repairs);
+    status.textContent = "Notes and quotes CSV downloaded.";
+  };
   for (const repair of readRepairs()) {
     for (const select of [chosen, manual]) {
       const option = el("option", repair.name);
@@ -20,7 +31,6 @@ export function setupRepairHistory(openVersionReview) {
   }
   if (readRepairs().some(repair => repair.id === selection)) {
     chosen.value = manual.value = selection;
-    section.open = true;
   }
   function button(label, callback) {
     const node = el("button", label);
@@ -33,38 +43,13 @@ export function setupRepairHistory(openVersionReview) {
     const repair = readRepairs().find(item => item.id === chosen.value);
     output.replaceChildren();
     if (!repair) return;
-    const notes = el("details");
-    notes.append(el("summary", "Call notes"), el("p", repair.notes || "No call notes saved."));
-    if (repair.message) notes.append(el("p", repair.message));
-    const edit = el("a", "Open saved notes in Step 1");
-    edit.href = "/?repair=" + encodeURIComponent(repair.id);
-    notes.append(edit);
-    output.append(notes);
-    const recordLink = el("button", "Open Home Manual for this repair");
-    recordLink.type = "button";
-    recordLink.className = "secondary";
-    recordLink.onclick = () => {
-      manual.value = repair.id;
-      document.getElementById("recordFilter").value = repair.id;
-      document.querySelector('[data-tab="manual"]').click();
-      document.getElementById("records").scrollIntoView({block:"nearest"});
-    };
-    output.append(recordLink);
-    const versionList = el("ol");
-    repair.versions.forEach((version, index) => {
-      const row = el("li", "Version " + (index + 1) + (version.title ? " · " + version.title : "") + " ");
-      row.append(button("Review this version", () => openVersionReview([version], [index + 1], repair.name)));
-      versionList.append(row);
-    });
-    if (!repair.versions.length) output.append(el("p", "No quote versions saved yet."));
-    else output.append(versionList);
-    if (repair.versions.length < 2) return;
+    output.append(el('p',repair.versions.length+' saved quote'+(repair.versions.length===1?'':'s')+' for '+repair.name+'.'));
 
     const makePicker = (label, index) => {
       const wrapper = el("label", label);
       const picker = el("select");
       repair.versions.forEach((version, i) => {
-        const option = el("option", "Version " + (i + 1) + (version.title ? " · " + version.title : ""));
+        const option = el("option", version.title || "Saved quote " + (i + 1));
         option.value = i;
         picker.append(option);
       });
@@ -73,28 +58,49 @@ export function setupRepairHistory(openVersionReview) {
       output.append(wrapper);
       return picker;
     };
-    const first = makePicker("Earlier version", 0);
-    const second = makePicker("Revised version", repair.versions.length - 1);
-    output.append(button("Compare versions", () => {
+    const requested=Number(new URLSearchParams(location.search).get("version"))-1;
+    const firstIndex=Number.isInteger(requested)&&requested>=0&&requested<repair.versions.length?requested:0;
+    const first = makePicker("First quote", firstIndex);
+    output.append(button("View this quote",()=>openVersionReview([repair.versions[first.selectedIndex]],[first.selectedIndex+1],repair.name)));
+    if(repair.versions.length<2){output.append(el('p','Save another quote under this repair to compare two.'));return;}
+    const second = makePicker("Second quote", firstIndex===repair.versions.length-1?0:repair.versions.length-1);
+    output.append(button("Compare these quotes", () => {
       const indexes = [first.selectedIndex, second.selectedIndex];
-      if (indexes[0] === indexes[1]) {status.textContent = "Choose two different versions."; return;}
+      if (indexes[0] === indexes[1]) {status.textContent = "Choose two different quotes."; return;}
       status.textContent = "";
       openVersionReview(indexes.map(index => repair.versions[index]), indexes.map(index => index + 1), repair.name);
     }));
   }
   chosen.onchange = () => {manual.value = chosen.value;status.textContent = "";render();};
   render();
+  const selectedVersion=Number(new URLSearchParams(location.search).get('version'));
+  const selectedRepair=readRepairs().find(item=>item.id===selection);
 
+
+  function chooseComparison() {
+    window.dispatchEvent(new window.CustomEvent('choose-saved-quotes'));
+    for(const menu of document.querySelectorAll('.saved-stage-menu'))menu.open=false;
+    render();section.scrollIntoView({behavior:'smooth',block:'center'});
+    output.querySelector('select')?.focus({preventScroll:true});
+  }
+  if(selectedRepair)queueMicrotask(chooseComparison);
   return {
-    save(text) {
-      try {
-        const repair = saveQuote(chosen.value, text, title.value);
-        status.textContent = "Version " + repair.versions.length + " saved to " + repair.name + ".";
-        title.value = "";
-        render();
-      } catch (error) {
-        status.textContent = error.message;
+    chooseComparison,
+    get linkedRepair() { return readRepairs().some(repair => repair.id === selection) ? selection : ""; },
+    async save(text, title, repairId, repairName) {
+      const trade = document.querySelector('#trades [aria-pressed="true"]')?.textContent || "Electrical";
+      const repair = await saveQuote(repairId, text, title, {name:repairName,trade});
+      if (!repairId) {
+        for (const select of [chosen, manual, document.getElementById("recordFilter")]) {
+          const option = el("option", repair.name);
+          option.value = repair.id;
+          select.append(option);
+        }
       }
+      chosen.value = manual.value = repair.id;
+      download.disabled = false;
+      render();
+      return repair;
     },
   };
 }

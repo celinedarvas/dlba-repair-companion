@@ -3,28 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Who can I call? | DLBA Repair Companion</title>
-  <link rel="stylesheet" href="/legacy/companion-chrome.css">
+  <title>Who can I call? | Contractor Hub</title>
+  <link rel="stylesheet" href="/legacy/companion-chrome.css?v=directory-shortcuts-1">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="directory.css">
+  <link rel="stylesheet" href="directory.css?v=contractor-card-2">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script type="module" src="directory.mjs"></script>
+  <script type="module" src="directory.mjs?v=home-records-1"></script>
 </head>
-<body class="companion-shell">
-  <header class="quote-header"><a href="/" aria-label="Repair Companion home"><img src="/dlba-logo.png" alt="Detroit Land Bank Authority" width="235" height="136"></a></header>
-  <section class="quote-hero"><h1>Who can I call?</h1></section>
-  <main class="companion-main">
-    <nav class="companion-steps" aria-label="Repair stages">
-      <a id="backToCall" aria-current="step" href="/#prepare">← Prepare for the call</a>
-      <a href="/legacy/#quote"><b>02</b> Review a quote</a>
-      <a href="/legacy/#manual"><b>03</b> Home Manual</a>
+<body class="companion-shell directory-page">
+  <header class="quote-header">
+    <a href="/" aria-label="Contractor Hub home"><img src="/dlba-logo.png" alt="Detroit Land Bank Authority" width="235" height="136"></a>
+    <nav class="quote-site-links" aria-label="DLBA resources">
+      <a href="https://buildingdetroit.org/">About</a><a href="https://buildingdetroit.org/">Properties</a><a href="https://buildingdetroit.org/">Programs</a><a href="https://buildingdetroit.org/">Initiatives</a><a href="https://buildingdetroit.org/">Resources</a><a href="https://buildingdetroit.org/">News</a><a href="https://buildingdetroit.org/">Events</a><a href="https://buildingdetroit.org/">FAQ</a>
     </nav>
+  </header>
+  <nav class="hub-nav" aria-label="Contractor Hub"><a href="/">Home</a><a href="/contractors/" aria-current="page">Find a contractor</a><a href="/#prepare">Prepare for a call</a><a href="/legacy/#quote">Review a quote</a><a href="/legacy/#manual">My home records</a></nav>
+  <section class="quote-hero"><h1>Find a contractor</h1></section>
+  <main class="companion-main">
+    <nav class="companion-steps" id="directoryShortcuts" aria-label="Repair tools and saved work"></nav>
+    <aside class="directory-trust" aria-label="Before hiring a contractor">
+      <strong>Check before you hire</strong>
+      <p>Use this directory to find contractors to contact. Listings and homeowner reviews don’t guarantee reliable work or imply DLBA endorsement. <a href="https://aca-prod.accela.com/MILARA/GeneralProperty/PropertyLookUp.aspx?searchtype=ContractorLicenseSearch">Check the contractor’s Michigan license</a> when required, ask for references, and get a written quote. Watch for pressure to pay or sign right away.</p>
+    </aside>
     <div class="directory-controls">
       <label>Filter by trade
         <select id="tradeFilter">
           <option value="">All contractors</option><option value="General">General contractor</option>
           <option value="Electrical">Electrical contractor</option><option value="Plumbing">Plumbing contractor</option>
-          <option value="Heating and cooling">Heating and cooling contractor</option>
+          <option value="Heating and cooling">Heating and cooling contractor</option><option value="Other">Other</option>
         </select>
       </label>
       <form id="homeSearch">
@@ -35,31 +41,10 @@
         <button type="button" id="clearHome" class="secondary" hidden>Remove my pin</button>
       </form>
     </div>
-    <div class="directory-grid">
-      <section aria-label="Detroit map">
-        <div id="map" aria-label="Interactive Detroit map"></div>
-        <p class="hint" id="mapStatus" role="status"></p>
-        <div class="legend">
-          <span>🏠 DLBA sample property</span><span>🔧 Contractor office</span><span>📍 My house</span>
-          <label><input id="showProperties" type="checkbox"> Show DLBA properties</label>
-        </div>
-        <article id="mapSelection" class="contact-card" hidden></article>
-      </section>
-      <section class="contractor-list" aria-labelledby="contractorHeading">
-        <h2 id="contractorHeading">Contractors serving Detroit</h2>
-        <p class="hint">Directory listings do not imply DLBA endorsement. <a href="https://aca-prod.accela.com/MILARA/GeneralProperty/PropertyLookUp.aspx?searchtype=ContractorLicenseSearch">Check a Michigan license</a></p>
-        <p id="directoryStatus" class="hint" role="status"></p>
-        <ul id="contactList"></ul>
-      </section>
-    </div>
-    <details class="directory-disclosure">
-      <summary>See all DLBA sample properties</summary>
-      <p class="hint">Check the official listing for current availability.</p>
-      <ul id="propertyList"></ul>
-    </details>
+    <div class="directory-submit-options" aria-label="Contribute to the directory">
     <details class="directory-disclosure" id="addBusiness">
       <summary>Add your contractor business</summary>
-      <p>Use contact information you want people with access to this directory to see.</p>
+      <p>List your own business using contact details you want the public to see.</p>
       <form id="businessForm">
         <label>Business name<input name="name" required maxlength="100"></label>
         <label>Trade<select name="trade" required>
@@ -75,6 +60,61 @@
         <button>Add business</button>
         <p id="submissionStatus" role="status"></p>
       </form>
+    </details>
+    <details class="directory-disclosure" id="recommendBusiness">
+      <summary>Add or review a contractor you hired</summary>
+      <p>Know someone who did good work within your budget? Add them to the directory or review a contractor already listed.</p>
+      <form id="referenceForm">
+        <label>Contractor<select name="contractor" required><option value="">Choose a listed contractor</option></select></label>
+        <fieldset id="newContractor" hidden disabled>
+          <legend>Contractor details</legend>
+          <label>Contractor or business name<input name="contractorName" required maxlength="100"></label>
+          <label>Trade<select name="contractorTrade" required><option value="">Choose a trade</option><option>General</option><option>Electrical</option><option>Plumbing</option><option>Heating and cooling</option><option>Other</option></select></label>
+          <label>Service area<input name="contractorArea" required maxlength="100" placeholder="Example: East Side, Detroit"></label>
+          <label>Business phone (optional)<input name="contractorPhone" type="tel" maxlength="40"></label>
+          <label class="consent"><input type="checkbox" name="publicContact"> The phone number is public or the contractor agreed to share it.</label>
+        </fieldset>
+        <fieldset class="rating-input">
+          <legend>Your rating</legend>
+          <label><input type="radio" name="rating" value="1" required> 1 star</label>
+          <label><input type="radio" name="rating" value="2"> 2 stars</label>
+          <label><input type="radio" name="rating" value="3"> 3 stars</label>
+          <label><input type="radio" name="rating" value="4"> 4 stars</label>
+          <label><input type="radio" name="rating" value="5"> 5 stars</label>
+        </fieldset>
+        <label>Neighborhood or general area<input name="neighborhood" maxlength="100" required placeholder="Example: West Village, Detroit"></label>
+        <label>What did the contractor do?<textarea name="work" maxlength="400" required></textarea></label>
+        <label>How was your experience?<textarea name="feedback" maxlength="400" required placeholder="What went well? Was the price fair? What could have gone better?"></textarea></label>
+        <label class="consent"><input type="checkbox" name="sharePhone"> Publish my own phone number so homeowners can ask me about this job.</label>
+        <label id="referencePhone" hidden>Your public callback number<input type="tel" name="phone" maxlength="40" disabled></label>
+        <label class="consent"><input type="checkbox" name="consent" required> I hired this contractor and agree to publish this recommendation in the directory.</label>
+        <button>Post homeowner review</button>
+        <a id="referenceSignIn" href="/signin-with-chatgpt?return_to=%2Fcontractors%2Findex.html%23recommendBusiness" hidden>Sign in to continue</a>
+        <p id="referenceStatus" role="status"></p>
+      </form>
+    </details>
+    </div>
+    <div class="directory-grid">
+      <section aria-label="Detroit map">
+        <div id="map" aria-label="Interactive Detroit map"></div>
+        <p class="hint" id="mapStatus" role="status"></p>
+        <div class="legend">
+          <span>🏠 DLBA sample property</span><span>🔧 Contractor office</span><span>📍 My house</span>
+          <label><input id="showProperties" type="checkbox"> Show DLBA properties</label>
+        </div>
+        <article id="mapSelection" class="contact-card" hidden></article>
+      </section>
+      <section class="contractor-list" aria-labelledby="contractorHeading">
+        <h2 id="contractorHeading">Contractors serving Detroit</h2>
+
+        <p id="directoryStatus" class="hint" role="status"></p>
+        <ul id="contactList"></ul>
+      </section>
+    </div>
+    <details class="directory-disclosure">
+      <summary>See all DLBA sample properties</summary>
+      <p class="hint">Check the official listing for current availability.</p>
+      <ul id="propertyList"></ul>
     </details>
   </main>
 </body>

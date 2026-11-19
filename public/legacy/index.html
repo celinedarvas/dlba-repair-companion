@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A class prototype for preparing contractor questions, reviewing quotes, and keeping a home repair record."><title>DLBA Repair Companion</title><link rel="stylesheet" href="/legacy/style.css"><link rel="stylesheet" href="/legacy/companion-chrome.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A class prototype for preparing contractor questions, reviewing quotes, and keeping a home repair record."><title>Contractor Hub</title><link rel="stylesheet" href="/legacy/style.css?v=reminder-fields-1"><link rel="stylesheet" href="/legacy/quote-components.css"><link rel="stylesheet" href="/legacy/companion-chrome.css?v=quote-price-1"></head>
 <body class="quote-screen companion-shell"><div class="quote-masthead">
   <header class="quote-header">
     <a href="/" aria-label="Repair Companion home"><img src="/dlba-logo.png" alt="Detroit Land Bank Authority" width="235" height="136"></a>
@@ -6,22 +6,44 @@
       <a href="https://buildingdetroit.org/">About</a><a href="https://buildingdetroit.org/">Properties</a><a href="https://buildingdetroit.org/">Programs</a><a href="https://buildingdetroit.org/">Initiatives</a><a href="https://buildingdetroit.org/">Resources</a><a href="https://buildingdetroit.org/">News</a><a href="https://buildingdetroit.org/">Events</a><a href="https://buildingdetroit.org/">FAQ</a>
     </div>
   </header>
+  <nav class="hub-nav" aria-label="Contractor Hub"><a href="/">Home</a><a href="/contractors/">Find a contractor</a><a href="/#prepare">Prepare for a call</a><a href="#quote" data-tab="quote">Review a quote</a><a href="#manual" data-tab="manual">My home records</a></nav>
   <div class="quote-hero"><h1>Review a quote</h1></div>
 </div>
 <main class="companion-main">
-<nav class="companion-steps" aria-label="Repair stages"><a href="/#prepare"><b>01</b> Prepare for the call</a><button data-tab="quote" aria-pressed="true"><b>02</b> Review a quote</button><button data-tab="manual" aria-pressed="false"><b>03</b> Home Manual</button></nav>
+<nav class="companion-steps saved-stage-nav" aria-label="Repair stages"><div class="stage-group"><a class="stage-main" href="/#prepare"><b>01</b><span>Prepare for the call</span></a><details class="saved-stage-menu"><summary><span>Saved messages</span><span class="saved-count">…</span></summary><p class="saved-empty">Loading saved items…</p></details></div><div class="stage-group"><a class="stage-main" href="/legacy/#quote"><b>02</b><span>Review a quote</span></a><details class="saved-stage-menu"><summary><span>Saved quotes</span><span class="saved-count">…</span></summary><p class="saved-empty">Loading saved items…</p></details></div><div class="stage-group"><a class="stage-main" href="/legacy/#manual"><b>03</b><span>My home records</span></a><details class="saved-stage-menu"><summary><span>Saved records</span><span class="saved-count">…</span></summary><p class="saved-empty">Loading saved items…</p></details></div></nav>
 <div id="workspace" class="workspace"><aside><div class="eyebrow">REPAIR CATEGORY</div><div id="trades"></div><div class="aside-note">Choose the type of repair you’re working on.</div></aside>
-<section id="quote-panel" class="panel">
-<details id="repairHistory" class="quote-history">
-  <summary>Open repair history</summary>
-  <label for="historyRepair">Saved repair</label><select id="historyRepair"><option value="">Choose a repair</option></select>
-  <p class="fine">Save your repair name and call notes in Step 1 to link them here.</p>
+<section id="quote-panel" class="panel" data-theme="dlba">
+<aside class="quote-signing-warning" aria-label="Before signing a quote">
+  <strong>Pause before you sign or pay</strong>
+  <p>This tool points out what to consider and what to ask. It can’t verify the offer or decide for you. Before you commit, read the original quote and confirm the work, price, and possible extra charges in writing so you know what you’re agreeing to.</p>
+</aside>
+<div id="savedQuotesView" class="quote-view" hidden>
+<section id="repairHistory" class="saved-quote-picker">
+  <h2>Your saved quotes</h2>
+  <p>View one quote, or choose two to compare their differences.</p>
+  <label for="historyRepair">Repair</label><select id="historyRepair"><option value="">Choose a repair</option></select>
   <div id="historyDetails"></div>
   <p id="historyStatus" role="status"></p>
-</details>
+  <div class="quote-actions"><button id="savedQuotesBack" type="button" class="secondary">Back to quote review</button></div>
+  <details class="quote-history"><summary>Download saved records</summary>
+    <button id="downloadRepairHistory" type="button" class="secondary" disabled>Download notes and quotes (CSV)</button>
+    <p class="fine">Includes your account records and older notes and quotes saved in this browser.</p>
+  </details>
+</section>
+</div>
 <div id="quoteStart" class="quote-view">
   <h2>How many quotes do you have?</h2>
   <p>Check what’s included and what to ask before you sign.</p>
+  <section id="rehabCostContext" aria-labelledby="rehab-cost-heading">
+    <h3 id="rehab-cost-heading">What past DLBA buyers spent</h3>
+    <aside class="quote-signing-warning" aria-label="Historical cost warning"><strong>Past costs are a rough guide</strong><p>These are total rehab costs for other homes. Your home and repairs may cost more or less. Get a written quote for your own work before setting a budget.</p></aside>
+    <p id="rehabCostStatus" role="status">Loading survey results…</p>
+    <button type="button" id="rehabCostRetry" class="secondary" hidden>Retry loading costs</button>
+    <table id="rehabCostTable" hidden>
+      <thead><tr><th scope="col">How buyers did the work</th><th scope="col">Median spent</th><th scope="col">Middle half of spending</th><th scope="col">Buyers</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
   <div class="quote-grid">
     <div class="quote-card">
       <h3>Review one quote</h3>
@@ -45,10 +67,10 @@
         <div id="ownQuote1" class="quote-upload-fields">
           <label for="quoteFile">Upload your quote</label>
           <input id="quoteFile" type="file" accept=".pdf,.txt,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,image/jpeg,image/png,image/webp" aria-describedby="fileHelp fileStatus">
-          <p id="fileHelp" class="fine">PDF, TXT, JPG, PNG, or WebP, up to 10 MB. Photos and scans use Gemini.</p>
+          <p id="fileHelp" class="fine">PDF, TXT, JPG, PNG, or WebP, up to 10 MB. Photos and scans can be read using your saved AI connection.</p>
           <p id="fileStatus" class="fine" role="status"></p>
           <label for="quoteText">Or paste your quote</label>
-          <textarea id="quoteText" placeholder="Paste the scope of work, price, and any terms here."></textarea>
+          <textarea id="quoteText" placeholder="Paste what the contractor will do, the price, and any payment terms here."></textarea>
         </div>
       <details id="quoteSource1" class="quote-source">
         <summary>Try a sample quote</summary>
@@ -57,12 +79,12 @@
       </details>
     </div>
     <div id="secondQuote" class="quote-card" hidden>
-      <h3>Quote 2</h3>
+      <h3>Second document</h3>
       <p id="quoteName2"></p>
         <div id="ownQuote2" class="quote-upload-fields">
           <label for="secondQuoteFile">Upload a second quote</label>
           <input id="secondQuoteFile" type="file" accept=".pdf,.txt,.jpg,.jpeg,.png,.webp,application/pdf,text/plain,image/jpeg,image/png,image/webp" aria-describedby="secondFileHelp secondFileStatus">
-          <p id="secondFileHelp" class="fine">PDF, TXT, JPG, PNG, or WebP, up to 10 MB. Photos and scans use Gemini.</p>
+          <p id="secondFileHelp" class="fine">PDF, TXT, JPG, PNG, or WebP, up to 10 MB. Photos and scans can be read using your saved AI connection.</p>
           <p id="secondFileStatus" class="fine" role="status"></p>
           <label for="secondQuoteText">Or paste the second quote</label>
           <textarea id="secondQuoteText" placeholder="Paste the second quote here."></textarea>
@@ -74,22 +96,27 @@
       </details>
     </div>
   </div>
-  <details id="saveVersionPanel" class="quote-history">
-    <summary>Save this quote as a version</summary>
-    <label for="versionName">Version name (optional)</label>
-    <input id="versionName" placeholder="Original quote or revised quote" maxlength="100">
-    <div class="quote-actions"><button id="saveFirstVersion" type="button">Save quote 1</button><button id="saveSecondVersion" type="button" hidden>Save quote 2</button></div>
-  </details>
   <div class="quote-actions"><button id="quoteBack" class="secondary">Back</button><button id="review">Review quote</button></div>
+  <p class="fine">Review uses your saved AI connection. Remove personal details from the quote text before continuing.</p>
   <p id="quoteInputError" role="alert" hidden></p>
   <p id="request" hidden></p>
   <details id="changeOrderPanel" hidden><summary>Check a change order</summary><label for="change">Paste the proposed change</label><textarea id="change" placeholder="Describe or paste the proposed extra work."></textarea><button id="compare">Compare with original quote</button><div id="changes" aria-live="polite"></div></details>
 </div>
 <div id="results" class="quote-view" aria-live="polite" hidden></div>
+<template id="saveVersionTemplate">
+  <section class="quote-save-panel" aria-labelledby="quoteSaveHeading">
+    <h3 id="quoteSaveHeading">Save this quote</h3>
+    <p class="fine">Choose an existing repair to keep its quotes together, or create a new repair for a different job. Find your quotes later under Saved quotes.</p>
+    <div class="quote-save-fields"><div><label for="quoteRepair">Where should these quotes go?</label><select id="quoteRepair"><option value="">Create a new repair</option></select></div>
+    <div id="newQuoteRepairField"><label for="newQuoteRepair">Suggested repair name (editable)</label><input id="newQuoteRepair" maxlength="100" placeholder="For example, living room windows"></div></div>
+    <div class="quote-actions"><button id="saveQuotes" type="button">Save quote</button></div>
+    <p id="quoteSaveStatus" role="status"></p>
+  </section>
+</template>
 </section>
 <section id="manual" class="panel" hidden>
-  <h2>My Home Manual</h2>
-  <p>Save what you fixed, what you bought, and when your warranties end.</p>
+  <h2>My home records</h2>
+  <p>Keep everything about your home in one place. Save the make and model of an appliance, what work was done, and when a warranty or permit expires.</p>
   <p id="manualStorageStatus" class="fine" role="status"></p>
   <a id="manualSignIn" href="/signin-with-chatgpt?return_to=%2Flegacy%2F%23manual" target="_top" hidden>Sign in to ChatGPT</a>
   <button id="importManualRecords" type="button" class="secondary" hidden>Copy records from this browser to my account</button>
@@ -98,24 +125,40 @@
     <select id="recordFilter"><option value="">All repairs and equipment</option></select>
   </div>
   <details class="quote-history">
-    <summary>Add a record</summary>
+    <summary>Add a home record</summary>
     <form id="record">
       <label>Name<input name="title" required maxlength="120" placeholder="Kitchen dishwasher"></label>
       <div class="formgrid">
-        <label>What are you saving?<select name="source"><option>Bought by me</option><option>Contractor work</option><option>Work I did</option></select></label>
+        <label>What are you saving?<select name="source"><option>Bought by me</option><option>Contractor work</option><option>Work I did</option><option>Permit or inspection</option></select></label>
         <label>Link to a saved repair (optional)<select id="recordRepair" name="repair"><option value="">No linked repair</option></select></label>
         <label>Brand<input name="brand" maxlength="100"></label>
         <label>Model or version<input name="model" maxlength="120"></label>
         <label>Bought, installed, or finished on<input name="date" type="date"></label>
         <label>Who did the work? (optional)<input name="who" maxlength="120"></label>
         <label>Warranty ends (if there is one)<input name="warranty" type="date"></label>
+        <label>Permit type (optional)<input name="permitType" maxlength="100" placeholder="Example: Electrical permit"></label>
+        <label>Permit number (optional)<input name="permitNumber" maxlength="80"></label>
+        <label>Permit expiration or inspection date (optional)<input name="permitDue" type="date"></label>
         <label>What does the warranty cover?<input name="coverage" maxlength="250"></label>
       </div>
       <label>Notes<textarea name="notes" maxlength="2500"></textarea></label>
-      <button>Save record</button>
+      <label>Attach a screenshot or photo (optional)<input id="homeRecordAttachment" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="home-attachment-help"></label>
+      <p id="home-attachment-help">JPG, PNG, or WebP up to 5 MB. Sign in to save the attachment with your record.</p>
+      <fieldset class="home-calendar-reminder">
+        <legend>Set a reminder (optional)</legend>
+        <p>Add a warranty or permit date above. Calendar reminders are available after you save.</p>
+        <p>Preview an email or text reminder using sample details. The preview does not send a message or save contact details.</p>
+        <div class="formgrid">
+          <label>Email for the reminder (optional)<input id="homeReminderEmail" inputmode="email" autocomplete="off" placeholder="you@example.com"></label>
+          <label>Phone number for the reminder (optional)<input id="homeReminderPhone" type="tel" autocomplete="off" placeholder="(313) 555-0100"></label>
+        </div>
+        <button id="homePreviewButton" type="button" class="secondary">Preview reminder</button>
+        <p id="homeReminderMessage" role="status"></p>
+      </fieldset>
+      <button type="submit">Save record</button>
     </form>
   </details>
   <p class="fine" id="saveStatus" aria-live="polite"></p>
   <div id="records"></div>
 </section></div>
-<footer>University of Michigan class prototype · Independent educational project · Design inspired by Building Detroit</footer></main><script type="module" src="/legacy/app.js"></script></body></html>
+<footer>University of Michigan class prototype · Independent educational project · Design inspired by Building Detroit</footer></main><script type="module" src="/legacy/app.js?v=reminder-fields-1"></script></body></html>

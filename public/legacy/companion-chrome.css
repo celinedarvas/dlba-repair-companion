@@ -122,3 +122,77 @@
   .companion-shell .companion-steps { gap: 6px; margin: 16px 0; }
   .companion-shell .companion-steps > * { flex: 1; width: auto; padding: 5px; font-size: 12px; }
 }
+
+.companion-shell .repair-save select,.companion-shell .repair-save input{width:100%;padding:10px;border:1px solid #bdccd4;background:white;font:inherit;color:var(--dlba-navy)}
+.companion-shell .repair-save{margin-top:22px;border:1px solid #b9d8e8;padding:16px;background:var(--dlba-surface)}
+.companion-shell .repair-save summary{cursor:pointer;color:var(--dlba-navy);font-weight:700}
+
+/* Each stage owns its saved items, in the same place on every screen. */
+.companion-shell .companion-steps.saved-stage-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin:26px 0}
+.companion-shell .companion-steps>.stage-group{display:block;width:auto;min-height:0;margin:0;padding:0;border:0;background:transparent;text-align:left;font:inherit}
+.companion-shell .stage-main{width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border:1px solid var(--dlba-line);background:var(--dlba-surface);color:var(--dlba-navy);font:600 15px/1.35 var(--dlba-body);text-align:center;text-decoration:none;cursor:pointer}
+.companion-shell .stage-main b{font-weight:500;opacity:.8}
+.companion-shell .saved-stage-menu{margin:0;padding:0;border-radius:0;border:1px solid var(--dlba-line);border-top:0;background:#fff;color:var(--dlba-navy);font:400 14px/1.5 var(--dlba-body)}
+.companion-shell .saved-stage-menu>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;cursor:pointer;font:400 13px/1.5 var(--dlba-body);list-style:none}
+.companion-shell .saved-stage-menu>summary::-webkit-details-marker{display:none}
+.companion-shell .saved-stage-menu>summary:after{content:'⌄';margin-left:auto;transition:transform .15s}
+.companion-shell .saved-stage-menu[open]>summary:after{transform:rotate(180deg)}
+.companion-shell .saved-stage-menu[open]>summary{background:#eef6fa;border-bottom:1px solid var(--dlba-line)}
+.companion-shell .saved-count{flex-shrink:0;font-size:11px;min-width:22px;padding:1px 6px;border-radius:12px;background:#edf2f5;text-align:center;font-variant-numeric:tabular-nums}
+.companion-shell .saved-stage-list{max-height:320px;overflow:auto;overscroll-behavior:contain}
+.companion-shell .saved-record-link{display:grid;gap:4px;padding:13px 14px;color:var(--dlba-navy);text-decoration:none;border-bottom:1px solid #edf0f2;overflow-wrap:anywhere}
+.companion-shell .saved-record-link:hover,.companion-shell .saved-record-link:focus-visible{background:#f2f8fb}
+.companion-shell .saved-record-link strong{font-size:14px;font-weight:600}
+.companion-shell .saved-record-link span{font-size:11px;color:#61727d;line-height:1.5}
+.companion-shell .saved-empty{padding:14px;margin:0;font-size:13px;line-height:1.6;color:#61727d}
+.companion-shell .saved-stage-menu .quote-history{margin:0;border:0;border-top:1px solid var(--dlba-line);padding:12px;background:#fff;font-size:12px}
+.companion-shell .saved-stage-menu .quote-history summary{font-size:12px;cursor:pointer}
+.companion-shell .saved-stage-menu .quote-history button,.companion-shell .saved-stage-menu .quote-history select{max-width:100%;font:inherit;white-space:normal}
+@media(max-width:720px){
+ .companion-shell .companion-steps.saved-stage-nav{gap:6px;margin:16px 0 22px}
+ .companion-shell .stage-main{min-height:72px;align-items:flex-start;flex-direction:column;text-align:left;font-size:12px;gap:4px;padding:10px}
+ .companion-shell .stage-main b{font-size:11px}
+ .companion-shell .saved-stage-menu>summary{font-size:11px;flex-wrap:wrap;gap:4px;padding:9px 7px;min-height:54px}
+ .companion-shell .saved-stage-menu>summary>span:first-child{flex-basis:100%}
+ .companion-shell .saved-record-link{padding:10px 8px}.companion-shell .saved-record-link strong{font-size:12px}
+}
+
+.hub-nav{display:flex;flex-wrap:wrap;gap:0 22px;padding:0 max(16px,3.04%);border-block:1px solid var(--dlba-line);background:#fff}
+.hub-nav a{display:inline-flex;align-items:center;min-height:44px;border-bottom:3px solid transparent;color:var(--dlba-navy);font-size:15px;font-weight:600;text-decoration:none}
+.hub-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hub-nav a[aria-current=page]{border-bottom-color:var(--dlba-navy)}
+.hub-nav a:focus-visible{outline:2px solid var(--dlba-navy);outline-offset:2px}
+.companion-shell .companion-steps.saved-shortcuts{margin:16px 0}
+.companion-shell .saved-shortcuts .saved-stage-menu{border-top:1px solid var(--dlba-line)}
+.directory-page .directory-controls{margin-top:16px}
+@media(max-width:540px){
+ .hub-nav{gap:0 14px}
+ .hub-nav a{font-size:14px}
+ .companion-shell .companion-steps.saved-shortcuts{grid-template-columns:1fr}
+ .companion-shell .saved-shortcuts .saved-stage-menu>summary{min-height:44px;flex-wrap:nowrap;font-size:14px;padding:10px 12px}
+ .companion-shell .saved-shortcuts .saved-stage-menu>summary>span:first-child{flex-basis:auto}
+}
+
+/* Keep category and item outlines above the generic stage reset. */
+.companion-shell .companion-steps.saved-work-groups > .stage-group {
+  border: 1px solid #7795a8;
+  background: #fff;
+}
+.companion-shell .saved-work-groups .saved-stage-list {
+  padding: 10px;
+}
+.companion-shell .saved-work-groups .saved-record-link {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid #7795a8;
+}
+.companion-shell .saved-work-groups .saved-record-link:last-child {
+  margin-bottom: 0;
+}
+
+.companion-shell .companion-steps.saved-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.companion-shell .saved-shortcuts .saved-stage-menu{border-top:0}
+.companion-shell .saved-shortcuts .stage-main:hover{text-decoration:underline;text-underline-offset:3px}
+.companion-shell .saved-shortcuts .stage-main[aria-current=step]{background:var(--dlba-navy);border-color:var(--dlba-navy);color:#fff}
+@media(max-width:850px){.companion-shell .companion-steps.saved-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.companion-shell .companion-steps.saved-shortcuts{grid-template-columns:1fr}.companion-shell .saved-shortcuts .stage-main{min-height:44px;justify-content:center}}

@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import postcss from 'postcss';
+import tailwindcss from '@tailwindcss/postcss';
+const input=fileURLToPath(new URL('../styles/quote-components.css',import.meta.url));
+const output=fileURLToPath(new URL('../public/legacy/quote-components.css',import.meta.url));
+const result=await postcss([tailwindcss({optimize:true})]).process(await readFile(input,'utf8'),{from:input,to:output,map:false});
+result.root.walkRules(rule=>{if(rule.selector==='*'&&rule.nodes?.some(node=>node.prop==='box-sizing'))throw Error('Quote components must not include a global CSS reset');});
+await writeFile(output,result.css);
+console.log('Built daisyUI quote components without a global CSS reset.');

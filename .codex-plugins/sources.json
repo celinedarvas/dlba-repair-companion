@@ -1,0 +1,10 @@
+{
+  "caveman": {
+    "repository": "https://github.com/yibie/caveman-codex",
+    "commit": "542c12f47697c621473bbd5c33c0f7c2c2baa29f"
+  },
+  "daisyui": {
+    "repository": "https://github.com/saadeghi/daisyui",
+    "commit": "10c87783e57b4f2f6ecdbab9a2f31dcda0de41dc"
+  }
+}

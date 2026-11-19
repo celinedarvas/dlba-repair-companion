@@ -1,4 +1,7 @@
+import {mountSavedNavigation} from '/legacy/saved-navigation.mjs?v=directory-shortcuts-1';
+
 const byId = id => document.getElementById(id);
+mountSavedNavigation(byId("directoryShortcuts"),{stage:"directory"});
 const node = (tag, text = "") => Object.assign(document.createElement(tag), {textContent:text});
 const filter = byId("tradeFilter");
 const startTrade = new URLSearchParams(location.search).get("trade");
@@ -10,7 +13,7 @@ const directoryStatus = byId("directoryStatus");
 const mapSelection = byId("mapSelection");
 const showProperties = byId("showProperties");
 const locations = new Map();
-let contractors = [], properties = [];
+let contractors = [], properties = [], references = [];
 let map, businessLayer, propertyLayer, homePin;
 
 function link(label, href) {
@@ -29,12 +32,86 @@ function card(item, kind, list = false) {
   box.append(node("h3", item.name));
   const actions = node("div");
   actions.className = "contact-actions";
+  const tools = node("div");
+  tools.className = "contact-actions contractor-tools";
+  let reviews;
   if (kind === "business") {
     box.append(node("p", item.trades.join(" · ")), node("p", item.area));
+    if (item.homeownerListed) box.append(node("p", "Added by a homeowner"));
     if (item.submitted) box.append(node("p", "Self-listed by business · Not independently verified"));
-    actions.append(link("Call " + item.phone, "tel:" + item.phone.replace(/\D/g, "")));
+    if (item.phone) {
+      const call = link("Call " + item.phone, "tel:" + item.phone.replace(/\D/g, ""));
+      call.className = "contractor-call";
+      actions.append(call);
+    }
     if (item.website) actions.append(link("Website", item.website));
     if (item.address) box.append(node("p", item.address));
+    const matches = references.filter(record => record.contractor === item.id);
+    const ratings = matches.map(record=>record.rating).filter(rating=>Number.isInteger(rating) && rating>=1 && rating<=5);
+    if (ratings.length) {
+      const average = ratings.reduce((sum,rating)=>sum+rating,0)/ratings.length;
+      box.append(node("p", item.name + " · ★ " + average.toFixed(1) + " / 5 · " + ratings.length + (ratings.length===1 ? " homeowner rating" : " homeowner ratings"),"homeowner-rating"));
+    }
+    const mapsQuery = [item.name, item.address || item.area, item.phone].filter(Boolean).join(" ");
+    const mapsParams = new URLSearchParams({api:"1",query:mapsQuery});
+    actions.append(link("Open in Google Maps", "https://www.google.com/maps/search/?" + mapsParams));
+    const review = node("button","Write a review");
+    review.type = "button";
+    review.className = "secondary";
+    review.onclick = () => {
+      const panel = byId("recommendBusiness");
+      panel.open = true;
+      referenceForm.elements.contractor.value = item.id;
+      updateNewContractor();
+      referenceForm.elements.rating[0].focus();
+      panel.scrollIntoView({block:"start"});
+    };
+    tools.append(review);
+    if (matches.length) {
+      const group = node("details");
+      group.className = "contractor-references";
+      group.append(node("summary", "Homeowner reviews for " + item.name + " (" + matches.length + ")"));
+      for (const record of matches) {
+        const entry = node("article");
+        entry.className = "homeowner-review";
+        const [work, feedback] = record.work.split(/\nFeedback: (.*)/s);
+        entry.append(node("p", (record.rating ? "★ " + record.rating + " / 5 · " : "") + record.neighborhood,"review-meta"));
+        entry.append(node("p", work));
+        if (feedback) {
+          const comment = node("p");
+          comment.append(node("strong","Feedback"),document.createTextNode(" " + feedback));
+          entry.append(comment);
+        }
+        const reviewActions = node("div");
+        reviewActions.className = "review-actions";
+        if (record.phone) reviewActions.append(link("Call homeowner reference", "tel:" + record.phone));
+        if (record.canRemove) {
+          const remove = node("button","Remove my recommendation");
+          remove.type = "button";
+          remove.className = "secondary";
+          remove.onclick = async () => {
+            remove.disabled = true;
+            try {
+              const response = await fetch("/api/contractor-references?" + new URLSearchParams({id:record.id}),{method:"DELETE"});
+              if (!response.ok) throw Error();
+              references = references.filter(value => value.id !== record.id);
+              if (item.homeownerListed && !references.some(value=>value.contractor===item.id)) {
+                contractors = contractors.filter(value=>value.id!==item.id);
+                updateReferenceOptions();
+              } else if (!list) select(item,kind);
+              renderContractors();
+            } catch {
+              remove.textContent = "Couldn’t remove. Try again.";
+              remove.disabled = false;
+            }
+          };
+          reviewActions.append(remove);
+        }
+        if (reviewActions.children.length) entry.append(reviewActions);
+        group.append(entry);
+      }
+      reviews = group;
+    }
   } else if (kind === "property") {
     box.append(node("p", item.category + " · " + item.address));
     actions.append(link("Official DLBA listing", item.website));
@@ -53,9 +130,11 @@ function card(item, kind, list = false) {
       map.setView(item.coords, 15);
       select(item, kind);
     };
-    actions.append(button);
+    (kind === "business" ? tools : actions).append(button);
   }
-  box.append(actions);
+  if (actions.children.length) box.append(actions);
+  if (tools.children.length) box.append(tools);
+  if (reviews) box.append(reviews);
   return box;
 }
 
@@ -174,6 +253,7 @@ form.onsubmit = async event => {
     const result = await response.json();
     if (!response.ok) throw Error(result.error);
     contractors = [...contractors.filter(item => item.id !== result.listing.id), result.listing];
+    updateReferenceOptions();
     filter.value = result.listing.trades[0];
     renderContractors();
     form.reset();
@@ -185,6 +265,60 @@ form.onsubmit = async event => {
     button.disabled = false;
   }
 };
+
+const referenceForm = byId("referenceForm");
+const sharePhone = referenceForm.elements.sharePhone;
+function updateReferencePhone() {
+  byId("referencePhone").hidden = !sharePhone.checked;
+  referenceForm.elements.phone.disabled = !sharePhone.checked;
+  referenceForm.elements.phone.required = sharePhone.checked;
+}
+sharePhone.onchange = updateReferencePhone;
+function updateNewContractor() {
+  const fields = byId("newContractor");
+  fields.hidden = fields.disabled = referenceForm.elements.contractor.value !== "new";
+}
+referenceForm.elements.contractor.onchange = updateNewContractor;
+function updateReferenceOptions() {
+  const select = referenceForm.elements.contractor;
+  const selected = select.value;
+  select.replaceChildren(new Option("Choose a contractor",""),new Option("Add a contractor who isn’t listed","new"),...contractors.map(item => new Option(item.name + " · " + item.trades.join(", "),item.id)));
+  if (selected === "new" || contractors.some(item => item.id === selected)) select.value = selected;
+  updateNewContractor();
+}
+referenceForm.onsubmit = async event => {
+  event.preventDefault();
+  const status = byId("referenceStatus");
+  const button = referenceForm.querySelector("button");
+  button.disabled = true;
+  status.textContent = "Sharing your recommendation…";
+  try {
+    const input = Object.fromEntries(new FormData(referenceForm));
+    const response = await fetch("/api/contractor-references", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({...input,rating:Number(input.rating),consent:referenceForm.elements.consent.checked,sharePhone:sharePhone.checked,publicContact:referenceForm.elements.publicContact.checked}),
+    });
+    const result = await response.json();
+    byId("referenceSignIn").hidden = response.status !== 401;
+    if (!response.ok) throw Error(result.error);
+    references.unshift(result.reference);
+    if (result.listing && !contractors.some(item=>item.id===result.listing.id)) contractors.unshift(result.listing);
+    referenceForm.reset();
+    updateReferencePhone();
+    updateReferenceOptions();
+    renderContractors();
+    status.textContent = "Your review is now on the contractor’s listing.";
+  } catch (error) {
+    status.textContent = error.message || "Couldn’t share your recommendation. Try again.";
+  } finally {
+    button.disabled = false;
+  }
+};
+function openRecommendationFromHash() {
+  if (location.hash === "#recommendBusiness") byId("recommendBusiness").open = true;
+}
+window.addEventListener("hashchange", openRecommendationFromHash);
+openRecommendationFromHash();
 
 function initializeMap() {
   if (!window.L) {
@@ -202,19 +336,21 @@ function initializeMap() {
 
 async function start() {
   initializeMap();
-  const [seed, shared] = await Promise.allSettled([
+  const [seed, shared, recommendations] = await Promise.allSettled([
     fetch("./places.json").then(response => {if (!response.ok) throw Error();return response.json();}),
     fetch("/api/contractors").then(response => {if (!response.ok) throw Error();return response.json();}),
+    fetch("/api/contractor-references").then(response => {if (!response.ok) throw Error();return response.json();}),
   ]);
   if (seed.status === "fulfilled") {
     properties = seed.value.properties;
-    contractors = seed.value.contractors;
   } else {
-    mapStatus.textContent = "The sample listings couldn’t load.";
+    mapStatus.textContent = "The sample properties couldn’t load.";
   }
   const entries = shared.status === "fulfilled" ? shared.value.listings : [];
-  contractors.push(...entries);
-  if (shared.status === "rejected") directoryStatus.textContent = "Shared listings are temporarily unavailable.";
+  contractors = [...entries,...(recommendations.status === "fulfilled" ? recommendations.value.listings || [] : [])];
+  if (recommendations.status === "fulfilled") references = recommendations.value.references;
+  updateReferenceOptions();
+  if (shared.status === "rejected") directoryStatus.textContent = "Contractor listings are temporarily unavailable.";
   for (const item of properties) {
     const li = node("li");
     li.append(card(item,"property",true));
@@ -222,7 +358,7 @@ async function start() {
   }
   renderProperties();
   renderContractors();
-  await locateSubmitted(entries);
+  await locateSubmitted(entries.filter(item => item.submitted));
 }
 
 if (document.readyState === "complete") start();
