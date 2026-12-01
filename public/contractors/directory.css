@@ -77,3 +77,7 @@ label input:not([type=checkbox]),label select{display:block;width:100%;margin-to
 .homeowner-review .review-meta{font-weight:700;color:#784d00}
 .review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px;font-size:14px}
 .review-actions button.secondary{min-height:36px;background:transparent;border:0;padding:4px 0;text-decoration:underline}
+
+.directory-guidance{margin:12px 0 18px;color:var(--dlba-ink,#213547)}
+.directory-guidance h3{margin:0 0 10px;font-size:18px;line-height:1.4}
+.directory-guidance p{margin:8px 0;font-size:16px;line-height:1.5}

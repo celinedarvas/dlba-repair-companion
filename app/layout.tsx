@@ -17,8 +17,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head><link rel="stylesheet" href="/legacy/companion-chrome.css?v=tool-shortcuts-1" /></head>
-      <body className="antialiased">{children}</body>
+      <head><link rel="stylesheet" href="/legacy/companion-chrome.css?v=tool-shortcuts-1" /><link rel="stylesheet" href="/legacy/vendor/driver/driver.css" /><link rel="stylesheet" href="/legacy/guided-tour.css?v=tour-directory-preview-6" /></head>
+      <body className="antialiased">{children}<script type="module" src="/legacy/guided-tour.mjs?v=tour-directory-preview-6" /></body>
     </html>
   );
 }

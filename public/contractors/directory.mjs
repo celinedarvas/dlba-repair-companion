@@ -2,7 +2,7 @@ import {mountSavedNavigation} from '/legacy/saved-navigation.mjs?v=directory-sho
 
 const byId = id => document.getElementById(id);
 mountSavedNavigation(byId("directoryShortcuts"),{stage:"directory"});
-const node = (tag, text = "") => Object.assign(document.createElement(tag), {textContent:text});
+const node = (tag, text = "", className = "") => Object.assign(document.createElement(tag), {textContent:text,className});
 const filter = byId("tradeFilter");
 const startTrade = new URLSearchParams(location.search).get("trade");
 if ([...filter.options].some(option => option.value === startTrade)) filter.value = startTrade;
@@ -84,7 +84,7 @@ function card(item, kind, list = false) {
         }
         const reviewActions = node("div");
         reviewActions.className = "review-actions";
-        if (record.phone) reviewActions.append(link("Call homeowner reference", "tel:" + record.phone));
+        if (record.phone) reviewActions.append(link("Text homeowner reference", "sms:" + record.phone));
         if (record.canRemove) {
           const remove = node("button","Remove my recommendation");
           remove.type = "button";
@@ -225,6 +225,22 @@ byId("clearHome").onclick = () => {
   mapSelection.hidden = true;
 };
 
+// Preview a local example without geocoding or storing a visitor's address.
+if(new URLSearchParams(location.search).get('tour')==='directory'){
+ homeSearch.elements.address.readOnly=true;
+ homeSearch.elements.address.placeholder='Preview a sample house in this demo';
+ document.addEventListener('hub-demo-home-location',()=>{
+  if(!map)return;
+  homePin?.remove();
+  const item={name:'Sample house (demo only)',address:'Example location, not your address',coords:[42.375,-83.095]};
+  homePin=marker(item,'home',map);
+  map.setView(item.coords,12);
+  homeStatus.textContent='A sample house pin is shown for this demo. No address was looked up or saved.';
+  homeSearch.elements.address.placeholder='Your street address goes here outside the demo';
+  homeSearch.elements.address.readOnly=true;
+ });
+}
+
 async function locateSubmitted(items) {
   if (!map) return;
   const pending = items.filter(item => item.address && !item.coords).slice(0,20);
@@ -332,6 +348,8 @@ function initializeMap() {
   }).addTo(map);
   businessLayer = L.layerGroup().addTo(map);
   propertyLayer = L.layerGroup().addTo(map);
+  document.body.dataset.directoryMapReady='true';
+  document.dispatchEvent(new Event('directory-map-ready'));
 }
 
 async function start() {

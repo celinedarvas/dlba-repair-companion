@@ -295,7 +295,7 @@ selectTrade(Object.hasOwn(data,initialTrade)?initialTrade:'Electrical');
 try { const callNotes=linkedRepair?.notes||localStorage.getItem('dlba-call-'+trade); if(callNotes){project().notes=callNotes;persist();} } catch {}
 
 
-import('./quote-examples.mjs?v=suggested-repair-name-1').then(({setupQuoteExamples})=>setupQuoteExamples());
+import('./quote-examples.mjs?v=suggested-repair-name-1').then(({setupQuoteExamples})=>{setupQuoteExamples();document.dispatchEvent(new Event('quote-tools-ready'));});
 
 const rehabCostRetry = $('rehabCostRetry');
 const rehabCostStatus = $('rehabCostStatus');

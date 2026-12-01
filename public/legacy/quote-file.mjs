@@ -3,7 +3,7 @@ const maxPages = 40;
 const imageTypes = {jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp'};
 const pendingScans = new WeakMap();
 
-export async function readQuoteFile(file, status, isCurrent) {
+export async function readQuoteFile(file, status, isCurrent, options = {}) {
   pendingScans.get(status)?.();
   if (file.size > maxBytes) throw new Error('Choose a file under 10 MB.');
   const name = file.name.toLowerCase();
@@ -14,10 +14,14 @@ export async function readQuoteFile(file, status, isCurrent) {
   }
   const extension = name.split('.').pop();
   const imageType = Object.hasOwn(imageTypes, extension) ? imageTypes[extension] : null;
-  if (imageType) return scanQuote(file, imageType, status, isCurrent);
+  if (imageType) {
+    if(options.allowScan===false)throw new Error('Use the supplied sample PDF in this demo.');
+    return scanQuote(file, imageType, status, isCurrent);
+  }
   if (!name.endsWith('.pdf')) throw new Error('Choose a PDF, TXT, JPG, PNG, or WebP file.');
   const {text,needsScan} = await readPdf(await file.arrayBuffer());
   if (text && !needsScan) return text;
+  if(options.allowScan===false)throw new Error('Use the supplied sample PDF in this demo. Scanned files are not processed here.');
   return scanQuote(file, 'application/pdf', status, isCurrent);
 }
 

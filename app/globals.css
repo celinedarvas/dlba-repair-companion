@@ -96,19 +96,6 @@
  .record-message .summary{min-height:360px;font-size:16px}.message-tools{gap:15px}.record-section-heading .small{font-size:12px}
 }
 
-.repair-demo-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:20px;padding:18px 20px;border:1px solid var(--dlba-line)}
-.repair-demo-entry h3,.repair-demo-entry p{margin:0}
-.repair-demo-dialog{width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:clamp(16px,4vw,28px);border:1px solid var(--dlba-line);border-top:5px solid var(--cyan);color:var(--dlba-ink)}
-.repair-demo-dialog::backdrop{background:rgb(9 30 51 / .65)}
-.repair-demo-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
-.repair-demo-top h2{margin:0}
-.repair-demo-close{background:white;border:1px solid var(--dlba-line);color:var(--navy);padding:10px 12px}
-.repair-demo-note{margin-bottom:22px}
-.repair-demo-progress{font-size:14px;color:var(--navy);font-weight:600}
-.repair-demo-sample,.repair-demo-result{background:var(--dlba-surface);padding:14px 16px;margin:14px 0}
-.repair-demo-result{border-left:4px solid var(--cyan)}
-.repair-demo-sample p:last-child,.repair-demo-result p:last-child{margin-bottom:0}
-.repair-demo-controls{justify-content:flex-end;margin-top:20px}
 .companion-shell.hub-home .companion-main{max-width:1200px;margin:auto;padding:16px 24px 30px}
 .start-here .start-options{grid-template-columns:1fr;gap:0;border-top:1px solid var(--dlba-line)}
 .start-here .start-option{background:white;border:0;border-bottom:1px solid var(--dlba-line);padding:14px 8px;gap:3px}
@@ -155,3 +142,8 @@
 .contractor-call-checklist .questions li{padding-block:8px}
 .contractor-call-checklist .questions li+li{border-top:1px solid #e0e8ed}
 .contractor-call-checklist .questions li::marker{color:var(--navy);font-weight:700}
+
+.hub-start-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.hub-start-heading h2{margin:0}
+.hub-demo-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid #8ab5cb;border-radius:4px;background:#f4faff;color:#104866;font-weight:700}
+.hub-demo-link:hover{background:#e4f1f7}
