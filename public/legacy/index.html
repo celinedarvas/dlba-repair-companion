@@ -1,21 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A class prototype for preparing contractor questions, reviewing quotes, and keeping a home repair record."><title>Contractor Hub</title><link rel="stylesheet" href="/legacy/style.css?v=reminder-fields-1"><link rel="stylesheet" href="/legacy/quote-components.css"><link rel="stylesheet" href="/legacy/companion-chrome.css?v=quote-price-1"><link rel="stylesheet" href="/legacy/vendor/driver/driver.css"><link rel="stylesheet" href="/legacy/guided-tour.css?v=tour-directory-preview-6"><script type="module" src="/legacy/guided-tour.mjs?v=tour-directory-preview-6"></script></head>
-<body class="quote-screen companion-shell"><div class="quote-masthead">
+<!doctype html><html lang="en"><head>
+<script src="/hub-theme.js?v=4"></script>
+<link rel="stylesheet" href="/hub-polish.css"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A class prototype for preparing contractor questions, reviewing quotes, and keeping a home repair record."><title>Contractor Hub</title><link rel="stylesheet" href="/legacy/style.css?v=harden-1"><link rel="stylesheet" href="/legacy/quote-components.css"><link rel="stylesheet" href="/legacy/companion-chrome.css?v=unslop-1"><link rel="stylesheet" href="/legacy/vendor/driver/driver.css"><link rel="stylesheet" href="/legacy/guided-tour.css?v=tour-directory-preview-7"><script type="module" src="/legacy/guided-tour.mjs?v=tour-directory-preview-7"></script><script type="module" src="/owner-hub-navigation.mjs?v=4"></script><link rel="stylesheet" href="/hub-design.css?v=16"></head>
+<body class="quote-screen companion-shell contractor-shell"><a class="hub-skip-link" href="#main-content">Skip to main content</a><div class="quote-masthead">
   <header class="quote-header">
     <a href="/" aria-label="Repair Companion home"><img src="/dlba-logo.png" alt="Detroit Land Bank Authority" width="235" height="136"></a>
     <div class="quote-site-links" role="navigation" aria-label="DLBA resources">
       <a href="https://buildingdetroit.org/">About</a><a href="https://buildingdetroit.org/">Properties</a><a href="https://buildingdetroit.org/">Programs</a><a href="https://buildingdetroit.org/">Initiatives</a><a href="https://buildingdetroit.org/">Resources</a><a href="https://buildingdetroit.org/">News</a><a href="https://buildingdetroit.org/">Events</a><a href="https://buildingdetroit.org/">FAQ</a>
     </div>
   </header>
-  <nav class="hub-nav" aria-label="Contractor Hub"><a href="/">Home</a><a href="/contractors/">Find a contractor</a><a href="/#prepare">Prepare for a call</a><a href="#quote" data-tab="quote">Review a quote</a><a href="#manual" data-tab="manual">My home records</a></nav>
-  <div class="quote-hero"><h1>Review a quote</h1></div>
+  <!-- contractor-chrome:start --><nav class="owner-primary-nav" aria-label="Property Owner Hub"><a href="/">Overview</a><a href="/my-budget/">My Budget</a><a href="/my-house/">My House</a><a href="/contractor-hub/" aria-current="page">Contractor Hub</a><a href="/resource-hub/">Resource Hub</a><a class="owner-login-link" href="/privacy/#owner-login">DLBA owner login</a><button type="button" class="hub-theme-toggle" aria-label="Switch color mode"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></button></nav><div class="hub-search-host"><details class="hub-tool-search"><summary><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"></path></svg><span>Find a tool</span></summary></details></div><nav class="hub-nav owner-subnav" aria-label="Contractor Hub"><a href="/contractor-hub/">Home</a><a href="/contractors/">Find a contractor</a><a href="/contractor-hub/#prepare">Prepare for a call</a><a href="/legacy/#quote" aria-current="page" data-tab="quote">Review a quote</a><a href="/legacy/#manual" data-tab="manual">My home records</a></nav><!-- contractor-chrome:end -->
+  <div class="quote-hero"><h1>Review a quote</h1><p>Understand the price, what is included, and what to ask before deciding.</p></div>
 </div>
-<main class="companion-main">
-<nav class="companion-steps saved-stage-nav" aria-label="Repair stages"><div class="stage-group"><a class="stage-main" href="/#prepare"><b>01</b><span>Prepare for the call</span></a><details class="saved-stage-menu"><summary><span>Saved messages</span><span class="saved-count">…</span></summary><p class="saved-empty">Loading saved items…</p></details></div><div class="stage-group"><a class="stage-main" href="/legacy/#quote"><b>02</b><span>Review a quote</span></a><details class="saved-stage-menu"><summary><span>Saved quotes</span><span class="saved-count">…</span></summary><p class="saved-empty">Loading saved items…</p></details></div><div class="stage-group"><a class="stage-main" href="/legacy/#manual"><b>03</b><span>My home records</span></a><details class="saved-stage-menu"><summary><span>Saved records</span><span class="saved-count">…</span></summary><p class="saved-empty">Loading saved items…</p></details></div></nav>
+<main class="companion-main" id="main-content" tabindex="-1">
+<nav class="companion-steps saved-stage-nav saved-shortcuts" aria-label="Saved work"><details class="saved-stage-menu" name="saved-stage-menus" id="saved-prepare"><summary aria-label="Saved repair notes"><span>Saved repair notes</span><span class="saved-count">…</span></summary><div class="saved-stage-list"><p class="saved-empty">Loading saved items…</p></div></details><details class="saved-stage-menu" name="saved-stage-menus" id="saved-quote"><summary aria-label="Saved quotes"><span>Saved quotes</span><span class="saved-count">…</span></summary><div class="saved-stage-list"><p class="saved-empty">Loading saved items…</p></div></details><details class="saved-stage-menu" name="saved-stage-menus" id="saved-manual"><summary aria-label="Saved records"><span>Saved records</span><span class="saved-count">…</span></summary><div class="saved-stage-list"><p class="saved-empty">Loading saved items…</p></div></details></nav>
 <div id="workspace" class="workspace"><aside><div class="eyebrow">REPAIR CATEGORY</div><div id="trades"></div><div class="aside-note">Choose the type of repair you’re working on.</div></aside>
 <section id="quote-panel" class="panel" data-theme="dlba">
 <aside class="quote-signing-warning" aria-label="Before signing a quote">
   <strong>Pause before you sign or pay</strong>
-  <p>This tool points out what to consider and what to ask. It can’t verify the offer or decide for you. Before you commit, read the original quote and confirm the work, price, and possible extra charges in writing so you know what you’re agreeing to.</p>
+  <p>This tool cannot verify an offer or choose for you. Confirm the work, total price, and possible extra charges in writing before you sign or pay.</p>
 </aside>
 <div id="savedQuotesView" class="quote-view" hidden>
 <section id="repairHistory" class="saved-quote-picker">
@@ -103,16 +105,7 @@
   <details id="changeOrderPanel" hidden><summary>Check a change order</summary><label for="change">Paste the proposed change</label><textarea id="change" placeholder="Describe or paste the proposed extra work."></textarea><button id="compare">Compare with original quote</button><div id="changes" aria-live="polite"></div></details>
 </div>
 <div id="results" class="quote-view" aria-live="polite" hidden></div>
-<template id="saveVersionTemplate">
-  <section class="quote-save-panel" aria-labelledby="quoteSaveHeading">
-    <h3 id="quoteSaveHeading">Save this quote</h3>
-    <p class="fine">Choose an existing repair to keep its quotes together, or create a new repair for a different job. Find your quotes later under Saved quotes.</p>
-    <div class="quote-save-fields"><div><label for="quoteRepair">Where should these quotes go?</label><select id="quoteRepair"><option value="">Create a new repair</option></select></div>
-    <div id="newQuoteRepairField"><label for="newQuoteRepair">Suggested repair name (editable)</label><input id="newQuoteRepair" maxlength="100" placeholder="For example, living room windows"></div></div>
-    <div class="quote-actions"><button id="saveQuotes" type="button">Save quote</button></div>
-    <p id="quoteSaveStatus" role="status"></p>
-  </section>
-</template>
+
 </section>
 <section id="manual" class="panel" hidden>
   <h2>My home records</h2>
@@ -161,4 +154,4 @@
   <p class="fine" id="saveStatus" aria-live="polite"></p>
   <div id="records"></div>
 </section></div>
-<footer>University of Michigan class prototype · Independent educational project · Design inspired by Building Detroit</footer></main><script type="module" src="/legacy/app.js?v=guided-tour-ready-1"></script></body></html>
+<footer>University of Michigan class prototype · Independent educational project · Design inspired by Building Detroit</footer></main><script type="module" src="/legacy/app.js?v=banners-1"></script><footer style="padding:20px 24px;border-top:1px solid #d6dce0"><a href="/privacy/">Privacy &amp; owner portal</a></footer></body></html>

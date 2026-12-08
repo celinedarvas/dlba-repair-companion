@@ -1,0 +1,165 @@
+/* Shared refinement, loaded by React and the static contractor tools. */
+:root{--hub-page:#f5f7f8;--hub-paper:#fff;--hub-ink:#20313c;--hub-muted:#49616e;--hub-line:#c8d5dc;--hub-wash:#f0f4f6;--hub-link:#0a4569;--hub-button:#0a4569;--hub-button-text:#fff;--hub-focus:#007eaa;--hub-success:#1f6534;--hub-success-fill:#e5f4e9;--hub-danger:#9c2222;--hub-danger-fill:#fde8e8;--hub-gold:#705d00;--hub-gold-fill:#fff5bc;color-scheme:light}
+:root[data-theme=dark]{--hub-page:#101d27;--hub-paper:#1a2935;--hub-ink:#eaf3f8;--hub-muted:#b6cbd8;--hub-line:#526877;--hub-wash:#223540;--hub-link:#8ad5f5;--hub-button:#8ad5f5;--hub-button-text:#102c3e;--hub-focus:#8ad5f5;--hub-success:#a4e3b6;--hub-success-fill:#183c2d;--hub-danger:#ffb8b8;--hub-danger-fill:#492b32;--hub-gold:#f5dc70;--hub-gold-fill:#39351e;color-scheme:dark;--dlba-ink:var(--hub-ink);--dlba-navy:var(--hub-link);--dlba-surface:var(--hub-wash);--dlba-line:var(--hub-line)}
+.hub-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid var(--hub-line);background:var(--hub-paper);color:var(--hub-link);font:600 .875rem/1.2 Inter,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.hub-theme-toggle:hover{background:var(--hub-wash)}
+.owner-primary-nav:has(.hub-theme-toggle){gap:clamp(12px,2vw,28px);flex-wrap:wrap;padding-block:14px}
+.hub-skip-link{position:fixed;top:8px;left:12px;transform:translateY(-150%);z-index:9999;padding:12px;background:var(--hub-button);color:var(--hub-button-text)}.hub-skip-link:focus{transform:none}
+.hub-inline-guide{border:1px solid var(--hub-line);border-left:3px solid #00aeef;background:var(--hub-paper);margin:0 0 28px;color:var(--hub-ink)}
+.hub-inline-guide>summary{cursor:pointer;color:var(--hub-link);font-weight:600;padding:16px 20px;min-height:48px}
+.hub-guide-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;padding:8px 24px 24px}.hub-guide-steps h3{font-size:1.0625rem;margin:0 0 8px}.hub-guide-steps p{font-size:.9375rem;color:var(--hub-muted);max-width:50ch}
+.hub-guide-target{outline:3px solid #00aeef!important;outline-offset:6px;scroll-margin-block:100px}
+.hub-repair-journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--hub-line);background:var(--hub-paper);margin:28px 0 36px}
+.hub-repair-journey a{padding:24px;text-decoration:none;border-right:1px solid var(--hub-line);color:var(--hub-link);display:grid;align-content:start;gap:10px;min-height:114px;transition:background-color 160ms ease}
+.hub-repair-journey a:last-child{border:0}.hub-repair-journey a:hover{background:var(--hub-wash)}.hub-repair-journey strong{font-size:1.125rem}.hub-repair-journey span{font-size:.9375rem;color:var(--hub-muted);line-height:1.55}
+.hub-feedback{position:fixed;inset:auto 24px 24px auto;z-index:300;display:flex;flex-wrap:wrap;align-items:center;gap:14px;max-width:min(650px,calc(100vw - 48px));padding:18px 20px;border:1px solid var(--hub-line);border-left:4px solid #00aeef;background:var(--hub-paper);color:var(--hub-ink);box-shadow:0 8px 32px #0002;font-size:.9375rem;animation:hub-confirm 180ms ease-out}
+.hub-feedback span{flex:1 1 260px}.hub-feedback button{min-height:44px;padding:8px;border:0;background:transparent;color:var(--hub-link);font-weight:600;text-decoration:underline;cursor:pointer}.hub-feedback-dismiss{font-weight:400!important}
+.hub-price-link{display:block;white-space:nowrap;margin-bottom:8px;color:var(--hub-link);text-underline-offset:3px;min-height:32px;line-height:32px}
+.hub-totals-updated{outline:2px solid #00aeef;outline-offset:5px;transition:outline-color 200ms ease}
+.hub-budget-context{display:flex;align-items:center;flex-wrap:wrap;gap:16px;border:1px solid var(--hub-line);border-left:3px solid #00aeef;background:var(--hub-wash);padding:20px;margin:24px 0;color:var(--hub-ink)}.hub-budget-context p{flex-basis:100%;margin:0}.hub-budget-context a{font-weight:600;color:var(--hub-link);padding-block:8px}
+.owner-hub .owner-main{padding-bottom:88px}.owner-hub .owner-intro{gap:24px}.owner-hub .owner-table input,.owner-hub .owner-table select{min-height:46px}.owner-hub .house-cost-table button{white-space:nowrap}.owner-hub .owner-stat{transition:background-color 160ms ease}
+@keyframes hub-confirm{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.hub-repair-journey{grid-template-columns:1fr}.hub-repair-journey a{border-right:0;border-bottom:1px solid var(--hub-line);min-height:0;padding:20px}.hub-feedback{inset:auto 16px 16px;max-width:none}.hub-theme-toggle{font-size:.875rem}.hub-guide-steps{gap:24px}.owner-primary-nav:has(.hub-theme-toggle){justify-content:flex-start}.owner-primary-nav .owner-login-link{margin-left:0}}
+/* Dark mode is a separate, legible palette; photos and maps keep their real colors. */
+html[data-theme=dark],html[data-theme=dark] body{background:var(--hub-page)!important;color:var(--hub-ink)!important}
+html[data-theme=dark] .companion-shell{--owner-paper:var(--hub-paper);--owner-ink:var(--hub-ink);--owner-muted:var(--hub-muted);--owner-line:var(--hub-line);--owner-soft-line:#354d5c;--owner-wash:var(--hub-wash);--owner-wash-hover:#2c4e63;--owner-success:var(--hub-success);--owner-success-fill:var(--hub-success-fill);--owner-error:var(--hub-danger);--owner-error-fill:var(--hub-danger-fill);--owner-grade-ink:var(--hub-gold);--owner-grade-fill:var(--hub-gold-fill);--owner-focus:var(--hub-focus);--navy:var(--hub-link);--line:var(--hub-line);background:var(--hub-page)!important;color:var(--hub-ink)!important}
+html[data-theme=dark] :is(.quote-header,.owner-primary-nav,.hub-nav,.owner-subnav,.owner-panel,.budget-phase,.owner-tool,.contact-card,.directory-disclosure,.panel,.repair-sidebar section,.record-panel,.upload-card,.start-option,.privacy-card,.owner-portal,.privacy-panel){background:var(--hub-paper)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] :is(.quote-site-links a,.owner-primary-nav a,.hub-nav a,h2,h3,h4,label,dt,.owner-text-button,.text-button,.owner-tool span,.owner-property-strip a,.owner-main a,.resource-entry h3,.house-property-title h3){color:var(--hub-link)!important}
+html[data-theme=dark] .owner-primary-nav a[aria-current=page]{border-bottom-color:var(--hub-link)}
+html[data-theme=dark] .quote-header img{mix-blend-mode:normal!important;background:#fff;border-radius:4px;padding:5px}
+html[data-theme=dark] :is(input,textarea,select){background:var(--hub-paper)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important;color-scheme:dark}
+html[data-theme=dark] ::placeholder{color:var(--hub-muted)!important;opacity:1}
+html[data-theme=dark] :is(.owner-notice,.owner-resource-controls,.house-summary,.house-funding,.house-budget-context,.owner-next-step,.directory-trust,.notice,.utility-check,.ai-message,.upload-card,.ai-setup,.companion-steps,.house-cost-table thead,.house-cost-table tfoot){background:var(--hub-wash)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] :is(.owner-small,.owner-stat>span,.owner-stat>small,.house-property p,.resource-entry-category,.hint,.small,figcaption,footer,.owner-budget-caution,.owner-scenarios>div>span:last-child){color:var(--hub-muted)!important}
+html[data-theme=dark] :is(.owner-stat,.owner-table td,.owner-table th,.house-score-groups dl>div,.house-score-title,.owner-property-strip,.owner-tool,.owner-budget-line,.owner-scenarios>div,.resource-entry){border-color:var(--hub-line)!important}
+html[data-theme=dark] :is(.owner-table thead,.owner-table tbody tr:focus-within,.budget-phase[aria-pressed=true],.start-option:hover){background:var(--hub-wash)!important}
+html[data-theme=dark] .owner-stat>strong{color:var(--hub-link)}
+html[data-theme=dark] .owner-stat[data-tone=remaining]{background:var(--hub-success-fill)!important;border-top-color:var(--hub-success)!important}
+html[data-theme=dark] .owner-stat[data-tone=remaining]>strong{color:var(--hub-success)!important}
+html[data-theme=dark] .owner-stat[data-tone=gap]{background:var(--hub-danger-fill)!important;border-top-color:var(--hub-danger)!important}
+html[data-theme=dark] .owner-stat[data-tone=gap]>strong{color:var(--hub-danger)!important}
+html[data-theme=dark] :is(.owner-stat[data-tone=grade-b],.owner-inline-grade,.house-grade){background:var(--hub-gold-fill)!important;color:var(--hub-gold)!important}
+html[data-theme=dark] .owner-stat[data-tone=grade-b] :is(strong,span,small){color:var(--hub-gold)!important}
+html[data-theme=dark] :is(.owner-button,.button,.actions button,.owner-login-link){background:var(--hub-button)!important;color:var(--hub-button-text)!important;border-color:var(--hub-button)!important}
+html[data-theme=dark] :is(.owner-button.owner-secondary,.actions button.secondary,.button.secondary,.owner-priority){background:var(--hub-paper)!important;color:var(--hub-link)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .owner-priority[aria-pressed=true]{background:var(--hub-danger-fill)!important;color:var(--hub-danger)!important;border-color:var(--hub-danger)!important}
+html[data-theme=dark] :is(.owner-error,.error){background:var(--hub-danger-fill)!important;color:var(--hub-danger)!important}
+html[data-theme=dark] :is(.owner-success,.status){background:var(--hub-success-fill)!important;color:var(--hub-success)!important}
+html[data-theme=dark] .owner-missing{color:var(--hub-gold)!important}
+html[data-theme=dark] .budget-phase[aria-pressed=true]{outline-color:var(--hub-link)!important}
+html[data-theme=dark] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--hub-focus)!important;outline-offset:3px}
+html[data-theme=dark] .house-condition-score[data-score='0'],html[data-theme=dark] .house-condition-score[data-score='1']{background:var(--hub-danger-fill);color:var(--hub-danger)}
+html[data-theme=dark] .house-condition-score[data-score='2'],html[data-theme=dark] .house-condition-score[data-score='3']{background:var(--hub-gold-fill);color:var(--hub-gold)}
+html[data-theme=dark] .house-condition-score[data-score='4'],html[data-theme=dark] .house-condition-score[data-score='5']{background:var(--hub-success-fill);color:var(--hub-success)}
+@media(prefers-reduced-motion:reduce){.companion-shell *,.hub-feedback{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html[data-theme=dark] .owner-hub button.owner-priority[aria-pressed=true]{background:var(--hub-danger-fill)!important;color:var(--hub-danger)!important;border-color:var(--hub-danger)!important}
+html[data-theme=dark] .leaflet-popup-content-wrapper,html[data-theme=dark] .leaflet-popup-tip{background:var(--hub-paper);color:var(--hub-ink)}
+html[data-theme=dark] .leaflet-popup-content a{color:var(--hub-link)}
+html[data-theme=dark] .quote-hero h1,html[data-theme=dark] .quote-hero p{color:#fff!important}
+html[data-theme=dark] .repair-sidebar .repair-category-buttons button{background:var(--hub-paper)!important;color:var(--hub-link)!important;border:1px solid var(--hub-line)}
+html[data-theme=dark] .repair-sidebar .repair-category-buttons button[aria-pressed=true]{background:var(--hub-button)!important;color:var(--hub-button-text)!important;border-color:var(--hub-button)}
+html[data-theme=dark] .companion-steps .stage-main[aria-current=step]{background:var(--hub-button)!important;color:var(--hub-button-text)!important}
+html[data-theme=dark] .companion-steps :is(.saved-stage,.saved-stage-list,.saved-record-link,.saved-count,.saved-stage-summary,details,summary){background:var(--hub-paper)!important;color:var(--hub-link)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .privacy-page :is(h1,h2,a,label){color:var(--hub-link)!important}
+html[data-theme=dark] .privacy-page :is(section,th,.sample){background:var(--hub-paper)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .privacy-page :is(button,.sign-in){background:var(--hub-button)!important;color:var(--hub-button-text)!important}
+html[data-theme=dark] .companion-shell .saved-stage-menu,html[data-theme=dark] .companion-shell .saved-stage-menu .quote-history{background:var(--hub-paper)!important;color:var(--hub-link)!important}
+html[data-theme=dark] .companion-shell .saved-empty,html[data-theme=dark] .companion-shell .saved-record-link span{color:var(--hub-muted)!important}
+/* Dark mode contrast correction: surfaces and text have separate roles. */
+:root[data-theme=dark]{--hub-ink:#eef4f8;--hub-muted:#c0cdd6;--hub-link:#9bd5f2;--hub-button:#285676;--hub-button-text:#f4f8fb}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.house-property,.house-property-body,.house-property-metrics,.directory-controls,.home-saved-navigation,.saved-work-groups>.stage-group,.contractor-call-checklist,.utility-call-guide,.photo-privacy,.record-name-field,.record-message,.record-heading,.repair-record,.record-photos,.record-photos .repair-photo-grid li,.quote-history,.quote-card,.manual-record,.home-manual-record){background:var(--hub-paper)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(h2,h3,h4,h5,h6){color:var(--hub-ink)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.house-property-title h3,.house-property-metrics strong,.house-score-title strong,.house-cost-table td:last-child,.house-funding-gap,.house-funding dd,.budget-phase>strong,.owner-budget-line strong,.owner-kicker,.record-heading h2,.directory-controls label){color:var(--hub-ink)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.house-property-metrics span,.house-property-body p,.house-property-body .owner-small,.saved-empty,.photo-caption span,.saved-record-link span,.record-heading .eyebrow,.directory-controls .hint){color:var(--hub-muted)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.home-saved-navigation>h2,.saved-work-groups h3){background:var(--hub-wash)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.directory-controls button,.save-record-button,.owner-login-link,.owner-next-step .owner-button,.actions button:not(.secondary),.button:not(.secondary),.owner-button:not(.owner-secondary),.stage-main[aria-current=step]){background:var(--hub-button)!important;color:var(--hub-button-text)!important;border-color:#7595aa!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.owner-button,.button,.save-record-button,.directory-controls button,.stage-main[aria-current=step]) :is(span,strong,b){color:inherit!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.house-score-groups>section,.house-summary-item,.house-property-metrics>div,.house-score-groups dl>div,.house-funding dl>div){border-color:var(--hub-line)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.owner-plan-context,.owner-scenarios,.owner-scenarios strong,.budget-phase small,.utility-read-first,.utility-question,.contractor-call-checklist,.questions,.ai-message,.record-message){color:var(--hub-ink)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.owner-success,.saved-badge,.save-success){background:var(--hub-success-fill)!important;color:var(--hub-success)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.owner-error,.error){background:var(--hub-danger-fill)!important;color:var(--hub-danger)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .house-condition-score[data-score='0'],html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .house-condition-score[data-score='1']{background:var(--hub-danger-fill)!important;color:var(--hub-danger)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .house-condition-score[data-score='2'],html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .house-condition-score[data-score='3']{background:var(--hub-gold-fill)!important;color:var(--hub-gold)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .house-condition-score[data-score='4'],html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .house-condition-score[data-score='5']{background:var(--hub-success-fill)!important;color:var(--hub-success)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .house-summary :is(p,h4),html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .house-funding :is(p,dt){color:var(--hub-ink)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .quote-hero :is(h1,p){color:#fff!important}
+html[data-theme=dark] body .owner-hub[data-condition-grade] .owner-main .owner-button.owner-secondary{background:var(--hub-paper)!important;color:var(--hub-link)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .hub-demo-link{background:var(--hub-paper)!important;color:var(--hub-link)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .directory-page .companion-main button{background:var(--hub-button)!important;color:var(--hub-button-text)!important;border-color:#7595aa!important}
+html[data-theme=dark] .directory-page .companion-main button.secondary{background:var(--hub-paper)!important;color:var(--hub-link)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .leaflet-control-attribution{background:#172b39!important;color:#c0cdd6!important}
+html[data-theme=dark] .leaflet-control-attribution a{color:#9bd5f2!important}
+html[data-theme=dark] .quote-screen{--quote-muted:var(--hub-muted)}
+html[data-theme=dark] .quote-screen button{background:var(--hub-button)!important;color:var(--hub-button-text)!important;border-color:#7595aa!important}
+html[data-theme=dark] .quote-screen button.secondary,html[data-theme=dark] .quote-screen button.hub-theme-toggle{background:var(--hub-paper)!important;color:var(--hub-link)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .quote-screen :is(#rehabCostContext,#manual .entry,.quote-import,.quote-table,.quote-file-card,.quote-file-status,.quote-upload,.quote-dropzone,.quote-mode-switch,.quote-source-note){background:var(--hub-paper)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .quote-screen #quote-panel .quote-signing-warning{background:var(--hub-danger-fill)!important;color:var(--hub-danger)!important;border-color:var(--hub-danger)!important}
+html[data-theme=dark] .quote-screen :is(.fine,.aside-note,blockquote,.quote-table td,.quote-view>p,.quote-card>p){color:var(--hub-muted)!important}
+html[data-theme=dark] .quote-screen :is(.quote-card,.quote-file-card,.quote-table,.quote-table th,.quote-table td,.entry,.finding){border-color:var(--hub-line)!important}
+html[data-theme=dark] .quote-screen .home-calendar-reminder{background:var(--hub-wash)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .quote-screen .home-calendar-reminder label{color:var(--hub-ink)!important}
+/* Call preparation: the outer guidance containers must own their dark surfaces. */
+html[data-theme=dark] body .companion-shell .utility-read-first,
+html[data-theme=dark] body .companion-shell .repair-resources{
+ background:var(--hub-paper)!important;
+ color:var(--hub-ink)!important;
+ border-color:var(--hub-line)!important;
+}
+html[data-theme=dark] body .companion-shell .utility-read-first{border-left-color:var(--hub-link)!important}
+html[data-theme=dark] body .companion-shell :is(.utility-read-first,.repair-resources) :is(h3,h4,p,strong,li){color:var(--hub-ink)!important}
+html[data-theme=dark] body .companion-shell .repair-resources :is(.resource-category,.resource-source){color:var(--hub-muted)!important}
+html[data-theme=dark] body .companion-shell :is(.utility-read-first,.repair-resources) a{color:var(--hub-link)!important}
+html[data-theme=dark] body .companion-shell .repair-resources li{border-color:var(--hub-line)!important}
+html[data-theme=dark] body .companion-shell .utility-read-first :is(.utility-check,.utility-call-guide){background:var(--hub-wash)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+/* Shared task search and quote-to-budget handoff use the same palette in both modes. */
+.hub-search-host{background:var(--hub-paper);color:var(--hub-ink);border-bottom:1px solid var(--hub-line);padding:8px max(24px,calc((100% - 1440px)/2));font:400 16px/1.5 Inter,Arial,sans-serif}
+.hub-tool-search{max-width:1440px;margin:auto;border:0!important;background:transparent!important;padding:0!important}
+.hub-tool-search>summary{color:var(--hub-link)!important;font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:12px;width:fit-content}
+.hub-tool-search>summary svg{flex:none}
+.hub-search-panel{padding:16px 0 24px;max-width:960px}.hub-search-panel label,.hub-import-fields label,.hub-repair-controls label{display:grid;gap:8px;color:var(--hub-ink)!important;font-weight:600}
+.hub-search-panel input,.hub-import-fields input,.hub-import-fields select,.hub-repair-controls input[type=search]{box-sizing:border-box;min-height:48px;width:100%;border:1px solid var(--hub-line);background:var(--hub-paper)!important;color:var(--hub-ink)!important;padding:10px 12px;font:inherit;border-radius:0}
+.hub-search-panel p{color:var(--hub-muted)!important;font-size:14px;line-height:1.6;margin:12px 0}
+.hub-search-panel ul{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.hub-search-panel li{border-top:1px solid var(--hub-line);padding:0;min-width:0;color:var(--hub-ink)}
+.hub-search-panel a{display:grid;gap:4px;padding:16px 8px;color:var(--hub-link)!important;text-decoration:none;font-size:16px;line-height:1.5}
+.hub-search-panel a:hover{background:var(--hub-wash)}.hub-search-panel a span{font-size:14px;color:var(--hub-muted)!important}
+.hub-search-panel button{min-height:44px;background:var(--hub-paper);color:var(--hub-link);border:1px solid var(--hub-line);padding:8px 16px;cursor:pointer;font:inherit}
+.hub-quote-import{padding:28px;margin:0 0 32px;border:1px solid var(--hub-line);border-left:4px solid #00aeef;background:var(--hub-paper)!important;color:var(--hub-ink)!important;scroll-margin-top:24px}
+.hub-quote-import h3{margin:0 0 12px!important;color:var(--hub-link)!important}.hub-quote-import p{max-width:80ch;color:var(--hub-ink)!important;line-height:1.6}.hub-quote-import a{color:var(--hub-link)!important;text-underline-offset:3px;display:inline-block;padding-block:8px}.hub-quote-import details{margin:20px 0}.hub-quote-import summary{min-height:44px;cursor:pointer;color:var(--hub-link)!important;font-weight:600}.hub-quote-import pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:var(--hub-wash);color:var(--hub-ink);padding:16px;font:inherit;line-height:1.6}
+.hub-import-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0}.hub-quote-import .hub-impact{padding:20px;border-left:3px solid #00aeef;background:var(--hub-wash);margin:24px 0}.hub-quote-import button:disabled{opacity:.6;cursor:not-allowed}
+.hub-repair-controls{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:20px 0;padding:20px 0;border-block:1px solid var(--hub-line)}.hub-repair-controls>label:first-child{width:100%;max-width:440px}.hub-repair-filter-meta{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;max-width:100%}.hub-repair-controls .hub-missing-check{display:flex;align-items:center;min-height:44px;font-weight:400;cursor:pointer}.hub-missing-check input{width:20px;height:20px;accent-color:var(--hub-link)}.hub-repair-controls p{margin:0;color:var(--hub-muted)!important;font-size:14px}
+.hub-quote-handoff{margin-top:24px;padding:20px;border-left:3px solid #00aeef;background:var(--hub-wash);color:var(--hub-ink)}.hub-quote-handoff p{color:var(--hub-ink)!important}.hub-quote-handoff a{color:var(--hub-link)!important;font-weight:600;min-height:44px;padding:8px 0;white-space:normal}
+:is(.hub-tool-search,.hub-quote-import,.hub-repair-controls) :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--hub-focus)!important;outline-offset:3px}
+@media(max-width:700px){.hub-search-host{padding-inline:20px}.hub-search-panel ul,.hub-import-fields{grid-template-columns:1fr}.hub-quote-import{padding:20px}.hub-repair-controls{gap:16px}.hub-repair-controls>label:first-child{max-width:none}}
+/* Sample quotes are disclosure controls and share the secondary-button palette. */
+html[data-theme=dark] .quote-screen .quote-source>summary{background:var(--hub-paper)!important;color:var(--hub-link)!important;border-color:var(--hub-line)!important;min-height:44px}
+html[data-theme=dark] .quote-screen .quote-source>summary:hover,
+html[data-theme=dark] .quote-screen .quote-source[open]>summary{background:var(--hub-wash)!important;color:var(--hub-ink)!important}
+html[data-theme=dark] .quote-screen .quote-source>summary:focus-visible{background:var(--hub-wash)!important;color:var(--hub-ink)!important;outline:3px solid var(--hub-focus)!important;outline-offset:3px}
+/* Theme contract for generated Contractor Hub content, not just the entry screens. */
+html[data-theme=dark] .quote-screen :is(.quote-fit-card,.quote-decision-tools,.quote-save-panel,.quote-review-loading,.quote-review-error,.quote-originals pre,.quote-term,.quote-choice-check,.quote-plain-terms>div){background:var(--hub-paper)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .quote-screen :is(.quote-main-takeaway,.quote-price-line,.quote-overview>summary,.quote-proof blockquote,.quote-table tbody tr:nth-child(even),.quote-scan){background:var(--hub-wash)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .quote-screen :is(.quote-project-label,.quote-compact-fit>p,.question-text,.quote-quick-facts dd,.quote-main-takeaway>p,.quote-grouped-facts li){color:var(--hub-ink)!important}
+html[data-theme=dark] .quote-screen :is(.quote-review-caption,.quote-source-label,.question-reason,.question-contractor,.topic-reason,.quote-missing,.quote-proof summary,.quote-quick-facts dt){color:var(--hub-muted)!important}
+html[data-theme=dark] .quote-screen .quote-review-notice{background:var(--hub-gold-fill)!important;color:var(--hub-gold)!important;border-color:var(--hub-gold)!important}
+html[data-theme=dark] .quote-screen :is(#quoteInputError,.quote-review-error[role=alert]){color:var(--hub-danger)!important}
+html[data-theme=dark] .quote-screen .quote-already-saved{color:var(--hub-success)!important}
+html[data-theme=dark] .directory-page .homeowner-review{background:var(--hub-wash)!important;color:var(--hub-ink)!important;border-color:var(--hub-line)!important}
+html[data-theme=dark] .directory-page :is(.homeowner-rating,.homeowner-review .review-meta){color:var(--hub-gold)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) :is(.record-intro,.original-notes p,.record-section-heading h3 span){color:var(--hub-muted)!important}
+html[data-theme=dark] :is(body.companion-shell,body .companion-shell) .save-success .text-button{color:var(--hub-success)!important}
+
+.hub-table-hint{display:none;color:var(--hub-muted);font-size:.875rem;line-height:1.5;margin:12px 0}
+.owner-table-wrap:focus-visible{outline:3px solid var(--hub-focus);outline-offset:3px}
+@media(max-width:900px){.hub-table-hint{display:block}}
+/* The budget handoff is independent of the optional one-click quote save. */
+.quote-screen .quote-budget-actions{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 8px;padding:20px;background:var(--hub-wash);color:var(--hub-ink);border:1px solid var(--hub-line)}
+.quote-screen .quote-budget-choice{display:flex;flex:1 1 260px;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.quote-screen .quote-budget-choice strong{font-size:14px;line-height:1.5;overflow-wrap:anywhere;color:var(--hub-ink)}
+.quote-screen .quote-budget-actions>p{flex-basis:100%;margin:0;color:var(--hub-danger);font-size:14px;line-height:1.5}
+.quote-screen .quote-budget-choice button{min-height:44px;max-width:100%;white-space:normal;text-align:start}
+.quote-screen .quote-save-compact{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:20px;border-top:0}
+.quote-screen .quote-save-compact :is(h3,p){margin:0;max-width:65ch}
+.quote-screen .quote-save-compact h3{font-size:18px}
+.quote-screen .quote-save-compact>p[role=status]{flex-basis:100%;color:var(--hub-danger);font-size:14px;line-height:1.5}
+.quote-screen .quote-save-compact button{min-height:44px}

@@ -26,7 +26,7 @@ Photo help decrypts the saved key on the server for each request. Server-only `A
 This is a student prototype, not an official DLBA service.
 
 ## Saved repairs and navigation
-Each stage has a saved-items dropdown in the same navigation bar. Call records save the repair name, original notes, editable contractor message and photo IDs together in owner-scoped D1 `repair_records` rows. Image bytes continue to use the existing private Supabase photo endpoint. Quote versions attach to the same account record; Home Manual retains its existing account storage.
+Each stage has a saved-items dropdown in the same navigation bar. Call records save the repair name, original notes, editable contractor message and photo IDs together in owner-scoped Supabase `repair_records` rows. Image bytes continue to use the existing private Supabase photo endpoint. Quote versions attach to the same account record; Home Manual retains its existing account storage.
 
 Saving uploads all staged photos before committing the record. Failed uploads never report a successful record save. Reopening a call record restores the message and its attached photos; quote links open the selected version. Older browser-only repairs remain visible with a **This browser** label and can be saved into the account without changing their IDs. Unsaved description drafts remain local to this browser.
 
@@ -45,3 +45,14 @@ The project vendors the Caveman and daisyUI plugin sources with pinned upstream 
 
 ## Source control
 Source: https://github.com/celinedarvas/dlba-repair-companion. The live prototype is hosted separately through Sites; GitHub pushes do not automatically deploy the website.
+
+
+## Shared Supabase storage and actual paid costs
+
+The existing Supabase project stores private `owner_plans`, `repair_records` (including quote versions), and `repair_cost_reports`, alongside its contractor directory, home records, and photo bucket. Sites/DLBA owner authentication remains the trusted server identity; no new sign-in system or Supabase project is required. Browser clients never receive the server key. Private tables have RLS enabled and no anon/authenticated grants; the Worker scopes every read/write to the authenticated owner using its server-side connection. D1 still holds login sessions and encrypted connection settings.
+
+Existing D1 plans and repair records are preserved and copied into Supabase without deleting their source rows. The server checks for newer legacy updates during the transition; conditional writes protect newer cloud saves. Quote appends use the service-only, security-invoker `save_owner_repair` RPC to append atomically and reject duplicate versions without losing notes or photos.
+
+My Budget includes a separate actual-paid-cost form. Estimates and quote prices are never automatically treated as actual spending. Sharing starts unchecked, requires an explicit choice, and can be withdrawn without deleting the private cost. Submission retries reuse a record ID. The `shared_repair_cost_summary` view includes only opted-in records, exposes category-level counts and quartiles, excludes all names/addresses/notes/quotes/owner IDs, and suppresses categories with fewer than five distinct contributing owners. `/api/repair-cost-summary` is a read-only research summary; it does not automatically change the sample or official property-listing estimates.
+
+The inspector-to-listing workflow and an official DLBA review/publishing process are separate future work.

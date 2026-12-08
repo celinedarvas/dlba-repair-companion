@@ -1,7 +1,7 @@
 import {demoQuoteName,demoQuoteText,demoQuoteReview} from './demo-example.mjs';
 import {buildQuoteReview,sourceDetails} from './quote-review-view.mjs';
 const entry=new URLSearchParams(location.search).get('tour');
-const routes={home:'/',directory:'/contractors/',call:'/',quote:'/legacy/',records:'/legacy/'};
+const routes={home:'/contractor-hub',directory:'/contractors/',call:'/contractor-hub',quote:'/legacy/',records:'/legacy/'};
 const sections=['Find a contractor','Prepare for a call','Review a quote','My home records'];
 const notices={directory:'.directory-trust',call:'.utility-read-first',quote:'.quote-signing-warning'};
 const stepLists={
@@ -11,8 +11,8 @@ const stepLists={
   ['#map','The contractor pins show office locations. Select a pin to see the business, or use Show on map on a listing. Check the service area before choosing who to contact.'],
   ['#homeSearch','Find my house lets you put your address on the map and compare locations. You don’t need to enter your own address for this demo. Select Preview a sample house to try it.'],
   ['#map','This pin marks a sample house location. In your own repair, the house pin would show the address you entered. Office pins help you compare locations, but you still need to confirm each contractor’s service area.'],
-  ['.contractor-list','These ratings come from homeowner reviews. Reviewers confirm they hired the contractor. Ratings are not independently verified, and the prototype does not verify DLBA ownership.'],
-  ['.contractor-list','Open homeowner reviews to read what work was done and how it went. If a reviewer shared a phone number, Text homeowner reference lets you ask about their experience.'],
+  ['.contractor-list','These ratings come from homeowner reviews. Reviewers confirm they hired the contractor. Ratings are not independently verified. Owner community access requires the DLBA owner login.'],
+  ['.contractor-list','Open homeowner reviews to read what work was done and how it went. Verified owners can read reviews. A callback number appears only if the reviewer chose to share it with verified owners.'],
   ['.contractor-list','Use the contractor’s listed number to call, or open their website or Google Maps. Text homeowner reference contacts a reviewer who chose to share a number. This demo won’t place calls or open messages.'],
  ],
  call:[['[data-tour=photo]','Open the sample repair photo. In your own repair, you would upload a photo from your phone or computer.'],['[data-tour=photo-review]','The sample photo and description are ready. Select Review photo + description.'],['.record-message','This is the same notes layout used by the product. Read what the photo may show, what you noticed, and what to have checked in person.']],
@@ -36,7 +36,7 @@ if(Object.hasOwn(routes,entry)&&location.pathname===routes[entry]){
  const title=document.createElement('strong'),instruction=document.createElement('p'),nextButton=document.createElement('button'),exit=document.createElement('a');
  instruction.id='guided-tour-instruction';instruction.setAttribute('aria-live','polite');
  nextButton.type='button';nextButton.className='hub-tour-continue';nextButton.hidden=true;nextButton.onclick=()=>continueAction?.();
- exit.href='/';exit.textContent='Exit demo';exit.className='hub-tour-exit';
+ exit.href='/contractor-hub/';exit.textContent='Exit demo';exit.className='hub-tour-exit';
  panel.append(title,instruction,nextButton,exit);document.body.append(panel);
  const spotlight=module?.driver({animate:false,overlayOpacity:.48,stagePadding:18,stageRadius:5,allowClose:false,allowKeyboardControl:false,overlayClickBehavior:'none',showButtons:[],popoverClass:'hub-tour-popover',onPopoverRender({wrapper}){
   if(continueAction){const b=document.createElement('button');b.type='button';b.className='hub-tour-continue';b.textContent=nextButton.textContent;b.onclick=()=>continueAction?.();wrapper.append(b);}
@@ -80,13 +80,13 @@ if(Object.hasOwn(routes,entry)&&location.pathname===routes[entry]){
    if(step===4){
     const rating=document.querySelector('#contactList .homeowner-rating');
     control=rating?.closest('.contact-card')||document.querySelector('.directory-guidance');
-    if(!rating)description='Listings show stars when homeowners have rated the contractor. No ratings are visible in this filter right now. Reviewers confirm they hired the contractor, but DLBA ownership is not verified.';
+    if(!rating)description='Listings show stars when homeowners have rated the contractor. No ratings are visible in this filter right now. Reviewers confirm they hired the contractor. Owner community access requires the DLBA owner login.';
    }
    if(step===5){
     const review=document.querySelector('#contactList .contractor-references');
     if(review&&!review.open)review.open=true;
     control=review||document.querySelector('#recommendBusiness > summary');
-    if(!review)description='Homeowners can rate a contractor they hired and describe the work here. If they choose to share their phone number, a Text homeowner reference link appears with their review. No reviews are visible in this filter right now.';
+    if(!review)description='Homeowners can rate a contractor they hired and describe the work here. Callback numbers are hidden from the public and contractors; only approved owners can see numbers shared with that group. No reviews are visible in this filter right now.';
    }
    if(step===6)control=document.querySelector('#contactList .contact-actions')||document.querySelector('.directory-guidance');
   }

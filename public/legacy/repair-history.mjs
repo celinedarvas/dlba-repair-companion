@@ -61,14 +61,14 @@ export function setupRepairHistory(openVersionReview) {
     const requested=Number(new URLSearchParams(location.search).get("version"))-1;
     const firstIndex=Number.isInteger(requested)&&requested>=0&&requested<repair.versions.length?requested:0;
     const first = makePicker("First quote", firstIndex);
-    output.append(button("View this quote",()=>openVersionReview([repair.versions[first.selectedIndex]],[first.selectedIndex+1],repair.name)));
+    output.append(button("View this quote",()=>openVersionReview([repair.versions[first.selectedIndex]],[first.selectedIndex+1],repair.name,repair.id)));
     if(repair.versions.length<2){output.append(el('p','Save another quote under this repair to compare two.'));return;}
     const second = makePicker("Second quote", firstIndex===repair.versions.length-1?0:repair.versions.length-1);
     output.append(button("Compare these quotes", () => {
       const indexes = [first.selectedIndex, second.selectedIndex];
       if (indexes[0] === indexes[1]) {status.textContent = "Choose two different quotes."; return;}
       status.textContent = "";
-      openVersionReview(indexes.map(index => repair.versions[index]), indexes.map(index => index + 1), repair.name);
+      openVersionReview(indexes.map(index => repair.versions[index]), indexes.map(index => index + 1), repair.name,repair.id);
     }));
   }
   chosen.onchange = () => {manual.value = chosen.value;status.textContent = "";render();};

@@ -2,14 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {parseHTML} from 'linkedom';
 import {buildQuoteReview} from '../public/legacy/quote-review-view.mjs';
-const fact=text=>({text,evidence:'Original quote wording.',missing:false});
-function review(){return {
- summary:'FULL SUMMARY: supporting context stays available.',biggestDifference:'Alpha supplies the windows. With Beta, you buy them yourself.',canChooseYet:'Confirm the unpriced roofing before choosing.',
- quotes:[{quote:1,company:'Alpha Builders',project:'Window repair',title:'Alpha Builders · Window repair',source:'alpha.pdf',price:fact('Estimated total $12,000.'),takeaway:fact('Alpha supplies and installs windows.'),pros:[fact('Windows are included.'),fact('SECOND BENEFIT: labor warranty.')],cons:[fact('The materials allowance can change.'),fact('SECOND CONCERN: payment dates.')],fit:{when:'This may fit you better if you want the contractor to buy the windows.',why:'FULL REASON: it includes the windows and installation.'}},{quote:2,company:'Beta Renovation',project:'Window repair',title:'Beta Renovation · Window repair',source:'beta.pdf',price:fact('Hourly labor; no full total yet.'),takeaway:fact('Beta installs windows you buy.'),pros:[fact('You choose your own windows.')],cons:[fact('Roofing is not priced yet.')],fit:{when:'This may fit you better if you want to buy your own windows.',why:'You control the window order.'}}],
- beforeSigning:Array.from({length:5},(_,index)=>({quote:index%2+1,question:'QUESTION '+(index+1)+': please confirm this detail?',reason:'REASON '+(index+1)+': why this answer matters.'})),
- glossary:[{quote:1,term:'+/- 50%',text:'TERM EXPLANATION: the allowance can go up or down by half.',evidence:'Original allowance line.'}],
- comparison:[{topic:'Who buys the windows',whyItMatters:'This changes what you pay for yourself.',cells:[{quote:1,...fact('Alpha supplies them.'),question:''},{quote:2,...fact('You buy them.'),question:'Which windows should I buy?'}]}],
-};}
+import {review} from './fixtures/quote-review.mjs';
 function render(data=review()){
  const {document}=parseHTML('<html><body></body></html>');globalThis.document=document;
  const output=buildQuoteReview(data);const root=document.createElement('main');root.append(output.content);document.body.append(root);return {root,table:output.table,document};

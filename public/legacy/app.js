@@ -24,6 +24,7 @@ function node(tag,text,cls){const el=document.createElement(tag);el.textContent=
 function open(stage){
  tab=stage;
  document.querySelector(".quote-hero h1").textContent=stage==="manual"?"My home records":"Review a quote";
+ document.querySelector(".quote-hero p").textContent=stage==="manual"?"Keep repair notes, quotes, warranties, and permits together.":"Understand the price, what is included, and what to ask before deciding.";
  document.querySelectorAll('.hub-nav [data-tab]').forEach(link=>{if(link.dataset.tab===tab)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
  // The #quote URL selects the stage without a matching scroll anchor.
  $('quote-panel').hidden=tab!=='quote';
@@ -295,7 +296,7 @@ selectTrade(Object.hasOwn(data,initialTrade)?initialTrade:'Electrical');
 try { const callNotes=linkedRepair?.notes||localStorage.getItem('dlba-call-'+trade); if(callNotes){project().notes=callNotes;persist();} } catch {}
 
 
-import('./quote-examples.mjs?v=suggested-repair-name-1').then(({setupQuoteExamples})=>{setupQuoteExamples();document.dispatchEvent(new Event('quote-tools-ready'));});
+import('./quote-examples.mjs?v=simple-quote-actions-2').then(({setupQuoteExamples})=>{setupQuoteExamples();document.dispatchEvent(new Event('quote-tools-ready'));});
 
 const rehabCostRetry = $('rehabCostRetry');
 const rehabCostStatus = $('rehabCostStatus');

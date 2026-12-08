@@ -1,3 +1,4 @@
+import {quoteBudgetActions,compactQuoteSave} from './quote-result-actions.mjs';
 import {readRepairs} from "./repair-store.mjs";
 import {setupRepairHistory} from "./repair-history.mjs";
 import {buildQuoteReview,sourceDetails} from "./quote-review-view.mjs";
@@ -116,7 +117,7 @@ export function setupQuoteExamples(){
  const cache=new Map();
  window.addEventListener('choose-saved-quotes',()=>show('savedQuotesView'));
  byId('savedQuotesBack').onclick=()=>show(savedReview?'results':'quoteStart');
- const history=setupRepairHistory((versions,numbers,name)=>{savedReview={name,quotes:versions.map((version,index)=>({label:version.title||name+' · saved '+new Date(version.added).toLocaleDateString(),text:version.text}))};comparing=versions.length===2;void review();});
+ const history=setupRepairHistory((versions,numbers,name,repairId)=>{savedReview={name,repairId,numbers,quotes:versions.map((version,index)=>({label:version.title||name+' · saved '+new Date(version.added).toLocaleDateString(),text:version.text}))};comparing=versions.length===2;void review();});
  function show(id){if(id!=='results'){reviewController?.abort();revision++;}for(const view of ['quoteStart','quoteForm','results','savedQuotesView'])byId(view).hidden=view!==id;const heading=byId(id).querySelector('h2,h3');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
  function update(){
   byId('secondQuote').hidden=!comparing;byId('quoteFiles').classList.toggle('quote-grid-single',!comparing);
@@ -135,42 +136,8 @@ export function setupQuoteExamples(){
  function selected(index){const example=quoteExamples[picks[index].value];return example?{label:'Sample: '+example.name,text:exampleQuoteText(example)}:{label:texts[index].dataset.fileName||'Pasted document '+(index+1),text:texts[index].value.trim()};}
  function button(label,callback,secondary=true){const node=element('button',label,secondary?'secondary':'');node.type='button';node.onclick=callback;return node;}
  function savePanel(quotes,titles){
-  if(savedReview)return element('p',quotes.length===1?'This quote is saved in your account.':'These quotes are saved in your account.','quote-already-saved');
-  const panel=byId('saveVersionTemplate').content.firstElementChild.cloneNode(true),find=id=>panel.querySelector('#'+id);
-  find('quoteSaveHeading').textContent=quotes.length===2?'Save these quotes':'Save this quote';
-  const picker=find('quoteRepair'),name=find('newQuoteRepair'),save=find('saveQuotes'),status=find('quoteSaveStatus');
-  name.value=quotes.length===2?'Quote comparison':'Contractor quote';
-  name.defaultValue=name.value;
-  name.addEventListener('input',()=>{name.dataset.edited='true';});
-  const existingRepairs=element('optgroup');
-  existingRepairs.label='Existing repairs';
-  for(const repair of readRepairs())existingRepairs.append(new Option(repair.name,repair.id));
-  if(existingRepairs.children.length)picker.append(existingRepairs);
-  if([...picker.options].some(option=>option.value===history.linkedRepair))picker.value=history.linkedRepair;
-  const names=()=>{find('newQuoteRepairField').hidden=Boolean(picker.value);};names();picker.onchange=()=>{names();status.textContent='';save.disabled=false;save.textContent=quotes.length===2?'Save both quotes':'Save quote';};
-  save.textContent=quotes.length===2?'Save both quotes':'Save quote';
-  const done=new Map();
-  save.onclick=async()=>{
-   if(!picker.value&&!name.value.trim()){status.textContent='Give this repair a name so you can find the quotes later.';name.focus();return;}
-   save.disabled=true;save.textContent='Saving…';picker.disabled=name.disabled=true;
-   let repairId=picker.value;
-   try{
-    for(const [index,quote]of quotes.entries()){
-     const existing=readRepairs().find(item=>item.id===repairId);
-     if(done.get(index)===repairId||existing?.versions?.some(version=>version.text===quote.text.trim()))continue;
-     const saved=await history.save(quote.text,(titles?.[index]||quote.label).slice(0,100),repairId,name.value);
-     repairId=saved.id;done.set(index,repairId);
-     if(![...picker.options].some(option=>option.value===repairId)){
-      existingRepairs.append(new Option(saved.name,repairId));
-      if(!existingRepairs.parentNode)picker.append(existingRepairs);
-     }
-     picker.value=repairId;names();
-    }
-    status.textContent='Saved to your account. Open Saved quotes above to find '+(quotes.length===2?'them':'it')+' later.';save.textContent=quotes.length===2?'✓ Both quotes saved':'✓ Quote saved';
-   }catch(error){status.textContent=(done.size?'Some quotes were saved. ':'')+(error.message||'Couldn’t save. Try again.');save.textContent='Try saving again';save.disabled=false;}
-   finally{picker.disabled=name.disabled=false;}
-  };
-  return panel;
+  if(savedReview){const panel=element('section',null,'quote-save-panel quote-save-compact');panel.append(element('p',quotes.length===1?'Quote saved.':'Quotes saved.'),button('Saved quotes',()=>history.chooseComparison()));return panel;}
+  return compactQuoteSave(quotes,{titles,linkedRepair:history.linkedRepair,onOpenSaved:()=>history.chooseComparison(),save:async(text,title,repairId,name)=>{const existing=readRepairs().find(item=>item.id===repairId);if(existing?.versions?.some(v=>v.text.trim()===text.trim()))return existing;return history.save(text,title,repairId,name);}});
  }
  async function review(generate=false){
   const quotes=savedReview?.quotes||(comparing?[selected(0),selected(1)]:[selected(0)]);
@@ -178,9 +145,9 @@ export function setupQuoteExamples(){
   if(quotes.length===2&&quotes[0].text.replace(/\s+/g,' ').trim()===quotes[1].text.replace(/\s+/g,' ').trim()){const error=byId('quoteInputError');error.textContent='These have the same text. Add a different quote to compare.';error.hidden=false;return;}
   reviewController?.abort();const controller=new AbortController();reviewController=controller;const current=++revision;
   result.replaceChildren(element('h2',quotes.length===2?'Compare your quotes':'Understand your quote'));
-  const caption=element('p','AI-assisted review of the wording you shared. Check the original quotes and get changes in writing.','quote-review-caption');result.append(caption);
+  const caption=element('p','AI-assisted review of the wording you shared. Check the original quotes and get changes in writing.','quote-review-caption');result.append(caption);const budgetActions=quoteBudgetActions(quotes,{saved:savedReview});result.append(budgetActions.element);
   const content=element('div',null,'quote-analysis-content');const loading=element('div',null,'quote-review-loading');loading.setAttribute('role','status');loading.append(element('h3',quotes.length===2?'Looking at the differences…':'Reading your quote…'),element('p','Checking the work, prices, payment terms, and what still needs an answer.'));content.append(loading);result.append(content);
-  const titles=[];const tools=element('section',null,'quote-decision-tools');const details=element('details',null,'quote-overview');details.append(element('summary',quotes.length===2?'Supporting details from the quotes':'Supporting details from the quote'));const detailBody=element('div');detailBody.append(element('p','The plain-language details will appear here after the review.','fine'));details.append(detailBody);tools.append(details,savePanel(quotes,titles));result.append(tools);
+  const titles=[];const tools=element('section',null,'quote-decision-tools');const details=element('details',null,'quote-overview');details.append(element('summary',quotes.length===2?'Supporting details from the quotes':'Supporting details from the quote'));const detailBody=element('div');detailBody.append(element('p','The plain-language details will appear here after the review.','fine'));details.append(detailBody);tools.append(savePanel(quotes,titles),details);result.append(tools);
   const actions=element('div',null,'quote-actions quote-result-navigation');actions.append(button(savedReview?'Back to quotes':'Edit the quote text',()=>{if(savedReview){savedReview=null;show('quoteStart');}else show('quoteForm');}));
   if(quotes.length===1&&savedReview)actions.append(button('Compare with another saved quote',()=>history.chooseComparison()));
   if(quotes.length===1&&!savedReview)actions.append(button('Add a quote to compare',()=>{comparing=true;update();show('quoteForm');}));result.append(actions);show('results');
@@ -191,13 +158,7 @@ export function setupQuoteExamples(){
    if(controller.signal.aborted||current!==revision)return;
    const view=buildQuoteReview(clarifyHadleySample(data,quotes));content.replaceChildren(view.content);detailBody.replaceChildren(view.table,sourceDetails(quotes));
    titles.push(...data.quotes.map(quote=>quote.title));
-   const name=tools.querySelector('#newQuoteRepair');
-   const projectNames=data.quotes.map(quote=>quote.project?.trim()).filter(Boolean);
-   const firstProject=projectNames[0];
-   if(name && !name.dataset.edited && firstProject){
-    const sharedRoom=projectNames.length===2 && projectNames.every(project=>/three[- ]season room/i.test(project));
-    name.value=(sharedRoom?'Three-season room':firstProject).slice(0,100);
-   }
+   budgetActions.setTitles(titles);
    caption.textContent=data.savedReview?'Saved AI review · No new AI request was used.':data.reviewSaved?'AI review saved to your account. Reopening it will not use AI again.':'AI review · This review could not be saved to your account. Keep this page open to avoid running it again.';
   }catch(error){
    if(controller.signal.aborted||current!==revision)return;

@@ -31,3 +31,5 @@ export const repairRecords = sqliteTable("repair_records", {
   versions: text("versions").notNull(),
   updated: text("updated").notNull(),
 }, table => [primaryKey({columns:[table.ownerId,table.id]})]);
+
+export const ownerPlans = sqliteTable("owner_plans", {ownerId:text("owner_id").primaryKey(),plan:text("plan").notNull(),updated:text("updated").notNull()});

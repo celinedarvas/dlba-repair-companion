@@ -5,18 +5,18 @@ p{line-height:1.5}
 a{color:var(--dlba-navy)}
 button,input,select{font:inherit}
 button{cursor:pointer;background:var(--dlba-navy);color:#fff;border:1px solid var(--dlba-navy);padding:9px 13px}
-button.secondary{background:#fff;color:var(--dlba-navy)}
+button.secondary{background:var(--hub-paper, #fff);color:var(--dlba-navy)}
 :focus-visible{outline:3px solid #0877ad;outline-offset:3px}
 label{display:block;font-weight:600}
-label input:not([type=checkbox]),label select{display:block;width:100%;margin-top:5px;padding:8px;border:1px solid #a6bac6;background:#fff;color:var(--dlba-ink)}
-.hint{color:#465c69;font-size:14px;margin:6px 0}
+label input:not([type=checkbox]),label select{display:block;width:100%;margin-top:5px;padding:8px;border:1px solid #a6bac6;background:var(--hub-paper, #fff);color:var(--dlba-ink)}
+.hint{color:var(--hub-muted, #465c69);font-size:14px;margin:6px 0}
 .directory-controls{display:flex;gap:20px;align-items:start;margin-bottom:16px;padding:14px;background:var(--dlba-surface);border:1px solid var(--dlba-line)}
 #homeSearch{display:flex;align-items:end;flex-wrap:wrap;gap:8px;flex:1}
 #homeSearch label{flex:1;min-width:190px}
 #homeSearch p{flex-basis:100%;margin:0}
 #homeStatus:empty{display:none}
 .directory-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(265px,1fr);gap:16px}
-#map{height:clamp(350px,60vh,620px);background:#eef1f2;border:1px solid var(--dlba-line)}
+#map{height:clamp(350px,60vh,620px);background:var(--hub-wash, #eef1f2);border:1px solid var(--dlba-line)}
 .legend{display:flex;gap:8px 16px;flex-wrap:wrap;margin:10px 0;font-size:14px}
 .legend label{font-weight:400}
 .map-pin{border:2px solid #fff;border-radius:50%;background:#167cab;color:#fff;text-align:center;line-height:28px;font-size:17px;box-shadow:0 1px 6px #0009}
@@ -40,7 +40,7 @@ label input:not([type=checkbox]),label select{display:block;width:100%;margin-to
 [hidden]{display:none!important}
 @media(max-width:720px){.directory-grid{grid-template-columns:1fr}.directory-controls{flex-direction:column;align-items:stretch;gap:12px}#homeSearch label{min-width:150px}#contactList{max-height:none}}
 .directory-submit-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;margin:16px 0;align-items:start}
-.directory-submit-options .directory-disclosure{margin:0;background:#f2f8fb;border:1px solid #9bb6c8;padding:12px 16px}
+.directory-submit-options .directory-disclosure{margin:0;background:var(--hub-wash, #f2f8fb);border:1px solid #9bb6c8;padding:12px 16px}
 .directory-submit-options summary{font-size:17px;font-weight:700;color:var(--dlba-navy)}
 .directory-submit-options textarea{display:block;width:100%;min-height:90px}
 .contractor-references{border-top:1px solid #c9d8e1;margin-top:12px;padding-top:8px}
@@ -48,18 +48,18 @@ label input:not([type=checkbox]),label select{display:block;width:100%;margin-to
 .rating-input legend{font-weight:700}
 .rating-input label{display:flex;align-items:center;gap:5px;margin:0}
 .directory-page .companion-main{max-width:1240px;margin:auto;padding-inline:24px}
-.directory-controls{padding:12px;background:white}
+.directory-controls{padding:12px;background:var(--hub-paper, white)}
 .directory-grid{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:20px}
 .contractor-list{padding:0 0 0 16px;border:0;border-left:1px solid var(--dlba-line)}
 #contactList li+li{margin-top:12px}
-#contactList .contact-card{border:1px solid #8faaba;background:white;padding:14px}
+#contactList .contact-card{border:1px solid #8faaba;background:var(--hub-paper, white);padding:14px}
 .contact-actions{align-items:center;gap:8px 12px}
 .contact-actions button{border-color:var(--dlba-line);border-radius:4px;font-size:14px;min-height:36px}
 .contractor-references summary{cursor:pointer;color:var(--dlba-navy)}
-.directory-submit-options .directory-disclosure{background:white;border-color:var(--dlba-line)}
+.directory-submit-options .directory-disclosure{background:var(--hub-paper, white);border-color:var(--dlba-line)}
 .rating-input input[type=radio]{width:auto;margin:0}
 @media(max-width:720px){.directory-grid{grid-template-columns:1fr}.contractor-list{grid-row:1;border-left:0;padding-left:0}}
-.contact-card .homeowner-rating{color:#784d00;font-weight:700}
+.contact-card .homeowner-rating{color:var(--hub-gold, #784d00);font-weight:700}
 .homeowner-review{white-space:pre-line}
 #newContractor{border:1px solid var(--dlba-line);padding:12px;min-width:0}
 #newContractor label+label{margin-top:10px}
@@ -71,10 +71,10 @@ label input:not([type=checkbox]),label select{display:block;width:100%;margin-to
 .contractor-tools{margin-top:10px}
 .contact-card .contractor-references{margin-top:14px;padding-top:0;border-top:1px solid #bcced8}
 .contractor-references>summary{padding:9px 0;font-weight:600}
-.contractor-references .homeowner-review{margin:0 0 8px;padding:10px 12px;border:1px solid #a9becb;background:#f5f9fb;white-space:normal}
+.contractor-references .homeowner-review{margin:0 0 8px;padding:10px 12px;border:1px solid #a9becb;background:var(--hub-wash, #f5f9fb);white-space:normal}
 .homeowner-review p{margin:0 0 6px;white-space:pre-line}
 .homeowner-review p:last-child{margin-bottom:0}
-.homeowner-review .review-meta{font-weight:700;color:#784d00}
+.homeowner-review .review-meta{font-weight:700;color:var(--hub-gold, #784d00)}
 .review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px;font-size:14px}
 .review-actions button.secondary{min-height:36px;background:transparent;border:0;padding:4px 0;text-decoration:underline}
 

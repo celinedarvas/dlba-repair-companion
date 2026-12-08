@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useState} from 'react';
+type Status={aiConfigured:boolean;supabaseConfigured:boolean;setupOwner:boolean};
+export default function ConnectionNotice(){const [state,setState]=useState<Status|null>(null);useEffect(()=>{let active=true;fetch('/api/connections-status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(active)setState(d as Status|null)}).catch(()=>{});return()=>{active=false}},[]);return <aside className="preview-connection-notice" aria-label="Preview connection status"><strong>Private preview</strong>{state?<> · AI: {state.aiConfigured?'configured':'not connected'} · Supabase: {state.supabaseConfigured?'configured':'not connected'}{state.setupOwner&&<> · <a href="/settings/supabase">Connect Supabase</a></>}</>:<> · Checking connections…</>}</aside>}

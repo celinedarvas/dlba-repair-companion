@@ -1,0 +1,2 @@
+export const savedMenuSpecs=[['prepare','Saved repair notes'],['quote','Saved quotes'],['manual','Saved records']];
+export function savedMenuShell(){return savedMenuSpecs.map(([stage,label])=>'<details class="saved-stage-menu" name="saved-stage-menus" id="saved-'+stage+'"><summary aria-label="'+label+'"><span>'+label+'</span><span class="saved-count">…</span></summary><div class="saved-stage-list"><p class="saved-empty">Loading saved items…</p></div></details>').join('');}

@@ -13,7 +13,7 @@ export default function RepairHistory({trade,notes,message,photo,record,onSaved,
  useEffect(()=>{if(!record||record.id===pendingId.current)return;setName(record?.name??'');pendingId.current=record?.id??crypto.randomUUID();setSaved(false);setStatus('');},[record?.id]);
  useEffect(()=>{if(!saving){setSaved(false);setStatus('');}},[name,notes,message,attachments.count,attachments.savedCount]);
  return <section className="repair-record-editor" aria-labelledby="repair-record-heading">
-  <div className="record-heading"><div><p className="eyebrow">Your repair record · {trade}</p><h2 id="repair-record-heading">Your private repair notes and photos</h2></div>{saved&&<span className="saved-badge">✓ Saved to your account</span>}</div>
+  <div className="record-heading"><div><p className="record-category">{trade} repair</p><h2 id="repair-record-heading">Your private repair notes and photos</h2></div>{saved&&<span className="saved-badge">Saved to your account</span>}</div>
   <p className="record-intro">Keep the repair name, your description, the repair notes, and every photo together in one place.</p>
   <form onSubmit={async event=>{
    event.preventDefault();if(saving||demo)return;setSaving(true);setSignIn(false);setStatus('');
@@ -32,7 +32,7 @@ export default function RepairHistory({trade,notes,message,photo,record,onSaved,
    </fieldset>
    <div className="record-save-footer"><div><p className="small">Private to your signed-in account. Available when you return on another device.</p>{status&&<p className={saved?'save-success':'error'} role="status">{status}{saved&&<> <button type="button" className="text-button" onClick={()=>window.dispatchEvent(new Event('show-saved-messages'))}>View saved messages ↑</button></>}</p>}</div><button className="save-record-button" type="submit" disabled={saving||saved||!attachments.ready}>{saving?'Saving repair…':saved?'✓ Repair saved':record?.storage==='account'?'Save changes':'Save repair'}</button></div>
    {saved&&<div className="notice"><strong>Review another photo</strong><p>AI reviews one photo at a time. Start a new repair and give it its own name when you save it.</p><button type="button" className="button secondary" onClick={onNewPhoto}>Start a new photo review</button></div>}
-   {signIn&&<a href="/signin-with-chatgpt?return_to=%2F%23prepare" target="_blank" rel="noopener noreferrer">Sign in in a new tab, then retry here</a>}
+   {signIn&&<a href="/signin-with-chatgpt?return_to=%2Fcontractor-hub%2F%23prepare" target="_blank" rel="noopener noreferrer">Sign in in a new tab, then retry here</a>}
   </form>
  </section>;
 }

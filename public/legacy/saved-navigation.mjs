@@ -7,14 +7,7 @@ export function mountSavedNavigation(root,options={}){
  root.replaceChildren();root.classList.toggle('saved-stage-nav',!options.savedOnly);
  root.classList.toggle('saved-work-groups',!!options.savedOnly);
  root.classList.toggle('saved-shortcuts',!options.savedOnly);
- if(!options.savedOnly){
-  const directory=element('div',undefined,'stage-group');
-  const link=element('a','Find a contractor','stage-main');
-  link.href='/contractors/';
-  if(selected==='directory')link.setAttribute('aria-current','step');
-  directory.append(link);root.append(directory);
- }
- const specs=[['prepare','Prepare for a call','Saved repair notes','/#prepare'],['quote','Review a quote','Saved quotes','/legacy/#quote'],['manual','My home records','Saved records','/legacy/#manual']];
+ const specs=[['prepare','Prepare for a call','Saved repair notes','/contractor-hub/#prepare'],['quote','Review a quote','Saved quotes','/legacy/#quote'],['manual','My home records','Saved records','/legacy/#manual']];
  for(const [stage,title,label,href] of specs){
   const group=element('div',undefined,'stage-group');
   const primary=element(options.legacy&&stage!=='prepare'?'button':'a',undefined,'stage-main');
@@ -28,8 +21,8 @@ export function mountSavedNavigation(root,options={}){
   const list=element('div',undefined,'saved-stage-list');list.append(element('p','Loading saved items…','saved-empty'));
   details.append(summary,list);
   details.addEventListener('toggle',()=>{if(details.open)for(const item of Object.values(groups))if(item.details!==details)item.details.open=false;});
-  if(options.savedOnly)group.append(element('h3',label),list);
-  else group.append(primary,details);root.append(group);groups[stage]={primary,details,list,count};
+  if(options.savedOnly){group.append(element('h3',label),list);root.append(group);}
+  else root.append(details);groups[stage]={primary,details,list,count};
  }
  function select(stage){selected=stage;for(const [name,group] of Object.entries(groups)){if(name===selected)group.primary.setAttribute('aria-current','step');else group.primary.removeAttribute('aria-current');}}
  function row(group,title,subtitle,href){const link=element('a',undefined,'saved-record-link');link.href=href;link.append(element('strong',title),element('span',subtitle));group.list.append(link);}
@@ -37,7 +30,7 @@ export function mountSavedNavigation(root,options={}){
   const repairs=readRepairs();for(const group of Object.values(groups))group.list.replaceChildren();
   const calls=repairs.filter(record=>record.message||record.notes);
   groups.prepare.count.textContent=String(calls.length);
-  for(const record of calls)row(groups.prepare,record.name,[record.trade,record.photoIds?.length?record.photoIds.length+' photo'+(record.photoIds.length===1?'':'s'):'',date(record.updated),record.storage==='browser'?'This browser':'Your account'].filter(Boolean).join(' · '),'/?repair='+encodeURIComponent(record.id));
+  for(const record of calls)row(groups.prepare,record.name,[record.trade,record.photoIds?.length?record.photoIds.length+' photo'+(record.photoIds.length===1?'':'s'):'',date(record.updated),record.storage==='browser'?'This browser':'Your account'].filter(Boolean).join(' · '),'/contractor-hub/?repair='+encodeURIComponent(record.id)+'#prepare');
   if(!calls.length)groups.prepare.list.append(element('p',error||'Save repair notes and photos here after you finish describing the problem.','saved-empty'));
   let quoteCount=0;
   for(const record of repairs){

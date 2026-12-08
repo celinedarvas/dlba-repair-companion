@@ -1,30 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="/hub-theme.js?v=4"></script>
+<link rel="stylesheet" href="/hub-polish.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Who can I call? | Contractor Hub</title>
-  <link rel="stylesheet" href="/legacy/companion-chrome.css?v=directory-shortcuts-1">
+  <link rel="stylesheet" href="/legacy/companion-chrome.css?v=unslop-1">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="directory.css?v=directory-guidance-3">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script type="module" src="directory.mjs?v=demo-map-preview-2"></script>
-<link rel="stylesheet" href="/legacy/vendor/driver/driver.css"><link rel="stylesheet" href="/legacy/guided-tour.css?v=tour-directory-preview-6"><script type="module" src="/legacy/guided-tour.mjs?v=tour-directory-preview-6"></script></head>
-<body class="companion-shell directory-page">
+  <script type="module" src="directory.mjs?v=unslop-1"></script>
+<link rel="stylesheet" href="/legacy/vendor/driver/driver.css"><link rel="stylesheet" href="/legacy/guided-tour.css?v=tour-directory-preview-7"><script type="module" src="/legacy/guided-tour.mjs?v=tour-directory-preview-7"></script><script type="module" src="/owner-hub-navigation.mjs?v=4"></script><link rel="stylesheet" href="/hub-design.css?v=16"></head>
+<body class="companion-shell contractor-shell directory-page"><a class="hub-skip-link" href="#main-content">Skip to main content</a>
   <header class="quote-header">
     <a href="/" aria-label="Contractor Hub home"><img src="/dlba-logo.png" alt="Detroit Land Bank Authority" width="235" height="136"></a>
     <nav class="quote-site-links" aria-label="DLBA resources">
       <a href="https://buildingdetroit.org/">About</a><a href="https://buildingdetroit.org/">Properties</a><a href="https://buildingdetroit.org/">Programs</a><a href="https://buildingdetroit.org/">Initiatives</a><a href="https://buildingdetroit.org/">Resources</a><a href="https://buildingdetroit.org/">News</a><a href="https://buildingdetroit.org/">Events</a><a href="https://buildingdetroit.org/">FAQ</a>
     </nav>
   </header>
-  <nav class="hub-nav" aria-label="Contractor Hub"><a href="/">Home</a><a href="/contractors/" aria-current="page">Find a contractor</a><a href="/#prepare">Prepare for a call</a><a href="/legacy/#quote">Review a quote</a><a href="/legacy/#manual">My home records</a></nav>
-  <section class="quote-hero"><h1>Find a contractor</h1></section>
-  <main class="companion-main">
-    <nav class="companion-steps" id="directoryShortcuts" aria-label="Repair tools and saved work"></nav>
+  <!-- contractor-chrome:start --><nav class="owner-primary-nav" aria-label="Property Owner Hub"><a href="/">Overview</a><a href="/my-budget/">My Budget</a><a href="/my-house/">My House</a><a href="/contractor-hub/" aria-current="page">Contractor Hub</a><a href="/resource-hub/">Resource Hub</a><a class="owner-login-link" href="/privacy/#owner-login">DLBA owner login</a><button type="button" class="hub-theme-toggle" aria-label="Switch color mode"><span class="theme-label-light">Dark mode</span><span class="theme-label-dark">Light mode</span></button></nav><div class="hub-search-host"><details class="hub-tool-search"><summary><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"></path></svg><span>Find a tool</span></summary></details></div><nav class="hub-nav owner-subnav" aria-label="Contractor Hub"><a href="/contractor-hub/">Home</a><a href="/contractors/" aria-current="page">Find a contractor</a><a href="/contractor-hub/#prepare">Prepare for a call</a><a href="/legacy/#quote" data-tab="quote">Review a quote</a><a href="/legacy/#manual" data-tab="manual">My home records</a></nav><!-- contractor-chrome:end -->
+  <section class="quote-hero"><h1>Find a contractor</h1><p>Compare trades, service areas, and homeowner reviews before you call.</p></section>
+  <main class="companion-main" id="main-content" tabindex="-1">
+    <nav class="companion-steps saved-stage-nav saved-shortcuts" id="directoryShortcuts" aria-label="Saved work"><details class="saved-stage-menu" name="saved-stage-menus" id="saved-prepare"><summary aria-label="Saved repair notes"><span>Saved repair notes</span><span class="saved-count">…</span></summary><div class="saved-stage-list"><p class="saved-empty">Loading saved items…</p></div></details><details class="saved-stage-menu" name="saved-stage-menus" id="saved-quote"><summary aria-label="Saved quotes"><span>Saved quotes</span><span class="saved-count">…</span></summary><div class="saved-stage-list"><p class="saved-empty">Loading saved items…</p></div></details><details class="saved-stage-menu" name="saved-stage-menus" id="saved-manual"><summary aria-label="Saved records"><span>Saved records</span><span class="saved-count">…</span></summary><div class="saved-stage-list"><p class="saved-empty">Loading saved items…</p></div></details></nav>
     <aside class="directory-trust" aria-label="Before hiring a contractor">
       <strong>Check before you hire</strong>
       <p>Use this directory to find contractors to contact. Listings and homeowner reviews don’t guarantee reliable work or imply DLBA endorsement. <a href="https://aca-prod.accela.com/MILARA/GeneralProperty/PropertyLookUp.aspx?searchtype=ContractorLicenseSearch">Check the contractor’s Michigan license</a> when required, ask for references, and get a written quote. Watch for pressure to pay or sign right away.</p>
     </aside>
+    <aside class="directory-trust" aria-label="Directory privacy"><strong>Privacy &amp; owner access</strong><p id="ownerAccessNotice">Homeowner contact details are private. Business contact details are public.</p><p><a href="/privacy/">Log in as a DLBA property owner</a></p></aside>
     <div class="directory-controls">
       <label>Filter by trade
         <select id="tradeFilter">
@@ -35,7 +38,7 @@
       </label>
       <form id="homeSearch">
         <label>Find my house<input name="address" placeholder="Detroit street address" required maxlength="150"></label>
-        <button>Find on map</button>
+        <button type="submit">Find on map</button>
         <p class="hint">Address lookup uses Esri. Your pin is visible only in this session.</p>
         <p class="hint" id="homeStatus" role="status"></p>
         <button type="button" id="clearHome" class="secondary" hidden>Remove my pin</button>
@@ -64,7 +67,7 @@
     <details class="directory-disclosure" id="recommendBusiness">
       <summary>Add or review a contractor you hired</summary>
       <p>Know someone who did good work within your budget? Add them to the directory or review a contractor already listed.</p>
-      <form id="referenceForm">
+      <form id="referenceForm"><p id="reviewGate">Verified DLBA owner access is required. <a href="/privacy/">Log in as a DLBA property owner</a>.</p><fieldset id="ownerReviewFields" hidden disabled style="border:0;padding:0;margin:0;min-width:0">
         <label>Contractor<select name="contractor" required><option value="">Choose a listed contractor</option></select></label>
         <fieldset id="newContractor" hidden disabled>
           <legend>Contractor details</legend>
@@ -85,12 +88,12 @@
         <label>Neighborhood or general area<input name="neighborhood" maxlength="100" required placeholder="Example: West Village, Detroit"></label>
         <label>What did the contractor do?<textarea name="work" maxlength="400" required></textarea></label>
         <label>How was your experience?<textarea name="feedback" maxlength="400" required placeholder="What went well? Was the price fair? What could have gone better?"></textarea></label>
-        <label class="consent"><input type="checkbox" name="sharePhone"> Publish my own phone number so homeowners can ask me about this job.</label>
-        <label id="referencePhone" hidden>Your public callback number<input type="tel" name="phone" maxlength="40" disabled></label>
-        <label class="consent"><input type="checkbox" name="consent" required> I hired this contractor and agree to publish this recommendation in the directory.</label>
-        <button>Post homeowner review</button>
+        <label class="consent"><input type="checkbox" name="sharePhone"> Share my callback number with verified DLBA owners only (optional).</label>
+        <label id="referencePhone" hidden>Your callback number — never public<input type="tel" name="phone" maxlength="40" disabled></label>
+        <label class="consent"><input type="checkbox" name="consent" required> I hired this contractor and agree to share this review with verified DLBA owners. My rating contributes to the public average. I have left out names, exact home addresses, and other private details.</label>
+        <p class="hint">Owner access is required to post. Your number stays private unless you select the sharing option above. Existing numbers are not shared with other owners without new consent.</p><button>Share owner review</button>
         <a id="referenceSignIn" href="/signin-with-chatgpt?return_to=%2Fcontractors%2Findex.html%23recommendBusiness" hidden>Sign in to continue</a>
-        <p id="referenceStatus" role="status"></p>
+        <p id="referenceStatus" role="status"></p></fieldset>
       </form>
     </details>
     </div>
@@ -99,7 +102,7 @@
         <div id="map" aria-label="Interactive Detroit map"></div>
         <p class="hint" id="mapStatus" role="status"></p>
         <div class="legend">
-          <span>🏠 DLBA sample property</span><span>🔧 Contractor office</span><span>📍 My house</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>DLBA sample property</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18a2.1 2.1 0 0 0 3 3l5.3-5.3a5 5 0 0 0 6.4-6.4l-3.5 3.5-3-3Z"/></svg>Contractor office</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>My house</span>
           <label><input id="showProperties" type="checkbox"> Show DLBA properties</label>
         </div>
         <article id="mapSelection" class="contact-card" hidden></article>
@@ -112,7 +115,7 @@
           <p>Next, prepare a description of your repair before calling.</p>
         </section>
 
-        <p id="directoryStatus" class="hint" role="status"></p>
+        <p id="directoryStatus" class="hint" role="status"></p><button id="retryDirectory" type="button" class="secondary" hidden>Try loading again</button>
         <ul id="contactList"></ul>
       </section>
     </div>

@@ -65,8 +65,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #0a4569a6, #0a4569eb), url('/hero.jpg') center 39.74% / cover;
-  transform: scaleX(-1);
+  background: linear-gradient(90deg, rgba(10, 69, 105, .88), rgba(10, 69, 105, .72)), var(--hero-image, url('/hero.jpg')) var(--hero-position, center 39.74%) / cover;
 }
 .companion-shell .quote-hero h1 {
   text-align: left;
@@ -196,3 +195,11 @@
 .companion-shell .saved-shortcuts .stage-main[aria-current=step]{background:var(--dlba-navy);border-color:var(--dlba-navy);color:#fff}
 @media(max-width:850px){.companion-shell .companion-steps.saved-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.companion-shell .companion-steps.saved-shortcuts{grid-template-columns:1fr}.companion-shell .saved-shortcuts .stage-main{min-height:44px;justify-content:center}}
+
+.hub-nav .owner-login-link{margin:6px 0 6px auto;min-height:36px;padding:0 14px;border:1px solid var(--dlba-navy);background:var(--dlba-navy);color:#fff;white-space:nowrap}
+.hub-nav .owner-login-link:hover{background:#06334f}
+@media(max-width:720px){.hub-nav .owner-login-link{margin-left:0}}
+
+.owner-primary-nav{display:flex;align-items:center;justify-content:center;gap:28px;padding:18px 3%;border-block:1px solid var(--dlba-line);background:#fff;flex-wrap:wrap;font-family:var(--dlba-body)}.owner-primary-nav a{color:var(--dlba-navy);font-size:17px;font-weight:600;text-decoration:none;padding:10px 0;border-bottom:4px solid transparent}.owner-primary-nav a[aria-current=page]{border-color:var(--dlba-navy)}.owner-primary-nav .owner-login-link{background:var(--dlba-navy);color:#fff;padding:12px 18px;font-size:15px;border:0}.owner-subnav{min-height:60px!important;padding:6px 4%!important;justify-content:flex-start!important;gap:26px!important;background:#f2f7fa!important}.owner-subnav a{font-size:15px!important}.owner-subnav .owner-login-link{display:none!important}
+
+.preview-connection-notice{display:block!important;background:#edf6fb;color:#0a4569;border:0;border-bottom:1px solid #b8cbd7;padding:12px 4%;font:400 14px/1.6 Inter,Arial,sans-serif}.preview-connection-notice strong{font-weight:700}
