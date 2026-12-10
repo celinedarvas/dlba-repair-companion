@@ -1,4 +1,7 @@
-/** Bounded JSON requests: a slow optional service must not lock the UI. */
+/** Bounded JSON requests: a slow optional service must not lock the UI.
+ * @param {string} url
+ * @param {RequestInit & {timeoutMs?: number, fetcher?: typeof fetch}} [options]
+ */
 export async function requestJson(url,{timeoutMs=12000,fetcher=globalThis.fetch,...options}={}){
  const controller=new AbortController();
  let timer;

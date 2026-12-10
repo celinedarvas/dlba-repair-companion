@@ -34,9 +34,9 @@ html[data-theme=dark] :is(.owner-small,.owner-stat>span,.owner-stat>small,.house
 html[data-theme=dark] :is(.owner-stat,.owner-table td,.owner-table th,.house-score-groups dl>div,.house-score-title,.owner-property-strip,.owner-tool,.owner-budget-line,.owner-scenarios>div,.resource-entry){border-color:var(--hub-line)!important}
 html[data-theme=dark] :is(.owner-table thead,.owner-table tbody tr:focus-within,.budget-phase[aria-pressed=true],.start-option:hover){background:var(--hub-wash)!important}
 html[data-theme=dark] .owner-stat>strong{color:var(--hub-link)}
-html[data-theme=dark] .owner-stat[data-tone=remaining]{background:var(--hub-success-fill)!important;border-top-color:var(--hub-success)!important}
+html[data-theme=dark] .owner-stat[data-tone=remaining]{background:var(--hub-success-fill)!important;border-top:0!important}
 html[data-theme=dark] .owner-stat[data-tone=remaining]>strong{color:var(--hub-success)!important}
-html[data-theme=dark] .owner-stat[data-tone=gap]{background:var(--hub-danger-fill)!important;border-top-color:var(--hub-danger)!important}
+html[data-theme=dark] .owner-stat[data-tone=gap]{background:var(--hub-danger-fill)!important;border-top:0!important}
 html[data-theme=dark] .owner-stat[data-tone=gap]>strong{color:var(--hub-danger)!important}
 html[data-theme=dark] :is(.owner-stat[data-tone=grade-b],.owner-inline-grade,.house-grade){background:var(--hub-gold-fill)!important;color:var(--hub-gold)!important}
 html[data-theme=dark] .owner-stat[data-tone=grade-b] :is(strong,span,small){color:var(--hub-gold)!important}

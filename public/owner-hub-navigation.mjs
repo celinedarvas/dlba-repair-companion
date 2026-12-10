@@ -22,3 +22,16 @@ function syncContractorTabs(){
  }
 }
 if(location.pathname.startsWith('/contractors')||location.pathname.startsWith('/legacy')){syncContractorTabs();window.addEventListener('hashchange',syncContractorTabs);window.addEventListener('repair-stage-changed',syncContractorTabs);window.addEventListener('popstate',syncContractorTabs);}
+
+// Measure the actual navigation stack so content and the budget toolbar clear it.
+const stickyNav=document.querySelector('.hub-sticky-nav');
+if(stickyNav){
+ const measure=()=>document.documentElement.style.setProperty('--hub-sticky-nav-height',`${stickyNav.getBoundingClientRect().height}px`);
+ measure();new ResizeObserver(measure).observe(stickyNav);
+ const header=document.querySelector('.quote-header');
+ if(header){
+  const setPinned=()=>stickyNav.toggleAttribute('data-pinned',header.getBoundingClientRect().bottom<=0);
+  setPinned();new IntersectionObserver(setPinned,{threshold:0}).observe(header);
+ }
+
+}

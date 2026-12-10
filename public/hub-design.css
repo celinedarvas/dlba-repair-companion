@@ -346,3 +346,18 @@ html body .companion-shell.owner-hub .owner-resource-shortcuts .owner-secondary[
 }
 html body .companion-shell.owner-hub :is(.owner-resource-shortcuts,.resource-entry) .owner-secondary:hover {background:var(--hub-wash)!important;}
 html body .companion-shell.owner-hub .owner-resource-shortcuts .owner-secondary[aria-pressed=true]:hover {background:var(--hub-button)!important;}
+
+/* Keep the shared navigation together while the page scrolls. */
+.hub-sticky-nav { position:sticky; top:0; z-index:30; background:var(--hub-paper,#fff); }
+html { scroll-padding-top:calc(var(--hub-sticky-nav-height,0px) + 24px); }
+@media(max-width:700px) {
+ .companion-shell .hub-sticky-nav :is(.owner-primary-nav,.owner-subnav) { flex-wrap:nowrap!important; justify-content:flex-start!important; overflow-x:auto; }
+ .hub-sticky-nav :is(.owner-primary-nav,.owner-subnav)>* { flex-shrink:0; white-space:nowrap; }
+}
+
+/* The compact identity appears when the full header has scrolled out. */
+.companion-shell .hub-sticky-nav .owner-primary-nav .hub-nav-brand { display:none; padding:0; min-height:44px; border:0; flex-shrink:0; }
+.companion-shell .hub-sticky-nav[data-pinned] .owner-primary-nav { justify-content:flex-start; }
+.companion-shell .hub-sticky-nav[data-pinned] .owner-primary-nav .hub-nav-brand { display:inline-flex; align-items:center; }
+.hub-nav-brand img { display:block; width:72px; height:42px; object-fit:contain; background:#fff; }
+@media(min-width:1100px) { .companion-shell .hub-sticky-nav[data-pinned] .owner-primary-nav .owner-login-link { margin-left:auto; } }

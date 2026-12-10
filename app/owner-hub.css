@@ -47,9 +47,9 @@
 .house-budget-context[data-grade="B"] { background:#fff5bc; border-color:#cfb400; }
 .house-budget-context[data-grade="B"] :is(h3,a) { color:#705d00; }
 .house-budget-context[data-grade="B"] .owner-kicker { color:#605729; }
-.owner-stat[data-tone="remaining"] { background:#e5f4e9;  }
+.owner-stat[data-tone="remaining"] { background:var(--hub-success-fill); }
 .owner-stat[data-tone="remaining"]>strong { color:#1f6534; }
-.owner-stat[data-tone="gap"] { background:#fde8e8;  }
+.owner-stat[data-tone="gap"] { background:var(--hub-danger-fill); }
 .owner-stat[data-tone="gap"]>strong { color:#a02323; }
 .owner-stat[data-tone] { padding-top:25px; }
 
