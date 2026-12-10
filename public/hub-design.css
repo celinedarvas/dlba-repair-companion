@@ -336,3 +336,13 @@ html[data-theme=dark] .companion-shell .start-here .start-option:is(:hover,:focu
 .actual-cost-list li>div { display:grid; gap:4px; min-width:0; overflow-wrap:anywhere; }
 .actual-cost-list small { font-size:14px; color:var(--hub-muted); }
 @media(max-width:720px) { .actual-repair-costs { padding:24px 20px; } .actual-cost-fields { grid-template-columns:1fr; gap:16px; } .actual-cost-list li { align-items:flex-start; flex-direction:column; gap:8px; } }
+
+/* Resource actions share theme colors in every state. */
+html body .companion-shell.owner-hub :is(.owner-resource-shortcuts,.resource-entry) .owner-secondary {
+ background:var(--hub-paper)!important;color:var(--hub-link)!important;border-color:var(--hub-line)!important;
+}
+html body .companion-shell.owner-hub .owner-resource-shortcuts .owner-secondary[aria-pressed=true] {
+ background:var(--hub-button)!important;color:var(--hub-button-text)!important;border-color:var(--hub-button)!important;
+}
+html body .companion-shell.owner-hub :is(.owner-resource-shortcuts,.resource-entry) .owner-secondary:hover {background:var(--hub-wash)!important;}
+html body .companion-shell.owner-hub .owner-resource-shortcuts .owner-secondary[aria-pressed=true]:hover {background:var(--hub-button)!important;}

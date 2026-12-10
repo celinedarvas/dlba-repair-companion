@@ -224,3 +224,6 @@ html, body { overflow-x: clip; }
     border-bottom: var(--owner-rule) solid var(--owner-line);
   }
 }
+
+/* Resource categories stay within the existing directory. */
+.owner-resource-shortcuts{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0;}

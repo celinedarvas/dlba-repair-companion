@@ -1,6 +1,6 @@
 import {contractorTabs,contractorStage} from './contractor-navigation.mjs';
 import {mountToolSearch} from './tool-search.mjs';
-const links=[['Overview','/'],['My Budget','/my-budget/'],['My House','/my-house/'],['Contractor Hub','/contractor-hub/'],['Resource Hub','/resource-hub/']];
+const links=[['Overview','/'],['My House','/my-house/'],['My Budget','/my-budget/'],['Contractor Hub','/contractor-hub/'],['Resource Hub','/resource-hub/']];
 function mount(){
  const old=document.querySelector('.hub-nav');if(!old||document.querySelector('.owner-primary-nav'))return;
  const nav=document.createElement('nav');nav.className='owner-primary-nav';nav.setAttribute('aria-label','Property Owner Hub');
